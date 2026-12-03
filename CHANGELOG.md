@@ -1,3 +1,8 @@
+## Etapa 3 — testes reais aprovados pelo usuário
+- O usuário informou que testou e aprovou a interface da Etapa 3.
+- HUD, mochila com 12 espaços visuais e menu responsivo ficam registrados como aprovados nos testes realizados pelo usuário em Android e PC.
+- A integração dos indicadores com sistemas reais de sobrevivência e a inclusão de itens reais na mochila continuam reservadas às etapas de mecânicas correspondentes.
+
 ## Etapa 2 — testes reais aprovados pelo usuário
 - O usuário informou que testou e aprovou a Etapa 2 no Android e no PC.
 - A implementação atual do sobrevivente, joystick, câmera, corrida e salto fica registrada como aprovada.
