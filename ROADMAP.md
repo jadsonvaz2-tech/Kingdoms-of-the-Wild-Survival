@@ -33,7 +33,13 @@
 - [ ] Aprovar o modelo final do sobrevivente e concluir o refinamento profissional.
 
 ## Etapa 3 — Interface e controles
-- [ ] HUD de sobrevivência, inventário inicial e menus adaptáveis.
+- [x] Criar HUD adaptável com indicadores iniciais de vida, fome, sede e energia.
+- [x] Criar mochila/inventário inicial com 12 espaços visuais vazios.
+- [x] Criar menu adaptável com instruções de controle e botão para retomar.
+- [x] Adicionar atalhos de teclado para mochila (I) e menu (Escape).
+- [x] Pausar a movimentação do personagem enquanto o menu estiver aberto.
+- [ ] Validar legibilidade, abertura/fechamento e interação do HUD, inventário e menus no Chrome Android e desktop.
+- [ ] Integrar os indicadores a sistemas reais de sobrevivência e itens quando as etapas de mecânicas correspondentes forem desenvolvidas.
 ## Etapa 4 — Selva, mundo aberto e exploração
 ## Etapa 5 — Coleta e recursos
 ## Etapa 6 — Fabricação
