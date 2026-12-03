@@ -8,13 +8,18 @@
 - [ ] Validar publicação no Chrome.
 
 ## Etapa 2 — Sobrevivente e movimentação 3D
-- [ ] Criar personagem 3D.
-- [ ] Criar joystick virtual analógico circular (360°), sem setas direcionais.
-- [ ] Implementar movimento relativo à direção da câmera.
-- [ ] Fazer o chão, árvores e vegetação passarem pela câmera conforme o personagem se desloca no mundo.
-- [ ] Criar caminhada, corrida, salto e animações.
+- [x] Criar personagem provisório em malha 3D para validar escala e movimento.
+- [x] Criar joystick virtual analógico circular de 360 graus, sem setas.
+- [x] Implementar movimento em relação à orientação da câmera.
+- [x] Implementar deslocamento real do personagem no mundo 3D; a câmera acompanha e a paisagem muda naturalmente na tela.
+- [x] Criar câmera livre 360° com arraste para olhar horizontalmente e verticalmente.
+- [x] Criar alternância entre primeira e terceira pessoa.
+- [x] Adicionar corrida e salto básicos.
+- [ ] Substituir o personagem provisório por modelo final e animações.
+- [ ] Testar controles no Chrome Android e desktop e validar publicação.
 
 ## Etapa 3 — Interface e controles
+- [ ] HUD de sobrevivência, inventário inicial e menus adaptáveis.
 ## Etapa 4 — Selva, mundo aberto e exploração
 ## Etapa 5 — Coleta e recursos
 ## Etapa 6 — Fabricação
