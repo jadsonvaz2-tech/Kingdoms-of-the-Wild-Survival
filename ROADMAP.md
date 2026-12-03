@@ -6,8 +6,8 @@
 - [x] Definir câmera alternável: primeira e terceira pessoa.
 - [x] Definir mundo aberto.
 - [x] Atualizar documentação inicial no GitHub.
-- [ ] Definir estrutura técnica detalhada.
-- [ ] Definir fluxo de versionamento e testes.
+- [x] Definir estrutura técnica detalhada.
+- [x] Definir critérios iniciais de versionamento e qualidade na arquitetura técnica.
 
 ## Etapa 2 — Personagem sobrevivente
 - Modelo e controlador do personagem.
