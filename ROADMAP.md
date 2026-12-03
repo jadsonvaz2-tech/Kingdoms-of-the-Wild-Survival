@@ -38,6 +38,8 @@
 - [x] Criar menu adaptável com instruções de controle e botão para retomar.
 - [x] Adicionar atalhos de teclado para mochila (I) e menu (Escape).
 - [x] Pausar a movimentação do personagem enquanto o menu estiver aberto.
+- [x] Ajustar o cabeçalho, o status e o HUD para reservar espaço aos botões em telas estreitas.
+- [x] Limpar joystick, corrida, teclado e arraste da câmera ao abrir mochila ou menu.
 - [ ] Validar legibilidade, abertura/fechamento e interação do HUD, inventário e menus no Chrome Android e desktop.
 - [ ] Integrar os indicadores a sistemas reais de sobrevivência e itens quando as etapas de mecânicas correspondentes forem desenvolvidas.
 ## Etapa 4 — Selva, mundo aberto e exploração
