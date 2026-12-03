@@ -8,6 +8,12 @@
 - Preservados joystick circular, câmera livre 360°, alternância de perspectiva e controles anteriores.
 - Modelo ainda é procedural/provisório; modelo final e testes em aparelhos continuam pendentes.
 
+## Etapa 2 — proporções e articulações do sobrevivente
+- Ajustadas proporções do tronco, cabeça, ombros e pernas para silhueta mais equilibrada.
+- Separados cotovelos e joelhos em pivôs próprios para flexão durante caminhada, corrida e salto.
+- Refinados balanço lateral do tronco e movimentos sutis da cabeça em repouso.
+- Mantidos os controles, joystick circular, câmera livre 360° e alternância de perspectiva.
+
 ## Etapa 2 — refinamento visual e interface mobile
 - Reorganizado o cabeçalho em duas linhas centralizadas para impedir sobreposição em telas estreitas.
 - Reposicionado o botão de perspectiva e ajustados joystick, botões de ação e margens para telas pequenas.
