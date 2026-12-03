@@ -46,9 +46,10 @@
 ## Etapa 4 — Selva, mundo aberto e exploração
 - [x] Revisar e preservar os sistemas aprovados das Etapas 1, 2 e 3 antes da expansão.
 - [x] Adicionar trilha visual de exploração ligando a área inicial a uma clareira.
-- [x] Criar lago e marco de pedra como referências geográficas no mundo.
+- [x] Criar lago e monólito como referências geográficas; reposicionar o monólito junto à clareira e ampliar sua altura, contraste e base para facilitar a localização.
 - [x] Adicionar bússola, coordenadas aproximadas e identificação contextual da região.
-- [ ] Testar exploração, leitura dos pontos de referência e desempenho no Chrome Android e desktop.
+- [x] Elevar ligeiramente a câmera em terceira pessoa para enquadrar melhor o personagem.
+- [ ] Testar exploração, visibilidade do monólito, novo enquadramento da câmera e desempenho no Chrome Android e desktop.
 - [ ] Refinar densidade, distribuição e variedade do mundo aberto após o teste real.
 ## Etapa 5 — Coleta e recursos
 ## Etapa 6 — Fabricação
