@@ -15,7 +15,10 @@
 - [x] Criar câmera livre 360° com arraste para olhar horizontalmente e verticalmente.
 - [x] Criar alternância entre primeira e terceira pessoa.
 - [x] Adicionar corrida e salto básicos.
-- [ ] Substituir o personagem provisório por modelo final e animações.
+- [x] Substituir o boneco simples por sobrevivente 3D articulado provisório, com roupa, botas, cabelo, mochila, cinto e membros separados.
+- [x] Adicionar animação procedural de caminhada e corrida com balanço alternado dos braços e pernas.
+- [x] Adicionar pose de salto e balanço corporal, além de respiração/idle sutil.
+- [ ] Substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
 - [ ] Testar controles no Chrome Android e desktop e validar publicação.
 
 ## Etapa 3 — Interface e controles
