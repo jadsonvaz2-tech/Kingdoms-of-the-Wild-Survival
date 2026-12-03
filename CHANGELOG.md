@@ -1,3 +1,11 @@
+## Etapa 2 — revisão técnica de movimentação e controles
+- Ajustada a altura dos pivôs das pernas para apoiar as botas na superfície do terreno.
+- Captura de ponteiro adicionada ao botão de corrida, com liberação segura em pointerup, cancelamento e perda de captura.
+- Botão de salto reforçado com captura do ponteiro para toque mais consistente.
+- Ao perder foco da janela, teclas, corrida e joystick são limpos para evitar movimento preso.
+- A pose aérea recebeu flexão assimétrica dos membros para diferenciar o salto da passada.
+- Não foram realizados testes físicos no Chrome Android/desktop nesta sessão; a aprovação de dispositivo continua pendente.
+
 ## Etapa 2 — validação e publicação
 - Confirmado com sucesso o build e o deploy do GitHub Pages no commit `bd9c376859a815551799c90b58f75ba5d48bbed8`.
 - O deploy automatizado duplicado foi limitado a execução manual para evitar concorrência com o fluxo oficial de GitHub Pages.
