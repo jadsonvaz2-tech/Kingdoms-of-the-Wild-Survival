@@ -2,22 +2,25 @@
 
 ## Etapa 1 — Fundação do projeto
 - [x] Definir nome e visão do jogo.
-- [x] Definir plataformas-alvo: PC e Android.
+- [x] Definir plataformas-alvo e experiência de navegador.
 - [x] Definir câmera alternável: primeira e terceira pessoa.
 - [x] Definir mundo aberto.
 - [x] Atualizar documentação inicial no GitHub.
-- [x] Definir estrutura técnica detalhada.
-- [x] Definir critérios iniciais de versionamento e qualidade na arquitetura técnica.
+- [x] Definir arquitetura inicial e critérios de qualidade.
 
 ## Etapa 2 — Personagem sobrevivente
-- Modelo e controlador do personagem.
-- Movimentação: andar, correr, pular e agachar.
-- Câmera em primeira e terceira pessoa.
-- Animações e interação básica.
-- Controles para teclado, mouse e tela sensível ao toque.
+- [x] Criar protótipo executável diretamente no navegador.
+- [x] Criar controlador com movimento em oito direções.
+- [x] Implementar caminhada, corrida com energia, salto e agachamento.
+- [x] Implementar alternância entre visão de primeira e terceira pessoa (representação inicial).
+- [x] Implementar interação contextual e coleta de madeira e pedra.
+- [x] Implementar controles de teclado e toque.
+- [x] Criar HUD com saúde, energia e recursos.
+- [ ] Adicionar modelo visual final e animações do personagem.
+- [ ] Validar a jogabilidade em Chrome para desktop e Android após publicação.
 
 ## Etapa 3 — Controles e interface
-- HUD de sobrevivência, inventário inicial e menus adaptáveis.
+- HUD completo, inventário, menus e controles adaptáveis.
 
 ## Etapa 4 — Mundo e exploração
 - Terreno, biomas, vegetação, rios, clima e ciclo dia/noite.
@@ -95,10 +98,10 @@
 - Desempenho, memória, carregamento e escalabilidade.
 
 ## Etapa 29 — Integração e testes
-- Testes de sistemas, compatibilidade PC/Android e correções.
+- Testes de sistemas, compatibilidade Chrome desktop/Android e correções.
 
 ## Etapa 30 — Preparação para lançamento
-- Exportações, página do jogo, documentação e checklist de publicação.
+- Publicação, página do jogo, documentação e checklist de lançamento.
 
 ## Regra de conclusão
 Cada etapa precisa ter entregáveis verificáveis, revisão de dependências e registro no CHANGELOG antes de ser considerada concluída.
