@@ -1,90 +1,135 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#14251a">
-  <title>Kingdoms of the Wild – Survival</title>
-  <style>
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#14251a;font-family:system-ui,sans-serif}
-    #game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
-    #label{position:fixed;top:env(safe-area-inset-top,12px);left:12px;color:#f1ead5;background:#101b16b8;padding:9px 13px;border:1px solid #ffffff25;border-radius:10px;font-size:13px;letter-spacing:.04em}
-    #hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#e5e1cb;background:#101b16b8;padding:8px 12px;border-radius:9px;font-size:12px;white-space:nowrap}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#17251a">
+<title>Kingdoms of the Wild – Survival</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17251a;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none;user-select:none}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#brand{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;padding:8px 11px;border:1px solid #e7e2c533;border-radius:10px;background:#101b16a8;color:#f1ecd9;font-size:11px;letter-spacing:.12em;font-weight:700;pointer-events:none}
+#status{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;padding:8px 11px;border-radius:10px;background:#101b16a8;color:#e9e5d4;font-size:11px;pointer-events:none}
+#joystick{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:max(25px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;border:2px solid #e9e5c76b;background:#101b166e;box-shadow:inset 0 0 24px #0005;touch-action:none}
+#stick{position:absolute;width:58px;height:58px;left:37px;top:37px;border-radius:50%;background:linear-gradient(145deg,#e4dfc9e8,#8f9b78e8);border:2px solid #fff9;box-shadow:0 4px 14px #0008;pointer-events:none}
+#lookHint{position:fixed;right:20px;bottom:35px;color:#f1ecd9a8;font-size:10px;letter-spacing:.06em;pointer-events:none;text-shadow:0 1px 4px #000}
+#actions{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(62px,calc(env(safe-area-inset-bottom) + 62px));display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.action{min-width:58px;height:48px;padding:0 13px;border-radius:15px;border:1px solid #eee5c77a;background:#17251acc;color:#fff4d9;font-weight:700;font-size:11px;box-shadow:0 3px 12px #0006;touch-action:none}
+.action:active,.action.active{background:#87945c;color:#142015}
+#mode{position:fixed;right:14px;top:58px}
+#message{position:fixed;left:50%;top:18%;transform:translateX(-50%);padding:9px 14px;background:#101b16c9;border:1px solid #e8e2c744;border-radius:10px;color:#f1ecd9;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media(min-width:800px){#joystick{opacity:.75}#lookHint{right:24px;bottom:18px}}
+</style>
 </head>
 <body>
-  <div id="game"></div>
-  <div id="label">KINGDOMS OF THE WILD · SELVA 3D</div>
-  <div id="hint">Fundação 3D — o sobrevivente e o joystick chegam na Etapa 2</div>
-  <script type="importmap">
-    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
-  </script>
-  <script type="module">
-    import * as THREE from 'three';
-    const host=document.querySelector('#game');
-    const scene=new THREE.Scene();
-    scene.background=new THREE.Color(0x82917a);
-    scene.fog=new THREE.FogExp2(0x82917a,0.027);
-    const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,180);
-    camera.position.set(0,2.4,7.5);
-    const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
-    renderer.setSize(innerWidth,innerHeight);
-    renderer.shadowMap.enabled=true;
-    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    renderer.outputColorSpace=THREE.SRGBColorSpace;
-    host.appendChild(renderer.domElement);
-    scene.add(new THREE.HemisphereLight(0xc9ddcf,0x27351e,2.0));
-    const sun=new THREE.DirectionalLight(0xffe7bd,2.1);
-    sun.position.set(-12,22,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
-    sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=24;sun.shadow.camera.bottom=-24;
-    scene.add(sun);
-    const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180,48,48),new THREE.MeshStandardMaterial({color:0x39462a,roughness:1}));
-    ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
-    const trunkMat=new THREE.MeshStandardMaterial({color:0x493522,roughness:1});
-    const leafMats=[0x294a2d,0x365c32,0x476b38,0x243f2a].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
-    const bushMat=new THREE.MeshStandardMaterial({color:0x31532c,roughness:1});
-    const grassMat=new THREE.MeshStandardMaterial({color:0x61783a,side:THREE.DoubleSide,roughness:1});
-    const rockMat=new THREE.MeshStandardMaterial({color:0x666b58,roughness:1});
-    let seed=87321;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
-    function tree(x,z,s=1){
-      const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
-      const h=4+rand()*3;
-      const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.38,h,7),trunkMat);trunk.position.y=h/2;trunk.castShadow=true;g.add(trunk);
-      for(let i=0;i<5;i++){
-        const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.45+rand()*.55,1),leafMats[Math.floor(rand()*leafMats.length)]);
-        crown.position.set((rand()-.5)*1.6,h*.68+rand()*1.5,(rand()-.5)*1.5);crown.scale.y=.8+rand()*.5;crown.castShadow=true;g.add(crown);
-      }
-      scene.add(g);
-    }
-    function bush(x,z,s=1){
-      const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
-      for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.38+rand()*.3,1),bushMat);m.position.set((rand()-.5)*1.4,.35+rand()*.45,(rand()-.5)*1.2);g.add(m)}
-      scene.add(g);
-    }
-    function grass(x,z){
-      const g=new THREE.Group();g.position.set(x,0,z);
-      for(let i=0;i<5;i++){const blade=new THREE.Mesh(new THREE.ConeGeometry(.055,.75+rand()*.65,3),grassMat);blade.position.set((rand()-.5)*.55,.4,(rand()-.5)*.5);blade.rotation.z=(rand()-.5)*.5;g.add(blade)}
-      scene.add(g);
-    }
-    for(let i=0;i<145;i++){
-      const a=rand()*Math.PI*2,r=5+rand()*48;
-      tree(Math.cos(a)*r,Math.sin(a)*r,.75+rand()*.8);
-    }
-    for(let i=0;i<230;i++){
-      const x=(rand()-.5)*62,z=(rand()-.5)*62;
-      if(Math.hypot(x,z)>2.8){bush(x,z,.65+rand()*.8);if(i<150)grass(x+(rand()-.5),z+(rand()-.5))}
-    }
-    for(let i=0;i<32;i++){
-      const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+rand()*.55,0),rockMat);
-      rock.position.set((rand()-.5)*42,.08,(rand()-.5)*42);rock.rotation.set(rand(),rand(),rand());rock.castShadow=true;scene.add(rock);
-    }
-    // Ponto de partida no interior da mata: árvores e arbustos também ocupam o entorno próximo.
-    camera.lookAt(0,2.2,-5);
-    const clock=new THREE.Clock();
-    function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();camera.position.y=2.4+Math.sin(t*.35)*.025;renderer.render(scene,camera)}
-    animate();
-    addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
-  </script>
+<div id="game"></div>
+<div id="brand">KINGDOMS OF THE WILD · 3D</div>
+<div id="status">SELVA PROFUNDA · SOBREVIVÊNCIA</div>
+<button id="mode" class="action">1ª / 3ª PESSOA</button>
+<div id="joystick" aria-label="Joystick analógico"><div id="stick"></div></div>
+<div id="actions">
+<button id="run" class="action">CORRER</button>
+<button id="jump" class="action">PULAR</button>
+<button id="interact" class="action">INTERAGIR</button>
+</div>
+<div id="lookHint">ARRASTE A TELA PARA OLHAR 360°</div>
+<div id="message"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const host=document.querySelector('#game'), joystick=document.querySelector('#joystick'), stick=document.querySelector('#stick');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x82917a);scene.fog=new THREE.FogExp2(0x82917a,.021);
+const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,240);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd8e6cf,0x28321d,1.8));
+const sun=new THREE.DirectionalLight(0xffe6bd,2.15);sun.position.set(-18,28,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
+const groundMat=new THREE.MeshStandardMaterial({color:0x465238,roughness:1});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500,1,1),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
+let seed=93217;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const trunkMat=new THREE.MeshStandardMaterial({color:0x493522,roughness:1}), bark2=new THREE.MeshStandardMaterial({color:0x60452b,roughness:1});
+const leafMats=[0x29452b,0x365b32,0x456b3c,0x263f29,0x527444].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
+const bushMat=[0x31532c,0x456638,0x29472c].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
+const grassMat=new THREE.MeshStandardMaterial({color:0x718547,side:THREE.DoubleSide,roughness:1});
+const fernMat=new THREE.MeshStandardMaterial({color:0x426b36,side:THREE.DoubleSide,roughness:1});
+function makeTree(x,z,s=1){
+ const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);const h=4.8+rnd()*3.8;
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.42,h,8),rnd()>.5?trunkMat:bark2);trunk.position.y=h/2;trunk.castShadow=true;g.add(trunk);
+ for(let b=0;b<3;b++){const branch=new THREE.Mesh(new THREE.CylinderGeometry(.07,.13,1.8,5),trunkMat);branch.position.set((rnd()-.5)*1.1,h*.62,(rnd()-.5)*1.1);branch.rotation.z=(rnd()-.5)*1.1;branch.rotation.x=(rnd()-.5)*1.1;g.add(branch)}
+ for(let i=0;i<8;i++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25+rnd()*.85,1),leafMats[Math.floor(rnd()*leafMats.length)]);crown.position.set((rnd()-.5)*2.4,h*.68+rnd()*2.2,(rnd()-.5)*2.4);crown.scale.y=.75+rnd()*.55;crown.castShadow=true;g.add(crown)}
+ scene.add(g);return g;
+}
+function makeBush(x,z,s=1){
+ const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
+ for(let i=0;i<8;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.35+rnd()*.38,1),bushMat[Math.floor(rnd()*bushMat.length)]);m.position.set((rnd()-.5)*1.5,.28+rnd()*.65,(rnd()-.5)*1.4);m.castShadow=true;g.add(m)}
+ scene.add(g);
+}
+function makeGrass(x,z,s=1){
+ const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
+ for(let i=0;i<7;i++){const blade=new THREE.Mesh(new THREE.ConeGeometry(.045+rnd()*.035,.65+rnd()*.8,3),grassMat);blade.position.set((rnd()-.5)*.65,.38,(rnd()-.5)*.6);blade.rotation.z=(rnd()-.5)*.65;blade.rotation.x=(rnd()-.5)*.4;g.add(blade)}
+ scene.add(g);
+}
+function makeFern(x,z,s=1){
+ const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
+ for(let i=0;i<7;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.11,.95,4),fernMat);leaf.position.y=.42;leaf.rotation.z=(i/7)*Math.PI*2;leaf.rotation.x=.48;g.add(leaf)}
+ scene.add(g);
+}
+// Mata fechada em todas as direções, inclusive perto do ponto inicial.
+for(let i=0;i<230;i++){const a=rnd()*Math.PI*2,r=4+rnd()*82;makeTree(Math.cos(a)*r,(Math.sin(a)*r),.72+rnd()*.92)}
+for(let i=0;i<430;i++){const x=(rnd()-.5)*115,z=(rnd()-.5)*115;if(Math.hypot(x,z)>2){makeBush(x,z,.55+rnd()*.9);if(i<300)makeGrass(x+(rnd()-.5),z+(rnd()-.5),.65+rnd()*.8);if(i<100)makeFern(x+.6,z-.4,.7+rnd()*.7)}}
+const rockMat=new THREE.MeshStandardMaterial({color:0x656957,roughness:1});
+for(let i=0;i<75;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+rnd()*.65,0),rockMat);rock.position.set((rnd()-.5)*95,.1,(rnd()-.5)*95);rock.rotation.set(rnd(),rnd(),rnd());rock.castShadow=true;scene.add(rock)}
+// Sobrevivente provisório em malha 3D, para validar escala e movimento.
+const player=new THREE.Group();scene.add(player);
+const skin=new THREE.MeshStandardMaterial({color:0xc18c62,roughness:.9}),shirt=new THREE.MeshStandardMaterial({color:0x596044,roughness:1}),pants=new THREE.MeshStandardMaterial({color:0x343c32,roughness:1}),boots=new THREE.MeshStandardMaterial({color:0x382a20,roughness:1});
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.72,4,8),shirt);torso.position.y=1.12;torso.castShadow=true;player.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.235,12,10),skin);head.position.y=1.78;head.castShadow=true;player.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.24,10,8),new THREE.MeshStandardMaterial({color:0x30251c}));hair.position.set(0,1.91,-.015);hair.scale.set(1,.65,1);player.add(hair);
+for(const side of [-1,1]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.48,3,6),pants);leg.position.set(side*.16,.43,0);leg.castShadow=true;player.add(leg);const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.48,3,6),shirt);arm.position.set(side*.39,1.18,0);arm.rotation.z=side*-.12;player.add(arm);const boot=new THREE.Mesh(new THREE.BoxGeometry(.2,.13,.34),boots);boot.position.set(side*.16,.12,-.06);player.add(boot)}
+const playerPos=new THREE.Vector3(0,0,0);let yaw=0,pitch=-.12,firstPerson=false,runHeld=false,verticalVelocity=0,onGround=true;
+const lookTarget=new THREE.Vector3();const move={x:0,y:0};let lastMove=0;
+function showMessage(t){const el=document.querySelector('#message');el.textContent=t;el.style.opacity=1;clearTimeout(showMessage.timer);showMessage.timer=setTimeout(()=>el.style.opacity=0,1600)}
+// Joystick analógico: vetor contínuo, sem botões direcionais.
+let joyPointer=null;
+function updateStick(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=43,len=Math.hypot(dx,dy),k=len>max?max/len:1;const x=dx*k,y=dy*k;stick.style.transform=`translate(${x}px,${y}px)`;move.x=x/max;move.y=-y/max}
+joystick.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);updateStick(e)});
+joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)updateStick(e)});
+function releaseJoy(e){if(e.pointerId!==joyPointer)return;joyPointer=null;move.x=0;move.y=0;stick.style.transform='translate(0,0)'}
+joystick.addEventListener('pointerup',releaseJoy);joystick.addEventListener('pointercancel',releaseJoy);
+// Câmera livre 360°: arrastar a área de visão altera yaw e pitch, sem girar o personagem parado.
+let lookPointer=null,lastX=0,lastY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==2&&e.button!==0)return;lookPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId!==lookPointer)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.0042;pitch=Math.max(-1.12,Math.min(.48,pitch-dy*.0035))});
+function releaseLook(e){if(e.pointerId===lookPointer)lookPointer=null}
+renderer.domElement.addEventListener('pointerup',releaseLook);renderer.domElement.addEventListener('pointercancel',releaseLook);renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+document.querySelector('#mode').addEventListener('click',()=>{firstPerson=!firstPerson;showMessage(firstPerson?'Visão em primeira pessoa':'Visão em terceira pessoa')});
+const runBtn=document.querySelector('#run');runBtn.addEventListener('pointerdown',e=>{e.preventDefault();runHeld=true;runBtn.classList.add('active')});for(const ev of ['pointerup','pointercancel','pointerleave'])runBtn.addEventListener(ev,()=>{runHeld=false;runBtn.classList.remove('active')});
+document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefault();if(onGround){verticalVelocity=5.2;onGround=false}});
+document.querySelector('#interact').addEventListener('click',()=>showMessage('Explore a mata: coleta e interação chegam nas próximas etapas.'));
+const keys={};addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='Space'&&onGround){verticalVelocity=5.2;onGround=false}if(e.code==='KeyV'){firstPerson=!firstPerson;showMessage(firstPerson?'Primeira pessoa':'Terceira pessoa')}});
+addEventListener('keyup',e=>keys[e.code]=false);
+const clock=new THREE.Clock();let walkPhase=0;
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
+ let ix=move.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+ let iy=move.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+ const mag=Math.hypot(ix,iy);if(mag>1){ix/=mag;iy/=mag}
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const velocity=forward.multiplyScalar(iy).add(right.multiplyScalar(ix));
+ const moving=velocity.lengthSq()>.002;const speed=(runHeld||keys.ShiftLeft||keys.ShiftRight)?6.1:3.15;
+ if(moving){velocity.normalize();playerPos.addScaledVector(velocity,speed*dt);player.rotation.y=Math.atan2(-velocity.x,-velocity.z);walkPhase+=dt*speed*2.4}
+ verticalVelocity-=14*dt;playerPos.y+=verticalVelocity*dt;if(playerPos.y<0){playerPos.y=0;verticalVelocity=0;onGround=true}
+ player.position.copy(playerPos);
+ torso.position.y=1.12+(moving&&onGround?Math.abs(Math.sin(walkPhase))*.045:0);
+ const eye=new THREE.Vector3(playerPos.x,playerPos.y+(firstPerson?1.62:1.5),playerPos.z);
+ let desired;
+ if(firstPerson){desired=eye.clone();player.visible=false}
+ else{player.visible=true;const dist=5.6;desired=new THREE.Vector3(playerPos.x+Math.sin(yaw)*dist,playerPos.y+2.5+Math.sin(pitch)*2.0,playerPos.z+Math.cos(yaw)*dist)}
+ camera.position.lerp(desired,1-Math.exp(-8*dt));
+ const lookDistance=firstPerson?12:8;lookTarget.set(eye.x-Math.sin(yaw)*lookDistance*Math.cos(pitch),eye.y+Math.sin(pitch)*lookDistance,eye.z-Math.cos(yaw)*lookDistance*Math.cos(pitch));
+ camera.lookAt(lookTarget);
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))});
+</script>
 </body>
 </html>
