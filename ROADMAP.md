@@ -18,6 +18,9 @@
 - [x] Substituir o boneco simples por sobrevivente 3D articulado provisório, com roupa, botas, cabelo, mochila, cinto e membros separados.
 - [x] Adicionar animação procedural de caminhada e corrida com balanço alternado dos braços e pernas.
 - [x] Adicionar pose de salto e balanço corporal, além de respiração/idle sutil.
+- [x] Refinar silhueta do sobrevivente com detalhes de roupa, bolso, sobrancelhas e alças da mochila.
+- [x] Reduzir o volume das copas e afastar árvores/arbustos da área inicial para melhorar a leitura da câmera.
+- [x] Reorganizar o cabeçalho e os controles para evitar sobreposição em telas móveis.
 - [ ] Substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
 - [ ] Testar controles no Chrome Android e desktop e validar publicação.
 
