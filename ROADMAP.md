@@ -5,7 +5,7 @@
 - [x] Definir jogo 3D real para navegador, com Three.js/WebGL.
 - [x] Definir selva densa como cenário inicial obrigatório.
 - [x] Definir arquitetura para PC e Android.
-- [ ] Validar publicação no Chrome.
+- [x] Validar build e deploy do GitHub Pages com sucesso (03/12/2026).
 
 ## Etapa 2 — Sobrevivente e movimentação 3D
 - [x] Criar personagem provisório em malha 3D para validar escala e movimento.
@@ -25,7 +25,9 @@
 - [x] Separar cotovelos e joelhos em articulações secundárias para passada mais natural.
 - [x] Melhorar balanço do tronco e movimento sutil da cabeça durante repouso e deslocamento.
 - [ ] Substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
-- [ ] Testar controles no Chrome Android e desktop e validar publicação.
+- [x] Validar build e deploy do GitHub Pages no commit atual.
+- [ ] Testar controles e aparência no Chrome Android e desktop (teste real em dispositivos).
+- [ ] Aprovar o modelo final do sobrevivente e concluir o refinamento profissional.
 
 ## Etapa 3 — Interface e controles
 - [ ] HUD de sobrevivência, inventário inicial e menus adaptáveis.
