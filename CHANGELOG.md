@@ -1,3 +1,8 @@
+## Etapa 5 — aprovação do usuário
+- Após a correção da tela 3D em branco e a atualização da versão publicada, o usuário confirmou: “Aprovada”.
+- A implementação inicial de coleta de madeira, pedra e fibra vegetal e a mochila funcional de 12 espaços ficam registradas como aprovadas.
+- Etapa 5 concluída. Próxima etapa do roadmap: Etapa 6 — Fabricação.
+
 ## Correção urgente — tela 3D em branco na Etapa 5
 - Identificado erro de sintaxe JavaScript causado por sequências `\\n` literais inseridas no HTML e no loop de atualização.
 - Substituídas as sequências escapadas por quebras de linha reais, removendo também o texto `\\n` que aparecia na tela.
