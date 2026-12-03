@@ -21,6 +21,9 @@
 - [x] Refinar silhueta do sobrevivente com detalhes de roupa, bolso, sobrancelhas e alças da mochila.
 - [x] Reduzir o volume das copas e afastar árvores/arbustos da área inicial para melhorar a leitura da câmera.
 - [x] Reorganizar o cabeçalho e os controles para evitar sobreposição em telas móveis.
+- [x] Refinar proporções do tronco, cabeça, ombros e pernas do sobrevivente.
+- [x] Separar cotovelos e joelhos em articulações secundárias para passada mais natural.
+- [x] Melhorar balanço do tronco e movimento sutil da cabeça durante repouso e deslocamento.
 - [ ] Substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
 - [ ] Testar controles no Chrome Android e desktop e validar publicação.
 
