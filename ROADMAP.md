@@ -29,6 +29,7 @@
 - [ ] Testar controles e aparência no Chrome Android e desktop (teste real em dispositivos; ainda aguardando retorno do usuário).
 - [x] Corrigir altura das botas para alinhar os pés ao chão.
 - [x] Reforçar captura e liberação dos botões de toque e limpar entradas ao perder foco da janela.
+- [x] Encerrar joystick e arraste da câmera também quando o navegador emitir `lostpointercapture`.
 - [ ] Aprovar o modelo final do sobrevivente e concluir o refinamento profissional.
 
 ## Etapa 3 — Interface e controles
