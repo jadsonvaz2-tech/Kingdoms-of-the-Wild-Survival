@@ -1,3 +1,10 @@
+## Etapa 4 — ajustes após feedback de exploração
+- Reposicionado o monólito para a borda da clareira, próximo ao percurso principal, em vez de deixá-lo isolado do outro lado do cenário.
+- Aumentados altura, espessura e contraste da pedra; adicionados base e aro de destaque para facilitar sua identificação à distância.
+- Atualizada a indicação de proximidade e o nome contextual da região para “Monólito Antigo”.
+- Elevada ligeiramente a câmera em terceira pessoa e ajustado o ponto de mira para manter melhor enquadramento do sobrevivente.
+- Pendente: confirmar com o usuário a localização do monólito e o novo ângulo no Chrome Android/desktop.
+
 ## Etapa 4 — início da exploração do mundo
 - Revisados o código atual e o roadmap antes da expansão; os sistemas das Etapas 1, 2 e 3 foram preservados.
 - Adicionada trilha visual pelo terreno até uma clareira para orientar a exploração.
