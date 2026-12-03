@@ -54,6 +54,12 @@
 
 **Status: Etapa 4 concluída e aprovada pelo usuário.**
 ## Etapa 5 — Coleta e recursos
+- [x] Criar pontos de coleta de madeira, pedra e fibra vegetal no mundo, próximos à área inicial.
+- [x] Implementar coleta por botão INTERAGIR no Android e tecla E no PC, com verificação de proximidade.
+- [x] Integrar recursos coletados à mochila de 12 espaços, com pilhas de até 20 unidades.
+- [x] Atualizar a interface da mochila para mostrar os itens e quantidades coletadas.
+- [ ] Testar coleta, limites da mochila e controles no Chrome Android e desktop.
+- [ ] Refinar distribuição e variedade dos pontos de coleta após o teste real.
 ## Etapa 6 — Fabricação
 ## Etapa 7 — Construção
 ## Etapa 8 — Agricultura
