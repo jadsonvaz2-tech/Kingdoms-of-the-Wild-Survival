@@ -7,16 +7,17 @@
 <title>Kingdoms of the Wild – Survival</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17251a;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none;user-select:none}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
-#brand{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;padding:8px 11px;border:1px solid #e7e2c533;border-radius:10px;background:#101b16a8;color:#f1ecd9;font-size:11px;letter-spacing:.12em;font-weight:700;pointer-events:none}
-#status{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;padding:8px 11px;border-radius:10px;background:#101b16a8;color:#e9e5d4;font-size:11px;pointer-events:none}
-#joystick{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:max(25px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;border:2px solid #e9e5c76b;background:#101b166e;box-shadow:inset 0 0 24px #0005;touch-action:none}
-#stick{position:absolute;width:58px;height:58px;left:37px;top:37px;border-radius:50%;background:linear-gradient(145deg,#e4dfc9e8,#8f9b78e8);border:2px solid #fff9;box-shadow:0 4px 14px #0008;pointer-events:none}
+#brand{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:8px 13px;border:1px solid #e7e2c555;border-radius:12px;background:#101b16df;color:#f1ecd9;font-size:clamp(10px,2.6vw,12px);letter-spacing:.12em;font-weight:800;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 4px 18px #0004}
+#status{position:fixed;top:max(48px,calc(env(safe-area-inset-top) + 38px));left:50%;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:5px 10px;border-radius:9px;background:#101b16b8;color:#e9e5d4;font-size:10px;letter-spacing:.06em;text-align:center;white-space:nowrap;pointer-events:none}
+#joystick{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;border:2px solid #e9e5c76b;background:#101b166e;box-shadow:inset 0 0 24px #0005;touch-action:none}
+#stick{position:absolute;width:56px;height:56px;left:35px;top:35px;border-radius:50%;background:linear-gradient(145deg,#e4dfc9e8,#8f9b78e8);border:2px solid #fff9;box-shadow:0 4px 14px #0008;pointer-events:none}
 #lookHint{position:fixed;right:20px;bottom:35px;color:#f1ecd9a8;font-size:10px;letter-spacing:.06em;pointer-events:none;text-shadow:0 1px 4px #000}
-#actions{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(62px,calc(env(safe-area-inset-bottom) + 62px));display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+#actions{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(54px,calc(env(safe-area-inset-bottom) + 54px));display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .action{min-width:58px;height:48px;padding:0 13px;border-radius:15px;border:1px solid #eee5c77a;background:#17251acc;color:#fff4d9;font-weight:700;font-size:11px;box-shadow:0 3px 12px #0006;touch-action:none}
 .action:active,.action.active{background:#87945c;color:#142015}
-#mode{position:fixed;right:14px;top:58px}
+#mode{position:fixed;right:14px;top:max(82px,calc(env(safe-area-inset-top) + 72px))}
 #message{position:fixed;left:50%;top:18%;transform:translateX(-50%);padding:9px 14px;background:#101b16c9;border:1px solid #e8e2c744;border-radius:10px;color:#f1ecd9;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+@media(max-width:390px){.action{height:45px;padding:0 11px;font-size:10px}#joystick{width:118px;height:118px}#stick{width:52px;height:52px;left:31px;top:31px}#lookHint{right:12px;bottom:22px;font-size:9px}#mode{top:max(78px,calc(env(safe-area-inset-top) + 68px))}}
 @media(min-width:800px){#joystick{opacity:.75}#lookHint{right:24px;bottom:18px}}
 </style>
 </head>
@@ -52,10 +53,11 @@ const bushMat=[0x31532c,0x456638,0x29472c].map(c=>new THREE.MeshStandardMaterial
 const grassMat=new THREE.MeshStandardMaterial({color:0x718547,side:THREE.DoubleSide,roughness:1});
 const fernMat=new THREE.MeshStandardMaterial({color:0x426b36,side:THREE.DoubleSide,roughness:1});
 function makeTree(x,z,s=1){
- const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);const h=4.8+rnd()*3.8;
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.42,h,8),rnd()>.5?trunkMat:bark2);trunk.position.y=h/2;trunk.castShadow=true;g.add(trunk);
- for(let b=0;b<3;b++){const branch=new THREE.Mesh(new THREE.CylinderGeometry(.07,.13,1.8,5),trunkMat);branch.position.set((rnd()-.5)*1.1,h*.62,(rnd()-.5)*1.1);branch.rotation.z=(rnd()-.5)*1.1;branch.rotation.x=(rnd()-.5)*1.1;g.add(branch)}
- for(let i=0;i<8;i++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25+rnd()*.85,1),leafMats[Math.floor(rnd()*leafMats.length)]);crown.position.set((rnd()-.5)*2.4,h*.68+rnd()*2.2,(rnd()-.5)*2.4);crown.scale.y=.75+rnd()*.55;crown.castShadow=true;g.add(crown)}
+ const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);const h=5.2+rnd()*3.2;
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.17,.34,h,9),rnd()>.5?trunkMat:bark2);trunk.position.y=h/2;trunk.castShadow=true;g.add(trunk);
+ for(let b=0;b<4;b++){const branch=new THREE.Mesh(new THREE.CylinderGeometry(.045,.095,1.45,6),trunkMat);branch.position.set((rnd()-.5)*1.35,h*(.55+rnd()*.18),(rnd()-.5)*1.35);branch.rotation.z=(rnd()-.5)*1.25;branch.rotation.x=(rnd()-.5)*1.25;branch.castShadow=true;g.add(branch)}
+ // Copas em camadas menores e irregulares: mais leitura de galhos e menos bloqueio visual.
+ for(let i=0;i<12;i++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.72+rnd()*.42,1),leafMats[Math.floor(rnd()*leafMats.length)]);crown.position.set((rnd()-.5)*3.0,h*.68+rnd()*1.65,(rnd()-.5)*3.0);crown.scale.set(.9+rnd()*.35,.72+rnd()*.38,.85+rnd()*.35);crown.castShadow=true;g.add(crown)}
  scene.add(g);return g;
 }
 function makeBush(x,z,s=1){
@@ -74,8 +76,8 @@ function makeFern(x,z,s=1){
  scene.add(g);
 }
 // Mata fechada em todas as direções, inclusive perto do ponto inicial.
-for(let i=0;i<230;i++){const a=rnd()*Math.PI*2,r=4+rnd()*82;makeTree(Math.cos(a)*r,(Math.sin(a)*r),.72+rnd()*.92)}
-for(let i=0;i<430;i++){const x=(rnd()-.5)*115,z=(rnd()-.5)*115;if(Math.hypot(x,z)>2){makeBush(x,z,.55+rnd()*.9);if(i<300)makeGrass(x+(rnd()-.5),z+(rnd()-.5),.65+rnd()*.8);if(i<100)makeFern(x+.6,z-.4,.7+rnd()*.7)}}
+for(let i=0;i<230;i++){const a=rnd()*Math.PI*2,r=11+rnd()*78;makeTree(Math.cos(a)*r,(Math.sin(a)*r),.62+rnd()*.78)}
+for(let i=0;i<430;i++){const x=(rnd()-.5)*115,z=(rnd()-.5)*115;if(Math.hypot(x,z)>5.5){makeBush(x,z,.48+rnd()*.78);if(i<300)makeGrass(x+(rnd()-.5),z+(rnd()-.5),.58+rnd()*.72);if(i<100)makeFern(x+.6,z-.4,.62+rnd()*.62)}}
 const rockMat=new THREE.MeshStandardMaterial({color:0x656957,roughness:1});
 for(let i=0;i<75;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+rnd()*.65,0),rockMat);rock.position.set((rnd()-.5)*95,.1,(rnd()-.5)*95);rock.rotation.set(rnd(),rnd(),rnd());rock.castShadow=true;scene.add(rock)}
 // Sobrevivente 3D articulado: malha detalhada e juntas independentes para animação.
@@ -98,6 +100,9 @@ addPart(torsoGroup,new THREE.BoxGeometry(.58,.13,.36),shirtDark,[0,-.18,0]);
 addPart(torsoGroup,new THREE.BoxGeometry(.68,.12,.42),leather,[0,-.31,0]);
 addPart(torsoGroup,new THREE.BoxGeometry(.13,.15,.045),metal,[0,-.31,-.225]);
 addPart(torsoGroup,new THREE.BoxGeometry(.105,.105,.035),leatherLight,[0,-.31,-.252]);
+addPart(torsoGroup,new THREE.BoxGeometry(.22,.2,.035),shirtDark,[-.16,.02,-.19]);
+addPart(torsoGroup,new THREE.BoxGeometry(.18,.025,.045),leatherLight,[-.16,.12,-.215]);
+addPart(torsoGroup,new THREE.BoxGeometry(.045,.48,.04),leatherLight,[-.22,.12,-.22],[0,0,-.34]);
 // Costuras, gola e faixa diagonal do equipamento.
 addPart(torsoGroup,new THREE.CylinderGeometry(.13,.13,.08,10),shirtDark,[0,.48,0]);
 const strap=addPart(torsoGroup,new THREE.BoxGeometry(.09,.92,.045),leather,[.19,.12,-.255],[0,0,-.34]);
@@ -112,10 +117,13 @@ for(const side of [-1,1]){
  addPart(headGroup,new THREE.SphereGeometry(.025,8,6),new THREE.MeshStandardMaterial({color:0x33261e}),[side*.082,.018,-.205]);
 }
 addPart(headGroup,new THREE.ConeGeometry(.045,.12,7),skinLight,[0,-.015,-.22],[Math.PI/2,0,0]);
+for(const side of [-1,1])addPart(headGroup,new THREE.BoxGeometry(.065,.018,.018),hairMat,[side*.082,.065,-.207],[0,0,side*-.12]);
 // Mochila de couro e pequenas bolsas.
 const pack=new THREE.Group();pack.position.set(0,1.22,.28);player.add(pack);
 addPart(pack,new THREE.BoxGeometry(.42,.57,.2),leather,[0,0,0]);
 addPart(pack,new THREE.BoxGeometry(.34,.16,.22),leatherLight,[0,.28,0]);
+addPart(pack,new THREE.BoxGeometry(.08,.52,.035),leatherLight,[-.15,0,-.115],[0,0,-.12]);
+addPart(pack,new THREE.BoxGeometry(.08,.52,.035),leatherLight,[.15,0,-.115],[0,0,.12]);
 for(const side of [-1,1])addPart(pack,new THREE.BoxGeometry(.1,.22,.12),leatherLight,[side*.25,-.08,-.015]);
 // Braços articulados nos ombros.
 function makeArm(side){
