@@ -1,3 +1,11 @@
+## Etapa 5 — primeira implementação de coleta e recursos
+- Criados pontos visuais de coleta de madeira, pedra e fibra vegetal próximos à área inicial e em pontos próximos da mata.
+- Implementada coleta por proximidade: o jogador se aproxima e usa INTERAGIR no Android ou a tecla E no PC.
+- Cada coleta adiciona unidades do recurso à mochila; os nós coletados desaparecem do cenário.
+- A mochila agora exibe os recursos e suas quantidades, com 12 espaços e pilhas de até 20 unidades por espaço.
+- Atualizadas as instruções do menu para incluir o comando de coleta.
+- Pendente: teste real no Chrome Android e desktop, inclusive comportamento da mochila cheia.
+
 ## Etapa 4 — aprovação do usuário
 - O usuário testou as correções de exploração e confirmou: “Aprovado”.
 - A trilha, clareira, lago, monólito destacado, bússola, coordenadas e enquadramento elevado da câmera em terceira pessoa ficam registrados como aprovados.
