@@ -85,7 +85,8 @@
 </div>
 <div id="lookHint">ARRASTE A TELA PARA OLHAR 360°</div>
 <div id="exploreHud"><span id="compass">N ↑</span><span id="coordinates">X 000 · Z 000</span><span id="regionName">MATA CENTRAL</span></div>
-<div id="landmarkHint"></div>\n<div id="resourcePrompt"></div>
+<div id="landmarkHint"></div>
+<div id="resourcePrompt"></div>
 <div id="message"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
@@ -368,7 +369,8 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  if(moving){velocity.normalize();playerPos.addScaledVector(velocity,speed*dt);player.rotation.y=Math.atan2(-velocity.x,-velocity.z);walkPhase+=dt*speed*(speed>4?2.55:2.15)}
  verticalVelocity-=14*dt;playerPos.y+=verticalVelocity*dt;if(playerPos.y<0){playerPos.y=0;verticalVelocity=0;onGround=true}
  player.position.copy(playerPos);
- updateExploration();\n updateResourcePrompt();
+ updateExploration();
+ updateResourcePrompt();
  // Mistura suave entre repouso, caminhada, corrida e salto.
  const isRunning=moving&&(runHeld||keys.ShiftLeft||keys.ShiftRight);
  const targetBlend=moving?1:0;animBlend=THREE.MathUtils.damp(animBlend,targetBlend,9,dt);
