@@ -26,7 +26,9 @@
 - [x] Melhorar balanço do tronco e movimento sutil da cabeça durante repouso e deslocamento.
 - [ ] Substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
 - [x] Validar build e deploy do GitHub Pages no commit atual.
-- [ ] Testar controles e aparência no Chrome Android e desktop (teste real em dispositivos).
+- [ ] Testar controles e aparência no Chrome Android e desktop (teste real em dispositivos; ainda aguardando retorno do usuário).
+- [x] Corrigir altura das botas para alinhar os pés ao chão.
+- [x] Reforçar captura e liberação dos botões de toque e limpar entradas ao perder foco da janela.
 - [ ] Aprovar o modelo final do sobrevivente e concluir o refinamento profissional.
 
 ## Etapa 3 — Interface e controles
