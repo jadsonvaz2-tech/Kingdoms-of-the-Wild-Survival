@@ -1,3 +1,11 @@
+## Etapa 4 — início da exploração do mundo
+- Revisados o código atual e o roadmap antes da expansão; os sistemas das Etapas 1, 2 e 3 foram preservados.
+- Adicionada trilha visual pelo terreno até uma clareira para orientar a exploração.
+- Criados lago e monólito de pedra como referências geográficas visíveis, sem introduzir coleta ou interação antecipada.
+- Adicionado HUD de exploração com bússola, coordenadas aproximadas e nome contextual da região.
+- Incluída indicação visual ao se aproximar do marco de pedra.
+- Pendente: teste real de navegação, legibilidade e desempenho no Chrome Android e desktop.
+
 ## Etapa 3 — testes reais aprovados pelo usuário
 - O usuário informou que testou e aprovou a interface da Etapa 3.
 - HUD, mochila com 12 espaços visuais e menu responsivo ficam registrados como aprovados nos testes realizados pelo usuário em Android e PC.
@@ -7,13 +15,11 @@
 - O usuário informou que testou e aprovou a Etapa 2 no Android e no PC.
 - A implementação atual do sobrevivente, joystick, câmera, corrida e salto fica registrada como aprovada.
 - A substituição futura do personagem procedural por um modelo final com malha/rig profissional permanece como refinamento visual pendente, sem invalidar a aprovação da implementação atual.
-- A Etapa 3 continua em andamento; seus testes de HUD, mochila e menu ainda aguardam retorno específico.
 
 ## Etapa 3 — refinamento responsivo e pausa
 - Em telas estreitas, o título foi alinhado à esquerda e recebeu largura máxima para não disputar espaço com os botões de mochila e menu.
 - O status e o HUD foram reposicionados abaixo do cabeçalho; telas muito estreitas usam tipografia e botões compactos.
 - Ao abrir mochila ou menu, joystick, corrida, teclas e arraste da câmera são limpos para impedir movimento residual.
-- Validação visual e de toque do HUD, mochila e menu em aparelhos Android/PC permanece pendente.
 
 ## Etapa 3 — primeira implementação de HUD e menus
 - Adicionado HUD responsivo com valores iniciais de vida, fome, sede e energia; os indicadores são apenas visuais nesta etapa e ainda não simulam consumo.
