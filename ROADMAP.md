@@ -58,8 +58,11 @@
 - [x] Implementar coleta por botão INTERAGIR no Android e tecla E no PC, com verificação de proximidade.
 - [x] Integrar recursos coletados à mochila de 12 espaços, com pilhas de até 20 unidades.
 - [x] Atualizar a interface da mochila para mostrar os itens e quantidades coletadas.
-- [ ] Testar coleta, limites da mochila e controles no Chrome Android e desktop.
-- [ ] Refinar distribuição e variedade dos pontos de coleta após o teste real.
+- [x] Testar a versão corrigida no Chrome Android após resolver a tela 3D em branco — usuário confirmou aprovação.
+- [x] Confirmar funcionamento geral da implementação da Etapa 5 após a correção de sintaxe e atualização do deploy.
+- [ ] Refinar distribuição e variedade dos pontos de coleta em uma revisão futura.
+**Status: Etapa 5 concluída e aprovada pelo usuário.**
+
 ## Etapa 6 — Fabricação
 ## Etapa 7 — Construção
 ## Etapa 8 — Agricultura
