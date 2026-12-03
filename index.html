@@ -156,11 +156,13 @@ lake.rotation.x=-Math.PI/2;lake.position.set(39,.025,-57);scene.add(lake);
 const shoreMat=new THREE.MeshStandardMaterial({color:0x77745a,roughness:1});
 const shore=new THREE.Mesh(new THREE.RingGeometry(9.1,10.2,48),shoreMat);shore.rotation.x=-Math.PI/2;shore.position.set(39,.018,-57);scene.add(shore);
 // Monólito de pedra na margem: referência visual, sem interação ou coleta.
-const landmark=new THREE.Group();landmark.position.set(29,0,-49);
-const stoneMat=new THREE.MeshStandardMaterial({color:0x777b6b,roughness:.96});
-const monolith=new THREE.Mesh(new THREE.BoxGeometry(1.25,3.6,.72),stoneMat);monolith.position.y=1.8;monolith.rotation.z=-.055;monolith.castShadow=true;landmark.add(monolith);
-const capstone=new THREE.Mesh(new THREE.DodecahedronGeometry(.72,0),rockMat);capstone.position.set(.12,3.55,0);capstone.castShadow=true;landmark.add(capstone);
-const runeLine=new THREE.Mesh(new THREE.BoxGeometry(.055,1.15,.018),new THREE.MeshStandardMaterial({color:0xb6b18b,roughness:.8}));runeLine.position.set(0,1.9,-.37);landmark.add(runeLine);scene.add(landmark);
+const landmark=new THREE.Group();landmark.position.set(-25,0,-48);
+const stoneMat=new THREE.MeshStandardMaterial({color:0xa3a48c,roughness:.9,emissive:0x292b1d,emissiveIntensity:.22});
+const monolith=new THREE.Mesh(new THREE.BoxGeometry(1.8,4.6,1.0),stoneMat);monolith.position.y=2.3;monolith.rotation.z=-.055;monolith.castShadow=true;landmark.add(monolith);
+const capstone=new THREE.Mesh(new THREE.DodecahedronGeometry(.92,0),stoneMat);capstone.position.set(.12,4.45,0);capstone.castShadow=true;landmark.add(capstone);
+const runeLine=new THREE.Mesh(new THREE.BoxGeometry(.11,1.8,.035),new THREE.MeshStandardMaterial({color:0xe0d39a,emissive:0x76652c,emissiveIntensity:.55,roughness:.7}));runeLine.position.set(0,2.35,-.52);landmark.add(runeLine);
+const markerBase=new THREE.Mesh(new THREE.CylinderGeometry(1.65,1.9,.22,12),new THREE.MeshStandardMaterial({color:0x8b8060,roughness:1}));markerBase.position.y=.11;markerBase.castShadow=true;landmark.add(markerBase);
+const markerRing=new THREE.Mesh(new THREE.TorusGeometry(2.25,.09,8,32),new THREE.MeshStandardMaterial({color:0xc5b77c,metalness:.18,roughness:.65,emissive:0x55451c,emissiveIntensity:.3}));markerRing.rotation.x=Math.PI/2;markerRing.position.y=.16;landmark.add(markerRing);scene.add(landmark);
 const compassEl=document.querySelector('#compass'),coordsEl=document.querySelector('#coordinates'),regionEl=document.querySelector('#regionName'),landmarkHint=document.querySelector('#landmarkHint');
 let landmarkShown=false;
 function updateExploration(){
@@ -168,10 +170,10 @@ function updateExploration(){
  const idx=((Math.round(((yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI/4)))%8);
  compassEl.textContent=dirs[idx];
  coordsEl.textContent='X '+String(Math.round(playerPos.x)).padStart(3,'0')+' · Z '+String(Math.round(playerPos.z)).padStart(3,'0');
- const d=Math.hypot(playerPos.x-29,playerPos.z+49);
- regionEl.textContent=d<15?'MARCO DE PEDRA':(Math.hypot(playerPos.x-39,playerPos.z+57)<18?'LAGO SILENCIOSO':(Math.hypot(playerPos.x+31,playerPos.z+48)<14?'CLAREIRA DA TRILHA':'MATA CENTRAL'));
- if(d<9&&!landmarkShown){landmarkShown=true;landmarkHint.textContent='MARCO DE PEDRA · PONTO DE REFERÊNCIA';landmarkHint.style.opacity=1;setTimeout(()=>landmarkHint.style.opacity=0,2600)}
- if(d>13)landmarkShown=false;
+ const d=Math.hypot(playerPos.x+25,playerPos.z+48);
+ regionEl.textContent=d<18?'MONÓLITO ANTIGO':(Math.hypot(playerPos.x-39,playerPos.z+57)<18?'LAGO SILENCIOSO':(Math.hypot(playerPos.x+31,playerPos.z+48)<14?'CLAREIRA DA TRILHA':'MATA CENTRAL'));
+ if(d<14&&!landmarkShown){landmarkShown=true;landmarkHint.textContent='MARCO DE PEDRA · PONTO DE REFERÊNCIA';landmarkHint.style.opacity=1;setTimeout(()=>landmarkHint.style.opacity=0,2600)}
+ if(d>18)landmarkShown=false;
 }
 
 // Sobrevivente 3D articulado: malha detalhada e juntas independentes para animação.
@@ -327,9 +329,9 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  const eye=new THREE.Vector3(playerPos.x,playerPos.y+(firstPerson?1.62:1.5),playerPos.z);
  let desired;
  if(firstPerson){desired=eye.clone();player.visible=false}
- else{player.visible=true;const dist=5.6;desired=new THREE.Vector3(playerPos.x+Math.sin(yaw)*dist,playerPos.y+2.5+Math.sin(pitch)*2.0,playerPos.z+Math.cos(yaw)*dist)}
+ else{player.visible=true;const dist=5.6;desired=new THREE.Vector3(playerPos.x+Math.sin(yaw)*dist,playerPos.y+3.15+Math.sin(pitch)*2.0,playerPos.z+Math.cos(yaw)*dist)}
  camera.position.lerp(desired,1-Math.exp(-8*dt));
- const lookDistance=firstPerson?12:8;lookTarget.set(eye.x-Math.sin(yaw)*lookDistance*Math.cos(pitch),eye.y+Math.sin(pitch)*lookDistance,eye.z-Math.cos(yaw)*lookDistance*Math.cos(pitch));
+ const lookDistance=firstPerson?12:8;lookTarget.set(eye.x-Math.sin(yaw)*lookDistance*Math.cos(pitch),eye.y+.12+Math.sin(pitch)*lookDistance,eye.z-Math.cos(yaw)*lookDistance*Math.cos(pitch));
  camera.lookAt(lookTarget);
  renderer.render(scene,camera);
 }
