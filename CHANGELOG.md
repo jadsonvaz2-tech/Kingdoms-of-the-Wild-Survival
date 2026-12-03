@@ -1,3 +1,7 @@
+## Etapa 2 — robustez de ponteiros
+- Adicionado tratamento de `lostpointercapture` no joystick e no arraste da câmera, limpando o estado quando o navegador ou o sistema cancela a captura de toque.
+- Mantidos os testes reais em Chrome Android e desktop como pendência; esta correção não substitui validação em dispositivos.
+
 ## Etapa 2 — revisão técnica de movimentação e controles
 - Ajustada a altura dos pivôs das pernas para apoiar as botas na superfície do terreno.
 - Captura de ponteiro adicionada ao botão de corrida, com liberação segura em pointerup, cancelamento e perda de captura.
