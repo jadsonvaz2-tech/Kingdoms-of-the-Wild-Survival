@@ -1,3 +1,10 @@
+## Etapa 3 — primeira implementação de HUD e menus
+- Adicionado HUD responsivo com valores iniciais de vida, fome, sede e energia; os indicadores são apenas visuais nesta etapa e ainda não simulam consumo.
+- Adicionada mochila com 12 espaços vazios, sem inventar itens antes da implementação de coleta.
+- Adicionado menu adaptável com instruções de controles, retomada e pausa da movimentação.
+- Atalhos: I abre a mochila e Escape abre/fecha o menu.
+- Testes reais no Chrome Android e desktop continuam pendentes; Etapa 2 permanece sem aprovação final de dispositivo/modelo.
+
 ## Etapa 2 — robustez de ponteiros
 - Adicionado tratamento de `lostpointercapture` no joystick e no arraste da câmera, limpando o estado quando o navegador ou o sistema cancela a captura de toque.
 - Mantidos os testes reais em Chrome Android e desktop como pendência; esta correção não substitui validação em dispositivos.
