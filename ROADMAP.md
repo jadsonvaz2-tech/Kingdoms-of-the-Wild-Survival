@@ -24,13 +24,13 @@
 - [x] Refinar proporções do tronco, cabeça, ombros e pernas do sobrevivente.
 - [x] Separar cotovelos e joelhos em articulações secundárias para passada mais natural.
 - [x] Melhorar balanço do tronco e movimento sutil da cabeça durante repouso e deslocamento.
-- [ ] Substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
 - [x] Validar build e deploy do GitHub Pages no commit atual.
-- [ ] Testar controles e aparência no Chrome Android e desktop (teste real em dispositivos; ainda aguardando retorno do usuário).
+- [x] Testar controles e aparência no Chrome Android e desktop — teste real informado como aprovado pelo usuário.
+- [x] Aprovar a implementação atual do sobrevivente e da movimentação — aprovação informada pelo usuário.
 - [x] Corrigir altura das botas para alinhar os pés ao chão.
 - [x] Reforçar captura e liberação dos botões de toque e limpar entradas ao perder foco da janela.
 - [x] Encerrar joystick e arraste da câmera também quando o navegador emitir `lostpointercapture`.
-- [ ] Aprovar o modelo final do sobrevivente e concluir o refinamento profissional.
+- [ ] Refinamento futuro: substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
 
 ## Etapa 3 — Interface e controles
 - [x] Criar HUD adaptável com indicadores iniciais de vida, fome, sede e energia.
@@ -42,6 +42,7 @@
 - [x] Limpar joystick, corrida, teclado e arraste da câmera ao abrir mochila ou menu.
 - [ ] Validar legibilidade, abertura/fechamento e interação do HUD, inventário e menus no Chrome Android e desktop.
 - [ ] Integrar os indicadores a sistemas reais de sobrevivência e itens quando as etapas de mecânicas correspondentes forem desenvolvidas.
+
 ## Etapa 4 — Selva, mundo aberto e exploração
 ## Etapa 5 — Coleta e recursos
 ## Etapa 6 — Fabricação
