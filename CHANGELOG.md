@@ -8,6 +8,14 @@
 - Preservados joystick circular, câmera livre 360°, alternância de perspectiva e controles anteriores.
 - Modelo ainda é procedural/provisório; modelo final e testes em aparelhos continuam pendentes.
 
+## Etapa 2 — refinamento visual e interface mobile
+- Reorganizado o cabeçalho em duas linhas centralizadas para impedir sobreposição em telas estreitas.
+- Reposicionado o botão de perspectiva e ajustados joystick, botões de ação e margens para telas pequenas.
+- Remodeladas as copas em agrupamentos menores e irregulares, com galhos mais visíveis.
+- Afastadas árvores e arbustos da área inicial para reduzir obstrução imediata da visão.
+- Acrescentados detalhes de bolso, costuras, sobrancelhas e alças ao sobrevivente.
+- Preservados joystick circular, câmera 360°, controles e animações.
+
 ## Etapa 2 — personagem e câmera 3D
 - Adicionado personagem humanoide provisório em malha 3D.
 - Implementado joystick virtual circular analógico de 360° para toque.
