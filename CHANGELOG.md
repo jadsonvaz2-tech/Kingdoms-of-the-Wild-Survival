@@ -1,3 +1,8 @@
+## Etapa 4 — aprovação do usuário
+- O usuário testou as correções de exploração e confirmou: “Aprovado”.
+- A trilha, clareira, lago, monólito destacado, bússola, coordenadas e enquadramento elevado da câmera em terceira pessoa ficam registrados como aprovados.
+- Etapa 4 concluída; próxima etapa do roadmap: Etapa 5 — Coleta e recursos.
+
 ## Etapa 4 — ajustes após feedback de exploração
 - Reposicionado o monólito para a borda da clareira, próximo ao percurso principal, em vez de deixá-lo isolado do outro lado do cenário.
 - Aumentados altura, espessura e contraste da pedra; adicionados base e aro de destaque para facilitar sua identificação à distância.
