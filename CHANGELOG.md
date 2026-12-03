@@ -1,3 +1,8 @@
+## Correção urgente — tela 3D em branco na Etapa 5
+- Identificado erro de sintaxe JavaScript causado por sequências `\\n` literais inseridas no HTML e no loop de atualização.
+- Substituídas as sequências escapadas por quebras de linha reais, removendo também o texto `\\n` que aparecia na tela.
+- A correção foi enviada para `main`; aguardando confirmação do novo deploy e reteste no Chrome Android.
+
 ## Etapa 5 — primeira implementação de coleta e recursos
 - Criados pontos visuais de coleta de madeira, pedra e fibra vegetal próximos à área inicial e em pontos próximos da mata.
 - Implementada coleta por proximidade: o jogador se aproxima e usa INTERAGIR no Android ou a tecla E no PC.
