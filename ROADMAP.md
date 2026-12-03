@@ -49,8 +49,10 @@
 - [x] Criar lago e monólito como referências geográficas; reposicionar o monólito junto à clareira e ampliar sua altura, contraste e base para facilitar a localização.
 - [x] Adicionar bússola, coordenadas aproximadas e identificação contextual da região.
 - [x] Elevar ligeiramente a câmera em terceira pessoa para enquadrar melhor o personagem.
-- [ ] Testar exploração, visibilidade do monólito, novo enquadramento da câmera e desempenho no Chrome Android e desktop.
-- [ ] Refinar densidade, distribuição e variedade do mundo aberto após o teste real.
+- [x] Testar exploração, visibilidade do monólito, novo enquadramento da câmera e desempenho no Chrome Android e desktop — aprovado pelo usuário.
+- [x] Refinar a localização e o destaque visual do monólito e elevar a câmera em terceira pessoa após o feedback do usuário.
+
+**Status: Etapa 4 concluída e aprovada pelo usuário.**
 ## Etapa 5 — Coleta e recursos
 ## Etapa 6 — Fabricação
 ## Etapa 7 — Construção
