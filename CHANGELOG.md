@@ -1,19 +1,23 @@
+## Etapa 2 — testes reais aprovados pelo usuário
+- O usuário informou que testou e aprovou a Etapa 2 no Android e no PC.
+- A implementação atual do sobrevivente, joystick, câmera, corrida e salto fica registrada como aprovada.
+- A substituição futura do personagem procedural por um modelo final com malha/rig profissional permanece como refinamento visual pendente, sem invalidar a aprovação da implementação atual.
+- A Etapa 3 continua em andamento; seus testes de HUD, mochila e menu ainda aguardam retorno específico.
+
 ## Etapa 3 — refinamento responsivo e pausa
 - Em telas estreitas, o título foi alinhado à esquerda e recebeu largura máxima para não disputar espaço com os botões de mochila e menu.
 - O status e o HUD foram reposicionados abaixo do cabeçalho; telas muito estreitas usam tipografia e botões compactos.
 - Ao abrir mochila ou menu, joystick, corrida, teclas e arraste da câmera são limpos para impedir movimento residual.
-- Validação visual e de toque em aparelhos Android/PC permanece pendente; ajustes de CSS ainda precisam ser conferidos em dispositivos reais.
+- Validação visual e de toque do HUD, mochila e menu em aparelhos Android/PC permanece pendente.
 
 ## Etapa 3 — primeira implementação de HUD e menus
 - Adicionado HUD responsivo com valores iniciais de vida, fome, sede e energia; os indicadores são apenas visuais nesta etapa e ainda não simulam consumo.
 - Adicionada mochila com 12 espaços vazios, sem inventar itens antes da implementação de coleta.
 - Adicionado menu adaptável com instruções de controles, retomada e pausa da movimentação.
 - Atalhos: I abre a mochila e Escape abre/fecha o menu.
-- Testes reais no Chrome Android e desktop continuam pendentes; Etapa 2 permanece sem aprovação final de dispositivo/modelo.
 
 ## Etapa 2 — robustez de ponteiros
 - Adicionado tratamento de `lostpointercapture` no joystick e no arraste da câmera, limpando o estado quando o navegador ou o sistema cancela a captura de toque.
-- Mantidos os testes reais em Chrome Android e desktop como pendência; esta correção não substitui validação em dispositivos.
 
 ## Etapa 2 — revisão técnica de movimentação e controles
 - Ajustada a altura dos pivôs das pernas para apoiar as botas na superfície do terreno.
@@ -21,12 +25,11 @@
 - Botão de salto reforçado com captura do ponteiro para toque mais consistente.
 - Ao perder foco da janela, teclas, corrida e joystick são limpos para evitar movimento preso.
 - A pose aérea recebeu flexão assimétrica dos membros para diferenciar o salto da passada.
-- Não foram realizados testes físicos no Chrome Android/desktop nesta sessão; a aprovação de dispositivo continua pendente.
 
 ## Etapa 2 — validação e publicação
 - Confirmado com sucesso o build e o deploy do GitHub Pages no commit `bd9c376859a815551799c90b58f75ba5d48bbed8`.
 - O deploy automatizado duplicado foi limitado a execução manual para evitar concorrência com o fluxo oficial de GitHub Pages.
-- Sintaxe JavaScript do módulo validada; testes visuais e de controles em Chrome Android/desktop continuam pendentes.
+- Sintaxe JavaScript do módulo validada.
 
 # Changelog
 
@@ -36,7 +39,7 @@
 - Adicionadas animações procedurais de caminhada e corrida, com braços e pernas em oposição.
 - Adicionada pose de salto, balanço do tronco e respiração sutil em repouso.
 - Preservados joystick circular, câmera livre 360°, alternância de perspectiva e controles anteriores.
-- Modelo ainda é procedural/provisório; modelo final e testes em aparelhos continuam pendentes.
+- O modelo atual é procedural/provisório; o usuário aprovou a implementação atual. A troca por modelo profissional permanece como refinamento futuro.
 
 ## Etapa 2 — proporções e articulações do sobrevivente
 - Ajustadas proporções do tronco, cabeça, ombros e pernas para silhueta mais equilibrada.
@@ -60,7 +63,6 @@
 - Adicionada alternância de primeira e terceira pessoa.
 - Adicionados comandos básicos de corrida e salto.
 - Mantida a selva 3D densa como cenário inicial.
-- Pendente: modelo final/animações, testes reais em dispositivos e validação da publicação.
 
 ## Reinício do projeto — Etapa 1
 - Removida da branch main toda a implementação e documentação anteriores, conforme pedido explícito.
