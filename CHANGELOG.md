@@ -1,3 +1,8 @@
+## Etapa 2 — validação e publicação
+- Confirmado com sucesso o build e o deploy do GitHub Pages no commit `bd9c376859a815551799c90b58f75ba5d48bbed8`.
+- O deploy automatizado duplicado foi limitado a execução manual para evitar concorrência com o fluxo oficial de GitHub Pages.
+- Sintaxe JavaScript do módulo validada; testes visuais e de controles em Chrome Android/desktop continuam pendentes.
+
 # Changelog
 
 ## Etapa 2 — sobrevivente articulado e animações
