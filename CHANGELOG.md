@@ -1,5 +1,13 @@
 # Changelog
 
+## Etapa 2 — sobrevivente articulado e animações
+- Remodelado o sobrevivente com corpo, cabeça, cabelo, orelhas, olhos, roupa, cinto, alça, mochila, braços e pernas separados.
+- Criadas juntas nos ombros e quadris para movimentação independente dos membros.
+- Adicionadas animações procedurais de caminhada e corrida, com braços e pernas em oposição.
+- Adicionada pose de salto, balanço do tronco e respiração sutil em repouso.
+- Preservados joystick circular, câmera livre 360°, alternância de perspectiva e controles anteriores.
+- Modelo ainda é procedural/provisório; modelo final e testes em aparelhos continuam pendentes.
+
 ## Etapa 2 — personagem e câmera 3D
 - Adicionado personagem humanoide provisório em malha 3D.
 - Implementado joystick virtual circular analógico de 360° para toque.
