@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+.import/
+.export/
+.export_template/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build outputs
+build/
+dist/
