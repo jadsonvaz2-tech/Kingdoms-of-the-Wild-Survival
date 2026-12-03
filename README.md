@@ -1,23 +1,22 @@
 # Kingdoms of the Wild – Survival
 
-Jogo de sobrevivência medieval em **3D real**, executado diretamente no Chrome para PC e Android. O projeto será desenvolvido em tecnologias web com WebGL e Three.js. **Godot não será utilizado.**
+Jogo de sobrevivência medieval em **3D real**, executado diretamente no Chrome para PC e Android. Desenvolvido com HTML, CSS, JavaScript e Three.js/WebGL. **Godot não será utilizado.**
 
-## Visão do jogo
-O sobrevivente começa sozinho no meio de uma selva densa, cercado por árvores altas com copas e folhas visíveis, arbustos, samambaias, cipós, pedras, raízes e capim alto. A exploração acontece em um mundo 3D contínuo; ao caminhar, o cenário deve se deslocar naturalmente em relação à câmera.
+## O mundo
+O sobrevivente começa no interior de uma selva densa, cercado por árvores altas com copas e folhas, arbustos, samambaias, cipós, pedras, raízes e capim alto. O cenário é um mundo 3D: o personagem se desloca no espaço e a câmera acompanha seu movimento.
 
-## Controles planejados
-- Android: joystick virtual analógico circular, com movimento em 360 graus.
-- PC: WASD ou setas, mouse para câmera.
-- Botões contextuais para correr, pular, interagir e alternar câmera.
+## Controles implementados
+- Android: joystick virtual analógico circular de 360°.
+- Câmera 360°: arraste na tela para olhar para os lados e para cima/baixo.
+- Botão para alternar primeira e terceira pessoa.
+- Botões de corrida e pulo.
+- PC: WASD ou setas, Shift para correr, Espaço para pular, V para alternar perspectiva e arraste do mouse para olhar.
 
 ## Tecnologia
-- HTML, CSS e JavaScript ES modules.
-- Three.js/WebGL para renderização 3D.
+- Three.js sobre WebGL.
 - GitHub Pages para publicação no navegador.
+- Interface adaptável a toque e mouse/teclado.
 - Sem instalação de programas pelo jogador.
 
 ## Estado
-Etapa 1 — reinício da fundação do projeto. A cena 3D e os sistemas de personagem/joystick serão desenvolvidos nas etapas seguintes.
-
-## Executar
-Abra o endereço publicado pelo GitHub Pages no Chrome, quando a publicação estiver validada.
+Etapa 2 em andamento: personagem provisório, joystick, movimento e câmera 360° implementados. Ainda faltam modelo final, animações e validação em dispositivos/publicação.
