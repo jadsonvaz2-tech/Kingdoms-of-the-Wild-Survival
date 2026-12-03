@@ -19,4 +19,4 @@ O sobrevivente começa no interior de uma selva densa, cercado por árvores alta
 - Sem instalação de programas pelo jogador.
 
 ## Estado
-Etapa 2 em andamento: personagem provisório, joystick, movimento e câmera 360° implementados. Ainda faltam modelo final, animações e validação em dispositivos/publicação.
+Etapa 2 em andamento: sobrevivente procedural articulado, animações de caminhada/corrida/salto, joystick circular e câmera 360° implementados. Ainda faltam modelo final profissional, refinamento e validação em dispositivos/publicação.
