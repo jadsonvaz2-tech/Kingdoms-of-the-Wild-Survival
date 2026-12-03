@@ -1,3 +1,9 @@
+## Etapa 3 — refinamento responsivo e pausa
+- Em telas estreitas, o título foi alinhado à esquerda e recebeu largura máxima para não disputar espaço com os botões de mochila e menu.
+- O status e o HUD foram reposicionados abaixo do cabeçalho; telas muito estreitas usam tipografia e botões compactos.
+- Ao abrir mochila ou menu, joystick, corrida, teclas e arraste da câmera são limpos para impedir movimento residual.
+- Validação visual e de toque em aparelhos Android/PC permanece pendente; ajustes de CSS ainda precisam ser conferidos em dispositivos reais.
+
 ## Etapa 3 — primeira implementação de HUD e menus
 - Adicionado HUD responsivo com valores iniciais de vida, fome, sede e energia; os indicadores são apenas visuais nesta etapa e ainda não simulam consumo.
 - Adicionada mochila com 12 espaços vazios, sem inventar itens antes da implementação de coleta.
