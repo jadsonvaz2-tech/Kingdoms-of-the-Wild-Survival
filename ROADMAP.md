@@ -87,9 +87,10 @@
 **Status: Etapa 7 concluída e aprovada pelo usuário.**
 ## Etapa 8 — Agricultura
 - [x] Iniciar a implementação sem alterar os sistemas aprovados das Etapas 1 a 7.
-- [ ] Criar canteiro de cultivo posicionável no terreno e integrado à construção.
-- [ ] Criar sementes, plantio, crescimento visual por tempo de jogo e colheita.
-- [ ] Integrar sementes e colheitas à mochila de 12 espaços.
+- [x] Criar canteiro de cultivo posicionável no terreno e integrado à construção (4 madeiras + 2 fibras).
+- [x] Criar sementes por troca de fibras, plantio em canteiro, crescimento visual em 45 segundos de tempo de jogo e colheita.
+- [x] Integrar sementes e frutas silvestres à mochila de 12 espaços.
+- [ ] Testar criação de canteiros, plantio, crescimento e colheita no Chrome Android e desktop.
 - [ ] Testar criação de canteiros, plantio, crescimento e colheita no Chrome Android e desktop.
 
 ## Etapa 9 — Animais domésticos
