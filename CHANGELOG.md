@@ -1,3 +1,9 @@
+## Etapa 8 — interação direta com canteiros (05/12/2026)
+- O botão INTERAGIR no Android e a tecla E no PC agora detectam o canteiro próximo.
+- Canteiro vazio: planta uma semente; cultivo em crescimento: informa que ainda precisa amadurecer; cultivo maduro: colhe as frutas e a semente.
+- O jogador não precisa abrir a mochila para plantar ou colher. A mochila continua necessária apenas para preparar sementes e consultar itens.
+- Aguardando publicação e teste no Android; Etapa 8 permanece em validação.
+
 ## Etapa 8 — revisão técnica da agricultura (05/12/2026)
 - Corrigido o relógio do cultivo: os 45 segundos de crescimento contam apenas durante o jogo ativo e ficam pausados quando menus/telas pausam a partida.
 - Corrigida a verificação de espaço na mochila para validar a recompensa completa da colheita (3 frutas silvestres e 1 semente) antes de remover o cultivo.
