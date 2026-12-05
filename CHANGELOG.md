@@ -1,3 +1,12 @@
+## Etapa 9 — primeira implementação de animais domésticos
+- Adicionadas duas galinhas e uma cabra 3D perto da área inicial.
+- Animais ainda não domesticados circulam pela área de origem; depois de domesticados, acompanham o jogador quando ele se afasta.
+- A domesticação consome 1 fruta silvestre por animal, por meio do botão INTERAGIR no Android ou tecla E no PC.
+- Galinhas domesticadas produzem ovos e cabras domesticadas produzem leite após temporizadores de jogo ativo; os produtos são recolhidos por interação e entram na mochila.
+- Adicionada indicação contextual de alimentação, domesticação, produção e coleta. A mochila cheia impede recolher o produto sem removê-lo do animal.
+- Commit do código: `c4074bb5cab04c8d3ef1c671ec0a855b0239e7de`.
+- Pendente: validação automatizada, confirmação do deploy e teste no Android. Etapa 9 permanece em andamento e não aprovada.
+
 ## Etapa 8 — agricultura aprovada (05/12/2026)
 - Usuário confirmou “Td certo” após testar no Android.
 - A interação direta com o canteiro funciona pelo botão INTERAGIR/tecla E, sem abrir a mochila: plantar, receber indicação durante o crescimento e colher quando maduro.
