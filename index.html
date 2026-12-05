@@ -386,7 +386,8 @@ function getBuildPoint(e){
  const rect=renderer.domElement.getBoundingClientRect();buildPointer.x=((e.clientX-rect.left)/rect.width)*2-1;buildPointer.y=-((e.clientY-rect.top)/rect.height)*2+1;buildRaycaster.setFromCamera(buildPointer,camera);const p=new THREE.Vector3();if(!buildRaycaster.ray.intersectPlane(groundPlane,p))return null;p.x=Math.round(p.x/2)*2;p.z=Math.round(p.z/2)*2;return p;
 }
 function placeBuilding(e){
- if(!buildingMode||!selectedBuilding)return;
+ if(!buildingMode||!selectedBuilding){releaseLook(e);return}
+ releaseLook(e);
  const p=getBuildPoint(e);if(!p)return;
  if(!hasIngredients(selectedBuilding.needs)){showMessage('Materiais insuficientes.');cancelBuilding();return}
  consumeIngredients(selectedBuilding.needs);
