@@ -64,6 +64,13 @@
 **Status: Etapa 5 concluída e aprovada pelo usuário.**
 
 ## Etapa 6 — Fabricação
+- [x] Criar receitas iniciais para machado de pedra, picareta de pedra e lança simples.
+- [x] Verificar automaticamente os materiais necessários antes de permitir a fabricação.
+- [x] Consumir madeira, pedra e fibra da mochila ao fabricar cada item.
+- [x] Guardar ferramentas e armas fabricadas nos 12 espaços do inventário, respeitando o limite de pilha.
+- [x] Criar interface de fabricação acessível pela mochila e pelo atalho C no PC.
+- [ ] Testar receitas, consumo de materiais, armazenamento e interface no Chrome Android e desktop.
+- [ ] Ajustar custos e descrições das receitas após o teste real.
 ## Etapa 7 — Construção
 ## Etapa 8 — Agricultura
 ## Etapa 9 — Animais domésticos
