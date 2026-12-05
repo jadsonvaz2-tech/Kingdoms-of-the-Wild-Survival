@@ -1,3 +1,10 @@
+## Etapa 7 — início da construção
+- O usuário aprovou a Etapa 6 — Fabricação; aprovação registrada e etapa concluída.
+- Iniciado o sistema de construção com três estruturas: piso de madeira (4 madeiras), parede de madeira (3 madeiras e 1 fibra) e fogueira de pedras (4 pedras).
+- Criado menu CONSTRUIR com custos e bloqueio de receitas sem materiais suficientes.
+- Implementada prévia translúcida da estrutura e posicionamento por toque no Android ou clique no PC; os materiais são consumidos ao confirmar a colocação.
+- Pendente: teste real no Chrome Android e desktop; Etapa 7 permanece em andamento.
+
 ## Etapa 6 — deploy confirmado
 - GitHub Actions confirmou a publicação do commit `ec7fae3855f24a704220dac6aa5f0f8d77fa9369` com conclusão `success` (execução 47555372760).
 - A versão da fabricação está publicada no GitHub Pages.
