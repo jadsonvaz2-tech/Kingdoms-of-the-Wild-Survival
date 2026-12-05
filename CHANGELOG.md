@@ -1,3 +1,8 @@
+## Etapa 2 — revisão de controles para Android
+- Revisados no código o personagem 3D articulado, joystick analógico, movimento relativo à câmera, câmera livre, alternância de perspectiva, corrida, salto e animações.
+- Reforçada a limpeza de entradas quando o documento perde visibilidade, recebe `blur` ou inicia `pagehide`, para evitar joystick/corrida/câmera presos ao alternar de aplicativo ou bloquear a tela.
+- Aguardando novo teste do usuário no Android para validar movimento, corrida, salto, câmera e retorno após alternar/bloquear o aparelho. Etapa 2 permanece em revisão.
+
 ## Etapa 1 — aprovada no Android
 - Usuário confirmou que a versão publicada abriu normalmente no celular, com tela e controles funcionando.
 - GitHub Actions concluiu com sucesso a validação automatizada do módulo JavaScript e a publicação no GitHub Pages.
