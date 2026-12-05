@@ -1,3 +1,8 @@
+## Etapa 1 — fallback de carregamento do Three.js
+- Substituída a importação única via import map por carregamento dinâmico com tentativa primária no jsDelivr e alternativa no unpkg, mantendo a mesma versão 0.170.0.
+- Se os dois servidores falharem, o jogo mostra uma mensagem específica e permite tentar novamente.
+- Pendente: aguardar validação automatizada/deploy e testar o fluxo real em Android e PC.
+
 ## Etapa 1 — reforço de inicialização e validação automatizada
 - Adicionada tela de erro com instruções e botão de nova tentativa para falhas de WebGL 2, carregamento de scripts e rejeições não tratadas.
 - Pipeline do GitHub Actions agora roda em push para `main` e valida a sintaxe do módulo principal com `node --check`, além de conferir elementos essenciais do HTML antes do deploy.
