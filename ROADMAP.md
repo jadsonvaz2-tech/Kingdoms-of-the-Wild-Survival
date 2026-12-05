@@ -144,6 +144,17 @@ Critérios desta revisão:
 - [x] Testar criação de canteiros, plantio, crescimento, interação direta pelo botão INTERAGIR/tecla E e colheita no Android — usuário confirmou: “Td certo”.
 
 ## Etapa 9 — Animais domésticos
+- [x] Criar galinhas e cabras em modelos 3D no ambiente inicial.
+- [x] Implementar movimentação autônoma simples: circulação ao redor da área inicial e acompanhamento do jogador após domesticação.
+- [x] Permitir domesticar cada animal oferecendo 1 fruta silvestre pelo botão INTERAGIR/tecla E.
+- [x] Implementar produção temporizada: galinhas produzem ovos e cabras produzem leite durante o jogo ativo.
+- [x] Permitir recolher ovos e leite pela interação, integrando os produtos à mochila e respeitando a capacidade.
+- [x] Priorizar a interação com animais próximos e exibir instruções contextuais na tela.
+- [ ] Validar no Android a aparência, aproximação, alimentação, domesticação, acompanhamento, produção e coleta; aguardar confirmação do usuário.
+
+**Status: implementação inicial concluída; aguardando validação automatizada/deploy e teste Android. Não aprovada ainda.**
+
+## Etapa 10 — Desenvolvimento da aldeia
 ## Etapa 10 — Desenvolvimento da aldeia
 ## Etapa 11 — Habitantes
 ## Etapa 12 — Profissões
