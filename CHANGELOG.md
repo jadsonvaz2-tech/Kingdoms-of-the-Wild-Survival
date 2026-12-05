@@ -1,3 +1,8 @@
+## Etapa 6 — deploy confirmado
+- GitHub Actions confirmou a publicação do commit `ec7fae3855f24a704220dac6aa5f0f8d77fa9369` com conclusão `success` (execução 47555372760).
+- A versão da fabricação está publicada no GitHub Pages.
+- A etapa continua aguardando teste real do usuário para validar as três receitas, o consumo de materiais, o armazenamento e os controles no Android/desktop.
+
 ## Etapa 6 — primeira implementação de fabricação
 - Adicionadas três receitas iniciais: machado de pedra, picareta de pedra e lança simples.
 - A tela de fabricação informa os ingredientes exigidos e a quantidade disponível na mochila.
