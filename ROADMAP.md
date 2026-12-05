@@ -1,11 +1,30 @@
 # Roadmap oficial — Kingdoms of the Wild – Survival
 
+## Revisão geral de qualidade — iniciada em 05/12/2026
+O projeto está passando por uma auditoria sequencial desde a Etapa 1. As aprovações anteriores continuam registradas como histórico do desenvolvimento, mas cada etapa será reavaliada contra o comportamento real do jogo. Não avançar de etapa enquanto houver requisito essencial sem implementação ou teste.
+
+Critérios desta revisão:
+- Conferir código e interface, não apenas descrições no changelog.
+- Distinguir recurso visual, recurso parcialmente funcional e mecânica realmente jogável.
+- Corrigir falhas sem remover sistemas já aprovados.
+- Validar publicação e, quando possível, executar verificações automatizadas.
+- Solicitar teste do usuário em Android e PC antes de voltar a marcar uma etapa como aprovada.
+
+
 ## Etapa 1 — Fundação do projeto
 - [x] Reiniciar o repositório e remover os arquivos da implementação anterior.
 - [x] Definir jogo 3D real para navegador, com Three.js/WebGL.
 - [x] Definir selva densa como cenário inicial obrigatório.
 - [x] Definir arquitetura para PC e Android.
 - [x] Validar build e deploy do GitHub Pages com sucesso (03/12/2026).
+- [x] Confirmar estrutura web baseada em HTML/CSS/JavaScript, Three.js/WebGL e publicação pelo GitHub Pages.
+- [x] Confirmar que o Three.js é carregado de CDN externo (jsDelivr), portanto o primeiro carregamento depende de internet.
+- [ ] Criar verificação automatizada de sintaxe e integridade antes da publicação.
+- [ ] Definir tratamento visível de falha quando o WebGL ou o CDN não carregar.
+- [ ] Avaliar estratégia de dependência local ou fallback para o Three.js, sem quebrar GitHub Pages.
+- [ ] Revalidar o fluxo de publicação após adicionar verificações automatizadas.
+
+**Revisão da Etapa 1:** estrutura mínima do jogo e publicação existem; robustez de carregamento e validação automatizada continuam pendentes. A etapa permanece em revisão até esses itens serem resolvidos e testados.
 
 ## Etapa 2 — Sobrevivente e movimentação 3D
 - [x] Criar personagem provisório em malha 3D para validar escala e movimento.
@@ -54,14 +73,20 @@
 
 **Status: Etapa 4 concluída e aprovada pelo usuário.**
 ## Etapa 5 — Coleta e recursos
+
+**Revisão técnica: reaberta.** A implementação atual cria nós coletáveis separados de troncos e rochas decorativas. O código não conecta o machado às árvores nem a picareta às rochas do cenário. Portanto, a coleta direta de árvores e mineração de rochas ainda não está implementada, mesmo que a coleta dos nós de recursos funcione.
 - [x] Criar pontos de coleta de madeira, pedra e fibra vegetal no mundo, próximos à área inicial.
 - [x] Implementar coleta por botão INTERAGIR no Android e tecla E no PC, com verificação de proximidade.
 - [x] Integrar recursos coletados à mochila de 12 espaços, com pilhas de até 20 unidades.
 - [x] Atualizar a interface da mochila para mostrar os itens e quantidades coletadas.
 - [x] Testar a versão corrigida no Chrome Android após resolver a tela 3D em branco — usuário confirmou aprovação.
 - [x] Confirmar funcionamento geral da implementação da Etapa 5 após a correção de sintaxe e atualização do deploy.
-- [ ] Refinar distribuição e variedade dos pontos de coleta em uma revisão futura.
-**Status: Etapa 5 concluída e aprovada pelo usuário.**
+- [ ] Refinar distribuição e variedade dos pontos de coleta.
+- [ ] Implementar corte direto de árvores com machado, reação/queda da árvore e obtenção de madeira.
+- [ ] Implementar mineração direta de rochas com picareta, reação/quebra da rocha e obtenção de pedra.
+- [ ] Validar ferramentas, alcance, feedback visual/sonoro, inventário e controles em Android e PC.
+
+**Status atual da revisão: pendente. A aprovação histórica não cobre as mecânicas de corte e mineração que ainda não existem.**
 
 ## Etapa 6 — Fabricação
 - [x] Criar receitas iniciais para machado de pedra, picareta de pedra e lança simples.
@@ -90,7 +115,6 @@
 - [x] Criar canteiro de cultivo posicionável no terreno e integrado à construção (4 madeiras + 2 fibras).
 - [x] Criar sementes por troca de fibras, plantio em canteiro, crescimento visual em 45 segundos de tempo de jogo e colheita.
 - [x] Integrar sementes e frutas silvestres à mochila de 12 espaços.
-- [ ] Testar criação de canteiros, plantio, crescimento e colheita no Chrome Android e desktop.
 - [ ] Testar criação de canteiros, plantio, crescimento e colheita no Chrome Android e desktop.
 
 ## Etapa 9 — Animais domésticos
