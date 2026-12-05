@@ -118,6 +118,8 @@ Critérios desta revisão:
 **Status: Etapa 6 concluída e aprovada pelo usuário após teste no Android.**
 
 ## Etapa 7 — Construção
+
+**Revisão técnica atual — 05/12/2026: em validação Android.** A aprovação histórica permanece registrada; a auditoria encontrou e corrigiu a divergência entre a prévia translúcida e o ponto real de colocação. A prévia agora acompanha o ponto indicado pelo toque/clique no terreno. Aguardando publicação e novo teste Android antes de confirmar novamente a etapa.
 - [x] Criar menu de construção com piso de madeira, parede de madeira e fogueira de pedras.
 - [x] Exibir custos de materiais e bloquear seleção quando a mochila não tiver recursos suficientes.
 - [x] Implementar posicionamento no terreno por toque no Android ou clique no PC, com prévia visual e grade simples.
