@@ -1,3 +1,8 @@
+## Etapa 1 — aprovada no Android
+- Usuário confirmou que a versão publicada abriu normalmente no celular, com tela e controles funcionando.
+- GitHub Actions concluiu com sucesso a validação automatizada do módulo JavaScript e a publicação no GitHub Pages.
+- Etapa 1 marcada como concluída e aprovada para o escopo atual. Testes de cenários de falha e compatibilidade com PC ficam para uma rodada futura, conforme combinado.
+
 ## Etapa 1 — fallback de carregamento do Three.js
 - Substituída a importação única via import map por carregamento dinâmico com tentativa primária no jsDelivr e alternativa no unpkg, mantendo a mesma versão 0.170.0.
 - Se os dois servidores falharem, o jogo mostra uma mensagem específica e permite tentar novamente.
