@@ -119,12 +119,14 @@ Critérios desta revisão:
 
 ## Etapa 7 — Construção
 
-**Revisão técnica atual — 05/12/2026: em validação Android.** A aprovação histórica permanece registrada. A prévia agora começa à frente do personagem e é movimentada pelo joystick, relativa à orientação da câmera; o personagem fica parado durante o posicionamento. As posições são ajustadas a uma grade de 2 metros (snap), e a construção final usa exatamente a posição ajustada exibida na prévia. Toque no terreno para confirmar; ESC cancela no PC. Aguardando publicação e novo teste Android antes de confirmar novamente a etapa.
+**Aprovação confirmada pelo usuário — 05/12/2026.** A prévia começa à frente do personagem e é movimentada pelo joystick, relativa à orientação da câmera; o personagem fica parado durante o posicionamento. As posições usam grade de 2 metros. A parede encaixa (snap) automaticamente nas bordas da fundação, ajustando sua orientação. O modo de construção tem botão CANCELAR e oculta informações que atrapalham a visualização. Toque no terreno para confirmar; ESC também cancela no PC.
 - [x] Criar menu de construção com piso de madeira, parede de madeira e fogueira de pedras.
 - [x] Exibir custos de materiais e bloquear seleção quando a mochila não tiver recursos suficientes.
 - [x] Implementar posicionamento no terreno por toque no Android ou clique no PC, com prévia visual e grade simples.
 - [x] Consumir os materiais ao confirmar a colocação da estrutura.
-- [x] Testar seleção, posicionamento, consumo de materiais e controles no Chrome Android e desktop — aprovação informada pelo usuário.
+- [x] Testar seleção, posicionamento, consumo de materiais e controles no Android — aprovação confirmada pelo usuário em 05/12/2026.
+- [x] Adicionar botão CANCELAR para remover a prévia sem consumir materiais e simplificar a interface durante a construção.
+- [x] Fazer a parede encaixar automaticamente nas bordas da fundação, com rotação alinhada.
 - [ ] Refinar alinhamento, rotação e variedade das construções em revisão futura.
 - [x] Registrar aprovação do usuário para a Etapa 7.
 
