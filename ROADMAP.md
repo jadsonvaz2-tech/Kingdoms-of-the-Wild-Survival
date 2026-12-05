@@ -80,9 +80,18 @@
 - [x] Exibir custos de materiais e bloquear seleção quando a mochila não tiver recursos suficientes.
 - [x] Implementar posicionamento no terreno por toque no Android ou clique no PC, com prévia visual e grade simples.
 - [x] Consumir os materiais ao confirmar a colocação da estrutura.
-- [ ] Testar seleção, posicionamento, consumo de materiais e controles no Chrome Android e desktop.
-- [ ] Refinar alinhamento, rotação e variedade das construções após o teste real.
+- [x] Testar seleção, posicionamento, consumo de materiais e controles no Chrome Android e desktop — aprovação informada pelo usuário.
+- [ ] Refinar alinhamento, rotação e variedade das construções em revisão futura.
+- [x] Registrar aprovação do usuário para a Etapa 7.
+
+**Status: Etapa 7 concluída e aprovada pelo usuário.**
 ## Etapa 8 — Agricultura
+- [x] Iniciar a implementação sem alterar os sistemas aprovados das Etapas 1 a 7.
+- [ ] Criar canteiro de cultivo posicionável no terreno e integrado à construção.
+- [ ] Criar sementes, plantio, crescimento visual por tempo de jogo e colheita.
+- [ ] Integrar sementes e colheitas à mochila de 12 espaços.
+- [ ] Testar criação de canteiros, plantio, crescimento e colheita no Chrome Android e desktop.
+
 ## Etapa 9 — Animais domésticos
 ## Etapa 10 — Desenvolvimento da aldeia
 ## Etapa 11 — Habitantes
