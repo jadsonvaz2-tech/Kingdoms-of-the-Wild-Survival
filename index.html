@@ -418,13 +418,25 @@ function consumeIngredients(needs){
   for(const slot of inventory){if(slot&&slot.type===type){const take=Math.min(slot.count,remaining);slot.count-=take;remaining-=take;if(slot.count===0)inventory[inventory.indexOf(slot)]=null;if(!remaining)break}}
  }
 }
-function canStoreCrafted(type){
- return inventory.some(s=>s&&s.type===type&&s.count<20)||inventory.some(s=>s===null);
+function canStoreCrafted(type,needs={}){
+ const simulated=inventory.map(slot=>slot?{type:slot.type,count:slot.count}:null);
+ for(const [ingredient,amount] of Object.entries(needs)){
+  let remaining=amount;
+  for(let i=0;i<simulated.length&&remaining>0;i++){
+   const slot=simulated[i];
+   if(slot&&slot.type===ingredient){
+    const take=Math.min(slot.count,remaining);
+    slot.count-=take;remaining-=take;
+    if(slot.count===0)simulated[i]=null;
+   }
+  }
+ }
+ return simulated.some(slot=>slot&&slot.type===type&&slot.count<20)||simulated.some(slot=>slot===null);
 }
 function craftItem(type){
  const recipe=craftingRecipes.find(r=>r.id===type);if(!recipe)return;
  if(!hasIngredients(recipe.needs)){showMessage('Faltam materiais para essa receita.');return}
- if(!canStoreCrafted(type)){showMessage('Mochila cheia! Libere um espaço antes de fabricar.');return}
+ if(!canStoreCrafted(type,recipe.needs)){showMessage('Mochila cheia! Libere um espaço antes de fabricar.');return}
  consumeIngredients(recipe.needs);
  if(!addToInventory(type,1)){showMessage('Não foi possível guardar o item.');return}
  showMessage('Fabricado: '+recipe.name);
@@ -436,7 +448,7 @@ function renderInventory(){
 }
 function renderCrafting(){
  panelTitle.textContent='FABRICAÇÃO';
- panelBody.innerHTML='<p class="panelNote">Escolha uma receita. Os materiais necessários serão retirados da mochila quando a fabricação for concluída.</p><div id="craftRecipes">'+craftingRecipes.map(r=>{const needs=Object.entries(r.needs).map(([type,n])=>resourceDefinitions[type].icon+' '+n+' '+resourceDefinitions[type].label+' (você tem '+countItem(type)+')').join(' · ');const ready=hasIngredients(r.needs)&&canStoreCrafted(r.id);return '<article class="craftRecipe"><div class="craftRecipeHead"><span class="craftIcon">'+r.icon+'</span><span class="craftName">'+r.name+'</span></div><div class="craftDesc">'+r.description+'</div><div class="craftNeeds">Necessário: '+needs+'</div><button class="craftButton" data-craft="'+r.id+'" '+(ready?'':'disabled')+'>FABRICAR</button></article>'}).join('')+'</div><button id="backInventory" class="panelButton">VOLTAR À MOCHILA</button>';
+ panelBody.innerHTML='<p class="panelNote">Escolha uma receita. Os materiais necessários serão retirados da mochila quando a fabricação for concluída.</p><div id="craftRecipes">'+craftingRecipes.map(r=>{const needs=Object.entries(r.needs).map(([type,n])=>resourceDefinitions[type].icon+' '+n+' '+resourceDefinitions[type].label+' (você tem '+countItem(type)+')').join(' · ');const ready=hasIngredients(r.needs)&&canStoreCrafted(r.id,r.needs);return '<article class="craftRecipe"><div class="craftRecipeHead"><span class="craftIcon">'+r.icon+'</span><span class="craftName">'+r.name+'</span></div><div class="craftDesc">'+r.description+'</div><div class="craftNeeds">Necessário: '+needs+'</div><button class="craftButton" data-craft="'+r.id+'" '+(ready?'':'disabled')+'>FABRICAR</button></article>'}).join('')+'</div><button id="backInventory" class="panelButton">VOLTAR À MOCHILA</button>';
 }
 
 
