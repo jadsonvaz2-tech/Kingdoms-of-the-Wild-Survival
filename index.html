@@ -70,6 +70,8 @@
 .craftNeeds{font-size:10px;color:#d9cda7;margin:7px 0}
 .craftButton{width:100%;min-height:38px;border:1px solid #d9d0a866;border-radius:9px;background:#788b56;color:#10190f;font-weight:850}
 .craftButton:disabled{opacity:.42;background:#555e4c;color:#e0e0d8}
+
+#buildRecipes{display:grid;gap:9px}.buildRecipe{padding:11px;border:1px solid #d9d0a866;border-radius:12px;background:#0b130e99}.buildRecipe b{display:block;color:#f1ecd9;font-size:13px}.buildRecipe p{margin:5px 0;color:#d2d9c6;font-size:11px}.buildRecipe button{width:100%;min-height:38px;border:1px solid #d9d0a866;border-radius:9px;background:#788b56;color:#10190f;font-weight:850}.buildRecipe button:disabled{opacity:.4}#buildHint{position:fixed;left:50%;top:calc(max(35%,env(safe-area-inset-top) + 140px));transform:translateX(-50%);padding:9px 13px;background:#101b16ed;border:1px solid #e8e2c777;border-radius:10px;color:#f1ecd9;font-size:11px;display:none;z-index:5;text-align:center;pointer-events:none}
 </style>
 </head>
 <body>
@@ -82,7 +84,7 @@
  <div class="statLine"><span>SEDE</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
  <div class="statLine"><span>ENERGIA</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
 </div>
-<div id="topActions"><button id="inventoryBtn" class="topAction">MOCHILA · I</button><button id="menuBtn" class="topAction">MENU · Esc</button></div>
+<div id="topActions"><button id="inventoryBtn" class="topAction">MOCHILA · I</button><button id="buildBtn" class="topAction">CONSTRUIR</button><button id="menuBtn" class="topAction">MENU · Esc</button></div>
 <div id="panelShade" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
  <section id="gamePanel"><div id="panelHead"><div id="panelTitle">MOCHILA</div><button id="closePanel" aria-label="Fechar">×</button></div><div id="panelBody"></div></section>
 </div>
@@ -96,7 +98,7 @@
 <div id="lookHint">ARRASTE A TELA PARA OLHAR 360°</div>
 <div id="exploreHud"><span id="compass">N ↑</span><span id="coordinates">X 000 · Z 000</span><span id="regionName">MATA CENTRAL</span></div>
 <div id="landmarkHint"></div>
-<div id="resourcePrompt"></div>
+<div id="resourcePrompt"></div><div id="buildHint">Escolha uma construção e toque no terreno para posicionar. ESC cancela.</div>
 <div id="message"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
@@ -340,6 +342,59 @@ function renderCrafting(){
  panelBody.innerHTML='<p class="panelNote">Escolha uma receita. Os materiais necessários serão retirados da mochila quando a fabricação for concluída.</p><div id="craftRecipes">'+craftingRecipes.map(r=>{const needs=Object.entries(r.needs).map(([type,n])=>resourceDefinitions[type].icon+' '+n+' '+resourceDefinitions[type].label+' (você tem '+countItem(type)+')').join(' · ');const ready=hasIngredients(r.needs)&&canStoreCrafted(r.id);return '<article class="craftRecipe"><div class="craftRecipeHead"><span class="craftIcon">'+r.icon+'</span><span class="craftName">'+r.name+'</span></div><div class="craftDesc">'+r.description+'</div><div class="craftNeeds">Necessário: '+needs+'</div><button class="craftButton" data-craft="'+r.id+'" '+(ready?'':'disabled')+'>FABRICAR</button></article>'}).join('')+'</div><button id="backInventory" class="panelButton">VOLTAR À MOCHILA</button>';
 }
 
+
+const buildingRecipes=[
+ {id:'floor',name:'Piso de madeira',icon:'🪵',desc:'Plataforma quadrada para iniciar uma estrutura.',needs:{wood:4}},
+ {id:'wall',name:'Parede de madeira',icon:'🪚',desc:'Painel simples para delimitar um abrigo.',needs:{wood:3,fiber:1}},
+ {id:'firepit',name:'Fogueira de pedras',icon:'🔥',desc:'Círculo de pedras para uma área de fogo.',needs:{stone:4}}
+];
+let buildingMode=false,selectedBuilding=null,buildingGhost=null;
+const buildHint=document.querySelector('#buildHint');
+const buildRaycaster=new THREE.Raycaster(),buildPointer=new THREE.Vector2();
+const groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+function renderBuildingMenu(){
+ panelTitle.textContent='CONSTRUÇÃO';
+ panelBody.innerHTML='<p class="panelNote">Escolha uma estrutura. Os materiais serão descontados quando você posicionar a construção no terreno.</p><div id="buildRecipes">'+buildingRecipes.map(r=>{const costs=Object.entries(r.needs).map(([t,n])=>resourceDefinitions[t].icon+' '+n+' '+resourceDefinitions[t].label+' (tem '+countItem(t)+')').join(' · ');const ready=hasIngredients(r.needs);return '<article class="buildRecipe"><b>'+r.icon+' '+r.name+'</b><p>'+r.desc+'</p><p>Materiais: '+costs+'</p><button data-build="'+r.id+'" '+(ready?'':'disabled')+'>ESCOLHER LOCAL</button></article>'}).join('')+'</div><button id="backInventory" class="panelButton">VOLTAR À MOCHILA</button>';
+}
+function makeStructure(type){
+ const g=new THREE.Group();
+ const woodMat=new THREE.MeshStandardMaterial({color:0x805632,roughness:1});
+ const darkWood=new THREE.MeshStandardMaterial({color:0x543a25,roughness:1});
+ const stoneMat=new THREE.MeshStandardMaterial({color:0x777b70,roughness:1});
+ if(type==='floor'){
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(2,0.18,2),woodMat);deck.position.y=.09;deck.castShadow=true;deck.receiveShadow=true;g.add(deck);
+  for(let z=-.8;z<=.81;z+=.4){const seam=new THREE.Mesh(new THREE.BoxGeometry(1.94,.012,.025),darkWood);seam.position.set(0,.185,z);g.add(seam)}
+ }else if(type==='wall'){
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(2,1.8,.16),woodMat);panel.position.y=.9;panel.castShadow=true;panel.receiveShadow=true;g.add(panel);
+  for(const x of [-.92,.92]){const post=new THREE.Mesh(new THREE.BoxGeometry(.13,1.95,.22),darkWood);post.position.set(x,.97,0);post.castShadow=true;g.add(post)}
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(2.08,.14,.22),darkWood);beam.position.y=1.88;g.add(beam);
+ }else{
+  for(let i=0;i<10;i++){const a=i*Math.PI*2/10;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.34,0),stoneMat);rock.position.set(Math.cos(a)*.7,.22,Math.sin(a)*.7);rock.scale.set(1,.72,1);rock.castShadow=true;g.add(rock)}
+  const ash=new THREE.Mesh(new THREE.CircleGeometry(.48,16),new THREE.MeshStandardMaterial({color:0x342c20,roughness:1}));ash.rotation.x=-Math.PI/2;ash.position.y=.035;g.add(ash);
+ }
+ return g;
+}
+function beginBuilding(type){
+ const recipe=buildingRecipes.find(r=>r.id===type);if(!recipe)return;
+ if(!hasIngredients(recipe.needs)){showMessage('Materiais insuficientes.');return}
+ buildingMode=true;selectedBuilding=recipe;buildingGhost=makeStructure(type);
+ buildingGhost.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.45;o.material.depthWrite=false}});
+ scene.add(buildingGhost);buildHint.textContent='Posicione '+recipe.name+' tocando no terreno. ESC cancela.';buildHint.style.display='block';closePanel();
+}
+function cancelBuilding(){buildingMode=false;selectedBuilding=null;buildHint.style.display='none';if(buildingGhost){scene.remove(buildingGhost);buildingGhost=null}}
+function getBuildPoint(e){
+ const rect=renderer.domElement.getBoundingClientRect();buildPointer.x=((e.clientX-rect.left)/rect.width)*2-1;buildPointer.y=-((e.clientY-rect.top)/rect.height)*2+1;buildRaycaster.setFromCamera(buildPointer,camera);const p=new THREE.Vector3();if(!buildRaycaster.ray.intersectPlane(groundPlane,p))return null;p.x=Math.round(p.x/2)*2;p.z=Math.round(p.z/2)*2;return p;
+}
+function placeBuilding(e){
+ if(!buildingMode||!selectedBuilding)return;
+ const p=getBuildPoint(e);if(!p)return;
+ if(!hasIngredients(selectedBuilding.needs)){showMessage('Materiais insuficientes.');cancelBuilding();return}
+ consumeIngredients(selectedBuilding.needs);
+ const structure=makeStructure(selectedBuilding.id);structure.position.copy(p);scene.add(structure);
+ showMessage(selectedBuilding.name+' construído!');
+ cancelBuilding();
+}
+
 function findNearestResource(){
  let nearest=null,dist=2.65;
  for(const node of resourceNodes){if(!node.userData.active)continue;const d=Math.hypot(playerPos.x-node.position.x,playerPos.z-node.position.z);if(d<dist){dist=d;nearest=node}}
@@ -376,7 +431,7 @@ let lookPointer=null,lastX=0,lastY=0;
 renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==2&&e.button!==0)return;lookPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
 renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId!==lookPointer)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.0042;pitch=Math.max(-1.12,Math.min(.48,pitch-dy*.0035))});
 function releaseLook(e){if(e.pointerId===lookPointer)lookPointer=null}
-renderer.domElement.addEventListener('pointerup',releaseLook);renderer.domElement.addEventListener('pointercancel',releaseLook);renderer.domElement.addEventListener('lostpointercapture',releaseLook);renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+renderer.domElement.addEventListener('pointerup',e=>{if(buildingMode){placeBuilding(e);return}releaseLook(e)});renderer.domElement.addEventListener('pointercancel',releaseLook);renderer.domElement.addEventListener('lostpointercapture',releaseLook);renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 document.querySelector('#mode').addEventListener('click',()=>{firstPerson=!firstPerson;showMessage(firstPerson?'Visão em primeira pessoa':'Visão em terceira pessoa')});
 const runBtn=document.querySelector('#run');
 function stopRun(){runHeld=false;runBtn.classList.remove('active')}
@@ -392,6 +447,7 @@ function closePanel(){panelShade.classList.remove('open');gamePaused=false;move.
 function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPointer=null;lookPointer=null;stick.style.transform='translate(0,0)';for(const k in keys)keys[k]=false;stopRun();panelShade.classList.add('open');
  if(mode==='inventory'){panelTitle.textContent='MOCHILA';renderInventory();}
  else if(mode==='crafting'){renderCrafting();}
+ else if(mode==='building'){renderBuildingMenu();}
  else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
@@ -399,16 +455,19 @@ panelBody.addEventListener('click',e=>{
  const craft=e.target.closest('[data-craft]');if(craft&&!craft.disabled){craftItem(craft.dataset.craft);return}
  if(e.target.closest('#openCrafting')){openPanel('crafting');return}
  if(e.target.closest('#backInventory')){openPanel('inventory');return}
+ const build=e.target.closest('[data-build]');if(build&&!build.disabled){beginBuilding(build.dataset.build);return}
 });
+document.querySelector('#buildBtn').addEventListener('click',()=>openPanel('building'));
 document.querySelector('#inventoryBtn').addEventListener('click',()=>panelShade.classList.contains('open')?closePanel():openPanel('inventory'));
 document.querySelector('#menuBtn').addEventListener('click',()=>panelShade.classList.contains('open')?closePanel():openPanel('menu'));
 document.querySelector('#closePanel').addEventListener('click',closePanel);
 panelShade.addEventListener('pointerdown',e=>{if(e.target===panelShade)closePanel()});
-const keys={};addEventListener('keydown',e=>{if(e.code==='KeyI'){e.preventDefault();panelShade.classList.contains('open')?closePanel():openPanel('inventory');return}if(e.code==='KeyC'){e.preventDefault();panelShade.classList.contains('open')?openPanel('crafting'):openPanel('crafting');return}if(e.code==='KeyE'&&!e.repeat){e.preventDefault();collectNearest();return}if(e.code==='Escape'){e.preventDefault();panelShade.classList.contains('open')?closePanel():openPanel('menu');return}if(gamePaused)return;keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='Space'&&onGround){verticalVelocity=5.2;onGround=false}if(e.code==='KeyV'){firstPerson=!firstPerson;showMessage(firstPerson?'Primeira pessoa':'Terceira pessoa')}});
+const keys={};addEventListener('keydown',e=>{if(e.code==='KeyI'){e.preventDefault();panelShade.classList.contains('open')?closePanel():openPanel('inventory');return}if(e.code==='KeyC'){e.preventDefault();panelShade.classList.contains('open')?openPanel('crafting'):openPanel('crafting');return}if(e.code==='KeyE'&&!e.repeat){e.preventDefault();collectNearest();return}if(e.code==='Escape'){e.preventDefault();if(buildingMode){cancelBuilding();return}panelShade.classList.contains('open')?closePanel():openPanel('menu');return}if(gamePaused)return;keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='Space'&&onGround){verticalVelocity=5.2;onGround=false}if(e.code==='KeyV'){firstPerson=!firstPerson;showMessage(firstPerson?'Primeira pessoa':'Terceira pessoa')}});
 addEventListener('keyup',e=>keys[e.code]=false);
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;stopRun();move.x=0;move.y=0;stick.style.transform='translate(0,0)';joyPointer=null;lookPointer=null});
 const clock=new THREE.Clock();let walkPhase=0;let animBlend=0;
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(gamePaused){renderer.render(scene,camera);return}
+ if(buildingMode&&buildingGhost){const center=new THREE.Vector3();camera.getWorldDirection(center);const p=playerPos.clone().add(center.multiplyScalar(5));p.y=0;p.x=Math.round(p.x/2)*2;p.z=Math.round(p.z/2)*2;buildingGhost.position.lerp(p,.3)}
  let ix=move.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
  let iy=move.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
  const mag=Math.hypot(ix,iy);if(mag>1){ix/=mag;iy/=mag}
