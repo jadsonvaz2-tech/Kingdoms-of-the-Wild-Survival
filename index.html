@@ -361,6 +361,9 @@ const resourceDefinitions={
  
 // Etapa 9: animais domésticos com alimentação, confiança, acompanhamento e produção.
 const domesticAnimals=[];
+// Etapa 11: habitantes iniciais da aldeia, com circulação local e interação.
+const villagers=[];
+let villageCenterPosition=null;
 let domesticElapsedTime=0;
 const animalMaterials={
  fur:new THREE.MeshStandardMaterial({color:0xe4dfc9,roughness:1}),
@@ -395,6 +398,48 @@ function makeDomesticAnimal(type,x,z){
 makeDomesticAnimal('chicken',5.5,-2.2);
 makeDomesticAnimal('chicken',7.2,-4.1);
 makeDomesticAnimal('goat',-6.2,-3.2);
+const villagerMaterials={skin:new THREE.MeshStandardMaterial({color:0xc9966e,roughness:1}),cloth:[0x6c8050,0x8a6044,0x526d83].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1})),pants:new THREE.MeshStandardMaterial({color:0x514537,roughness:1}),hair:new THREE.MeshStandardMaterial({color:0x38291f,roughness:1}),leather:new THREE.MeshStandardMaterial({color:0x765333,roughness:1})};
+function makeVillager(name,index,x,z){
+ const group=new THREE.Group();group.position.set(x,0,z);
+ const shirt=villagerMaterials.cloth[index%villagerMaterials.cloth.length];
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.27,.55,4,8),shirt);torso.position.y=1.12;torso.castShadow=true;group.add(torso);
+ const belt=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.09,10),villagerMaterials.leather);belt.position.y=.88;group.add(belt);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),villagerMaterials.skin);head.position.y=1.72;head.castShadow=true;group.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.225,12,8),villagerMaterials.hair);hair.position.set(0,1.82,.025);hair.scale.set(1,.55,1);group.add(hair);
+ for(const side of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.42,3,7),shirt);arm.position.set(side*.34,1.18,0);arm.rotation.z=side*-.12;arm.castShadow=true;group.add(arm);
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.48,3,7),villagerMaterials.pants);leg.position.set(side*.13,.39,0);leg.castShadow=true;group.add(leg);
+ }
+ group.userData={name,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),timer:1+index*.7,phase:index*1.8,step:0,dialogue:index};
+ scene.add(group);villagers.push(group);return group;
+}
+function foundVillage(position){
+ if(villageCenterPosition)return;
+ villageCenterPosition=position.clone();
+ makeVillager('Aldeã Lia',0,position.x-3.4,position.z+2.4);
+ makeVillager('Aldeão Bento',1,position.x+3.1,position.z+2.8);
+ makeVillager('Aldeã Rosa',2,position.x+.2,position.z-4.0);
+ showMessage('Três habitantes chegaram à aldeia!');
+}
+function nearestVillager(){
+ let nearest=null,dist=3.5;
+ for(const villager of villagers){const d=Math.hypot(playerPos.x-villager.position.x,playerPos.z-villager.position.z);if(d<dist){dist=d;nearest=villager}}
+ return nearest?{villager:nearest,distance:dist}:null;
+}
+function interactVillager(villager){
+ const lines=['Lia: Que bom ver a aldeia crescendo! Um dia teremos casas para todos.','Bento: Este lugar tem terra fértil. Podemos construir um povoado próspero.','Rosa: A mata é bonita, mas precisamos cuidar uns dos outros por aqui.'];
+ const data=villager.userData;showMessage(lines[data.dialogue%lines.length]);data.dialogue=(data.dialogue+1)%lines.length;
+}
+function updateVillagers(dt){
+ for(const villager of villagers){
+  const d=villager.userData;d.phase+=dt;d.timer-=dt;
+  if(d.timer<=0){const angle=Math.random()*Math.PI*2,radius=1.2+Math.random()*4.2;d.target.set(d.home.x+Math.cos(angle)*radius,0,d.home.z+Math.sin(angle)*radius);d.timer=3.5+Math.random()*4.5}
+  const dx=d.target.x-villager.position.x,dz=d.target.z-villager.position.z,dist=Math.hypot(dx,dz);
+  if(dist>.12){const step=Math.min(dist,1.05*dt);villager.position.x+=dx/dist*step;villager.position.z+=dz/dist*step;villager.rotation.y=Math.atan2(-dx,-dz);d.step+=dt*3}
+  villager.position.y=Math.abs(Math.sin(d.phase*2.2))*(dist>.12?.025:.008);
+  for(let i=0;i<villager.children.length;i++){const part=villager.children[i];if(i>=4)part.rotation.x=dist>.12?Math.sin(d.step+(i%2)*Math.PI)*.22:Math.sin(d.phase*1.4+i)*.025}
+ }
+}
 function nearestDomesticAnimal(){
  let nearest=null,dist=3.4;
  for(const animal of domesticAnimals){const d=Math.hypot(playerPos.x-animal.position.x,playerPos.z-animal.position.z);if(d<dist){dist=d;nearest=animal}}
@@ -548,7 +593,7 @@ function renderVillage(){
  panelTitle.textContent='DESENVOLVIMENTO DA ALDEIA';
  const p=getVillageProgress();
  const count=id=>villageStructures.filter(s=>s.type===id).length;
- panelBody.innerHTML='<p class="panelNote"><b>Nível '+p.level+' · '+p.names[p.level]+'</b></p><p class="panelNote">Centro da aldeia: '+(p.center?'construído':'ainda não construído')+'<br>Estruturas de apoio: '+p.support+'<br>Pisos: '+count('floor')+' · Paredes: '+count('wall')+'<br>Fogueiras: '+count('firepit')+' · Canteiros: '+count('farm_plot')+'</p><p class="panelNote">Próximo objetivo: '+p.next+'.'+(p.level<3?' Progresso: '+p.support+'/'+p.required+' estruturas de apoio.':'')+'</p><button class="panelButton" id="openBuildingFromVillage">ABRIR CONSTRUÇÃO</button><button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
+ panelBody.innerHTML='<p class="panelNote"><b>Nível '+p.level+' · '+p.names[p.level]+'</b></p><p class="panelNote">Centro da aldeia: '+(p.center?'construído':'ainda não construído')+'<br>Habitantes: '+villagers.length+'<br>Estruturas de apoio: '+p.support+'<br>Pisos: '+count('floor')+' · Paredes: '+count('wall')+'<br>Fogueiras: '+count('firepit')+' · Canteiros: '+count('farm_plot')+'</p><p class="panelNote">Próximo objetivo: '+p.next+'.'+(p.level<3?' Progresso: '+p.support+'/'+p.required+' estruturas de apoio.':'')+'</p><button class="panelButton" id="openBuildingFromVillage">ABRIR CONSTRUÇÃO</button><button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
 }
 let buildingMode=false,selectedBuilding=null,buildingGhost=null,buildingCursor=null;
 const farmPlots=[];const placedFoundations=[];
@@ -626,7 +671,7 @@ function placeBuilding(e){
  const structure=makeStructure(selectedBuilding.id);structure.position.copy(p);structure.rotation.y=buildingGhost.rotation.y;scene.add(structure);if(selectedBuilding.id==='floor')placedFoundations.push(structure.position.clone());
  if(selectedBuilding.id==='farm_plot')farmPlots.push(structure);
  villageStructures.push({type:selectedBuilding.id,position:p.clone()});
- if(selectedBuilding.id==='village_center')showMessage('A aldeia foi fundada! Consulte DESENVOLVIMENTO no menu.');
+ if(selectedBuilding.id==='village_center'){foundVillage(p);showMessage('A aldeia foi fundada! Consulte DESENVOLVIMENTO no menu.');}
  else showMessage(selectedBuilding.name+' construído!');
  cancelBuilding();
 }
@@ -687,6 +732,8 @@ function findNearestFarmPlot(){
   .sort((a,b)=>a.d-b.d)[0]||null;
 }
 function updateResourcePrompt(){
+ const villagerNear=nearestVillager();
+ if(villagerNear){resourcePrompt.innerHTML='<strong>🧑‍🌾 '+villagerNear.villager.userData.name+'</strong> · INTERAGIR para conversar';resourcePrompt.style.opacity=1;return}
  const animalNear=nearestDomesticAnimal();
  if(animalNear){const d=animalNear.animal.userData;resourcePrompt.innerHTML=!d.tamed?'<strong>🐾 Animal selvagem</strong> · INTERAGIR para alimentar com 1 fruta silvestre':(d.productReady?'<strong>'+(d.type==='chicken'?'🥚 Ovo pronto':'🥛 Leite pronto')+'</strong> · INTERAGIR para recolher':'<strong>'+(d.type==='chicken'?'🐔 Galinha domesticada':'🐐 Cabra domesticada')+'</strong> · produção em andamento · INTERAGIR');resourcePrompt.style.opacity=1;return}
  const farm=findNearestFarmPlot();
@@ -743,6 +790,8 @@ function updateHarvestables(dt){
 }
 function collectNearest(){
  if(gamePaused)return;
+ const villagerNear=nearestVillager();
+ if(villagerNear){interactVillager(villagerNear.villager);return}
  const animalNear=nearestDomesticAnimal();
  if(animalNear){interactDomesticAnimal(animalNear.animal);return}
  const farm=findNearestFarmPlot();
@@ -849,6 +898,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  updateResourcePrompt();
  updateFarms();
  updateDomesticAnimals(dt);
+ updateVillagers(dt);
  updateHarvestables(dt);
  // Mistura suave entre repouso, caminhada, corrida e salto.
  const isRunning=moving&&(runHeld||keys.ShiftLeft||keys.ShiftRight);
