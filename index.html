@@ -460,7 +460,7 @@ const buildingRecipes=[
  {id:'firepit',name:'Fogueira de pedras',icon:'🔥',desc:'Círculo de pedras para uma área de fogo.',needs:{stone:4}}
 ];
 let buildingMode=false,selectedBuilding=null,buildingGhost=null,buildingCursor=null;
-const farmPlots=[];
+const farmPlots=[];const placedFoundations=[];
 const CROP_GROWTH_SECONDS=45;
 const buildHint=document.querySelector('#buildHint');const buildHintText=document.querySelector('#buildHintText');const cancelBuildBtn=document.querySelector('#cancelBuildBtn');
 const buildRaycaster=new THREE.Raycaster(),buildPointer=new THREE.Vector2();
@@ -493,22 +493,39 @@ function makeStructure(type){
  return g;
 }
 function snapBuildPosition(p){return new THREE.Vector3(Math.round(p.x/2)*2,0,Math.round(p.z/2)*2)}
+ function resolveBuildTransform(cursor,type){
+  const position=snapBuildPosition(cursor);let rotation=0;
+  if(type==='wall'&&placedFoundations.length){
+   let best=null;
+   for(const foundation of placedFoundations){
+    const edges=[
+     {position:new THREE.Vector3(foundation.x,0,foundation.z-1),rotation:0},
+     {position:new THREE.Vector3(foundation.x,0,foundation.z+1),rotation:0},
+     {position:new THREE.Vector3(foundation.x-1,0,foundation.z),rotation:Math.PI/2},
+     {position:new THREE.Vector3(foundation.x+1,0,foundation.z),rotation:Math.PI/2}
+    ];
+    for(const edge of edges){const distance=cursor.distanceTo(edge.position);if(!best||distance<best.distance)best={...edge,distance}}
+   }
+   if(best&&best.distance<2.35){position.copy(best.position);rotation=best.rotation}
+  }
+  return {position,rotation};
+ }
 function beginBuilding(type){
  const recipe=buildingRecipes.find(r=>r.id===type);if(!recipe)return;
  if(!hasIngredients(recipe.needs)){showMessage('Materiais insuficientes.');return}
  buildingMode=true;selectedBuilding=recipe;buildingGhost=makeStructure(type);
  buildingGhost.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.45;o.material.depthWrite=false}});
  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
- buildingCursor=playerPos.clone().addScaledVector(forward,4);buildingGhost.position.copy(snapBuildPosition(buildingCursor));
+ buildingCursor=playerPos.clone().addScaledVector(forward,4);const initialTransform=resolveBuildTransform(buildingCursor,type);buildingGhost.position.copy(initialTransform.position);buildingGhost.rotation.y=initialTransform.rotation;
  scene.add(buildingGhost);document.body.classList.add('building-mode');buildHintText.textContent='Mova a prévia e toque para construir';closePanel();
 }
 function cancelBuilding(){buildingMode=false;selectedBuilding=null;buildingCursor=null;document.body.classList.remove('building-mode');if(buildingGhost){scene.remove(buildingGhost);buildingGhost=null}}
 function placeBuilding(e){
  if(!buildingMode||!selectedBuilding||!buildingGhost)return;
- const p=snapBuildPosition(buildingGhost.position);
+ const p=buildingGhost.position.clone();
  if(!hasIngredients(selectedBuilding.needs)){showMessage('Materiais insuficientes.');cancelBuilding();return}
  consumeIngredients(selectedBuilding.needs);
- const structure=makeStructure(selectedBuilding.id);structure.position.copy(p);scene.add(structure);
+ const structure=makeStructure(selectedBuilding.id);structure.position.copy(p);structure.rotation.y=buildingGhost.rotation.y;scene.add(structure);if(selectedBuilding.id==='floor')placedFoundations.push(structure.position.clone());
  if(selectedBuilding.id==='farm_plot')farmPlots.push(structure);
  showMessage(selectedBuilding.name+' construído!');
  cancelBuilding();
@@ -683,7 +700,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  let iy=move.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
  const mag=Math.hypot(ix,iy);if(mag>1){ix/=mag;iy/=mag}
  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- if(buildingMode&&buildingGhost&&buildingCursor){const bx=buildMove.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),by=buildMove.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);const buildVelocity=forward.clone().multiplyScalar(by).add(right.clone().multiplyScalar(bx));if(buildVelocity.lengthSq()>.001){buildVelocity.normalize();buildingCursor.addScaledVector(buildVelocity,4.5*dt);buildingGhost.position.copy(snapBuildPosition(buildingCursor))}}
+ if(buildingMode&&buildingGhost&&buildingCursor){const bx=buildMove.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),by=buildMove.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);const buildVelocity=forward.clone().multiplyScalar(by).add(right.clone().multiplyScalar(bx));if(buildVelocity.lengthSq()>.001){buildVelocity.normalize();buildingCursor.addScaledVector(buildVelocity,4.5*dt);const transform=resolveBuildTransform(buildingCursor,selectedBuilding.id);buildingGhost.position.copy(transform.position);buildingGhost.rotation.y=transform.rotation}}
  const velocity=buildingMode?new THREE.Vector3():forward.clone().multiplyScalar(iy).add(right.clone().multiplyScalar(ix));
  const moving=!buildingMode&&velocity.lengthSq()>.002;const speed=(runHeld||keys.ShiftLeft||keys.ShiftRight)?6.1:3.15;
  if(moving){velocity.normalize();playerPos.addScaledVector(velocity,speed*dt);player.rotation.y=Math.atan2(-velocity.x,-velocity.z);walkPhase+=dt*speed*(speed>4?2.55:2.15)}
