@@ -1,3 +1,11 @@
+## Etapa 5 — corte de árvores e mineração de rochas
+- Registradas as árvores geradas na mata como alvos de coleta direta; cada árvore exige machado de pedra e recebe golpes antes de cair, concedendo madeira.
+- Registradas as rochas maiores como alvos de mineração; cada rocha exige picareta de pedra e recebe golpes antes de quebrar, concedendo pedra.
+- Integrada a seleção do recurso interativo mais próximo ao botão INTERAGIR no Android e à tecla E no PC.
+- Adicionados feedbacks de proximidade, ferramenta necessária, resistência restante e conclusão da coleta.
+- Corrigida a validação de capacidade do inventário antes de adicionar recursos, para impedir perda parcial de materiais com a mochila cheia.
+- Aguardando execução do GitHub Actions e teste real no Android. Etapa 5 permanece pendente de aprovação do usuário.
+
 ## Etapa 4 — aprovação após teste Android
 - O usuário confirmou “Td certo” após testar a trilha, clareira, lago, monólito, navegação e desempenho no Android.
 - A distribuição de vegetação que preserva o corredor da trilha e as áreas dos marcos fica validada no teste real.
