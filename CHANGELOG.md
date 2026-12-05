@@ -1,3 +1,9 @@
+## Etapa 1 — reforço de inicialização e validação automatizada
+- Adicionada tela de erro com instruções e botão de nova tentativa para falhas de WebGL 2, carregamento de scripts e rejeições não tratadas.
+- Pipeline do GitHub Actions agora roda em push para `main` e valida a sintaxe do módulo principal com `node --check`, além de conferir elementos essenciais do HTML antes do deploy.
+- Publicação com a nova validação concluída com sucesso no commit `c289a155827d83eb7cbcdb64f23bafda34a31d01`.
+- Ainda pendente: avaliar alternativa local ou CDN secundário para indisponibilidade do jsDelivr e realizar teste real em Android e PC. Etapa 1 continua em revisão.
+
 ## Auditoria geral iniciada — Etapa 1
 
 - Iniciada a revisão sequencial das 30 etapas a pedido do usuário; as aprovações anteriores passam a ser tratadas como histórico, sujeitas à nova verificação funcional.
