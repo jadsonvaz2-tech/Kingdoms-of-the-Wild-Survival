@@ -1,3 +1,9 @@
+## Etapa 8 — agricultura aprovada (05/12/2026)
+- Usuário confirmou “Td certo” após testar no Android.
+- A interação direta com o canteiro funciona pelo botão INTERAGIR/tecla E, sem abrir a mochila: plantar, receber indicação durante o crescimento e colher quando maduro.
+- Etapa 8 — Agricultura — registrada como concluída e aprovada.
+- A próxima etapa só começa quando o usuário disser “Continua”.
+
 ## Etapa 8 — interação direta com canteiros (05/12/2026)
 - O botão INTERAGIR no Android e a tecla E no PC agora detectam o canteiro próximo.
 - Canteiro vazio: planta uma semente; cultivo em crescimento: informa que ainda precisa amadurecer; cultivo maduro: colhe as frutas e a semente.
