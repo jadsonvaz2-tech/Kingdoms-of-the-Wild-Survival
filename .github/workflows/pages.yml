@@ -1,6 +1,8 @@
 name: Deploy 3D browser game to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +23,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate game module syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r'<script type="module">([\\s\\S]*?)</script>', html)
+          if not match:
+              raise SystemExit("ERROR: módulo JavaScript do jogo não encontrado")
+          Path("/tmp/kingdoms-game.mjs").write_text(match.group(1), encoding="utf-8")
+          required = ['id="game"', 'id="startupError"', 'id="startupRetry"']
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("ERROR: elementos essenciais ausentes: " + ", ".join(missing))
+          print("HTML base e elementos essenciais encontrados.")
+          PY
+          node --check /tmp/kingdoms-game.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload site
