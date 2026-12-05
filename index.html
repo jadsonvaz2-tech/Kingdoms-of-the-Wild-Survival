@@ -531,8 +531,25 @@ const buildingRecipes=[
  {id:'farm_plot',name:'Canteiro de cultivo',icon:'🌱',desc:'Canteiro preparado para plantar sementes.',needs:{wood:4,fiber:2}},
  {id:'floor',name:'Piso de madeira',icon:'🪵',desc:'Plataforma quadrada para iniciar uma estrutura.',needs:{wood:4}},
  {id:'wall',name:'Parede de madeira',icon:'🪚',desc:'Painel simples para delimitar um abrigo.',needs:{wood:3,fiber:1}},
- {id:'firepit',name:'Fogueira de pedras',icon:'🔥',desc:'Círculo de pedras para uma área de fogo.',needs:{stone:4}}
+ {id:'firepit',name:'Fogueira de pedras',icon:'🔥',desc:'Círculo de pedras para uma área de fogo.',needs:{stone:4}},
+ {id:'village_center',name:'Centro da aldeia',icon:'🏡',desc:'Marco central para fundar e desenvolver sua aldeia.',needs:{wood:10,stone:6,fiber:4}}
 ];
+const villageStructures=[];
+function getVillageProgress(){
+ const center=villageStructures.some(s=>s.type==='village_center');
+ const support=villageStructures.filter(s=>s.type!=='village_center').length;
+ const level=!center?0:(support>=7?3:(support>=3?2:1));
+ const names=['Acampamento','Aldeia fundada','Pequeno povoado','Aldeia estabelecida'];
+ const next=level===0?'Construa o Centro da aldeia':(level===1?'Construa mais 3 estruturas de apoio':(level===2?'Construa mais 4 estruturas de apoio':'Desenvolvimento atual concluído'));
+ const required=level===0?1:(level===1?3:(level===2?7:7));
+ return {level,names,center,support,next,required,remaining:level===3?0:Math.max(0,required-support)};
+}
+function renderVillage(){
+ panelTitle.textContent='DESENVOLVIMENTO DA ALDEIA';
+ const p=getVillageProgress();
+ const count=id=>villageStructures.filter(s=>s.type===id).length;
+ panelBody.innerHTML='<p class="panelNote"><b>Nível '+p.level+' · '+p.names[p.level]+'</b></p><p class="panelNote">Centro da aldeia: '+(p.center?'construído':'ainda não construído')+'<br>Estruturas de apoio: '+p.support+'<br>Pisos: '+count('floor')+' · Paredes: '+count('wall')+'<br>Fogueiras: '+count('firepit')+' · Canteiros: '+count('farm_plot')+'</p><p class="panelNote">Próximo objetivo: '+p.next+'.'+(p.level<3?' Progresso: '+p.support+'/'+p.required+' estruturas de apoio.':'')+'</p><button class="panelButton" id="openBuildingFromVillage">ABRIR CONSTRUÇÃO</button><button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
+}
 let buildingMode=false,selectedBuilding=null,buildingGhost=null,buildingCursor=null;
 const farmPlots=[];const placedFoundations=[];
 const CROP_GROWTH_SECONDS=45;let farmElapsedTime=0;
@@ -541,7 +558,7 @@ const buildRaycaster=new THREE.Raycaster(),buildPointer=new THREE.Vector2();
 const groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 function renderBuildingMenu(){
  panelTitle.textContent='CONSTRUÇÃO';
- panelBody.innerHTML='<p class="panelNote">Escolha uma estrutura. Os materiais serão descontados quando você posicionar a construção no terreno.</p><div id="buildRecipes">'+buildingRecipes.map(r=>{const costs=Object.entries(r.needs).map(([t,n])=>resourceDefinitions[t].icon+' '+n+' '+resourceDefinitions[t].label+' (tem '+countItem(t)+')').join(' · ');const ready=hasIngredients(r.needs);return '<article class="buildRecipe"><b>'+r.icon+' '+r.name+'</b><p>'+r.desc+'</p><p>Materiais: '+costs+'</p><button data-build="'+r.id+'" '+(ready?'':'disabled')+'>ESCOLHER LOCAL</button></article>'}).join('')+'</div><button id="backInventory" class="panelButton">VOLTAR À MOCHILA</button>';
+ panelBody.innerHTML='<p class="panelNote">Escolha uma estrutura. Os materiais serão descontados quando você posicionar a construção no terreno. O Centro da aldeia funda seu assentamento; outras construções aumentam seu nível.</p><div id="buildRecipes">'+buildingRecipes.map(r=>{const costs=Object.entries(r.needs).map(([t,n])=>resourceDefinitions[t].icon+' '+n+' '+resourceDefinitions[t].label+' (tem '+countItem(t)+')').join(' · ');const ready=hasIngredients(r.needs);return '<article class="buildRecipe"><b>'+r.icon+' '+r.name+'</b><p>'+r.desc+'</p><p>Materiais: '+costs+'</p><button data-build="'+r.id+'" '+(ready?'':'disabled')+'>ESCOLHER LOCAL</button></article>'}).join('')+'</div><button id="backInventory" class="panelButton">VOLTAR À MOCHILA</button>';
 }
 function makeStructure(type){
  const g=new THREE.Group();
@@ -560,9 +577,16 @@ function makeStructure(type){
   const boardMat=new THREE.MeshStandardMaterial({color:0x805632,roughness:1});
   for(const z of [-.94,.94]){const board=new THREE.Mesh(new THREE.BoxGeometry(2,.24,.12),boardMat);board.position.set(0,.18,z);board.castShadow=true;g.add(board)}
   for(const x of [-.94,.94]){const board=new THREE.Mesh(new THREE.BoxGeometry(.12,.24,1.88),boardMat);board.position.set(x,.18,0);board.castShadow=true;g.add(board)}
- }else{
+ }else if(type==='firepit'){
   for(let i=0;i<10;i++){const a=i*Math.PI*2/10;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.34,0),stoneMat);rock.position.set(Math.cos(a)*.7,.22,Math.sin(a)*.7);rock.scale.set(1,.72,1);rock.castShadow=true;g.add(rock)}
   const ash=new THREE.Mesh(new THREE.CircleGeometry(.48,16),new THREE.MeshStandardMaterial({color:0x342c20,roughness:1}));ash.rotation.x=-Math.PI/2;ash.position.y=.035;g.add(ash);
+ }else if(type==='village_center'){
+  const base=new THREE.Mesh(new THREE.BoxGeometry(3.1,.22,3.1),darkWood);base.position.y=.11;base.castShadow=true;base.receiveShadow=true;g.add(base);
+  for(const x of [-1.25,1.25])for(const z of [-1.25,1.25]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.11,.14,2.35,8),woodMat);post.position.set(x,1.28,z);post.castShadow=true;g.add(post)}
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(2.35,1.35,4),new THREE.MeshStandardMaterial({color:0x80613b,roughness:1}));roof.position.y=2.95;roof.rotation.y=Math.PI/4;roof.castShadow=true;g.add(roof);
+  const ridge=new THREE.Mesh(new THREE.BoxGeometry(2.9,.12,.12),darkWood);ridge.position.y=2.25;g.add(ridge);
+  const bannerPole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,2.5,6),stoneMat);bannerPole.position.set(0,3.35,0);g.add(bannerPole);
+  const banner=new THREE.Mesh(new THREE.BoxGeometry(.72,.42,.045),new THREE.MeshStandardMaterial({color:0x9b573b,roughness:1}));banner.position.set(.34,4.25,0);g.add(banner);
  }
  return g;
 }
@@ -601,7 +625,9 @@ function placeBuilding(e){
  consumeIngredients(selectedBuilding.needs);
  const structure=makeStructure(selectedBuilding.id);structure.position.copy(p);structure.rotation.y=buildingGhost.rotation.y;scene.add(structure);if(selectedBuilding.id==='floor')placedFoundations.push(structure.position.clone());
  if(selectedBuilding.id==='farm_plot')farmPlots.push(structure);
- showMessage(selectedBuilding.name+' construído!');
+ villageStructures.push({type:selectedBuilding.id,position:p.clone()});
+ if(selectedBuilding.id==='village_center')showMessage('A aldeia foi fundada! Consulte DESENVOLVIMENTO no menu.');
+ else showMessage(selectedBuilding.name+' construído!');
  cancelBuilding();
 }
 
@@ -771,13 +797,17 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='crafting'){renderCrafting();}
  else if(mode==='building'){renderBuildingMenu();}
  else if(mode==='farming'){renderFarming();}
- else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
+ else if(mode==='village'){renderVillage();}
+ else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 panelBody.addEventListener('click',e=>{
  const craft=e.target.closest('[data-craft]');if(craft&&!craft.disabled){craftItem(craft.dataset.craft);return}
  if(e.target.closest('#openCrafting')){openPanel('crafting');return}
  if(e.target.closest('#openFarming')){openPanel('farming');return}
+ if(e.target.closest('#openVillage')){openPanel('village');return}
+ if(e.target.closest('#openBuildingFromVillage')){openPanel('building');return}
+ if(e.target.closest('#backMenu')){openPanel('menu');return}
  if(e.target.closest('#makeSeeds')){makeSeeds();return}
  if(e.target.closest('#plantCrop')){plantNearestCrop();return}
  if(e.target.closest('#harvestCrop')){harvestNearestCrop();return}
