@@ -461,7 +461,7 @@ const buildingRecipes=[
 ];
 let buildingMode=false,selectedBuilding=null,buildingGhost=null,buildingCursor=null;
 const farmPlots=[];const placedFoundations=[];
-const CROP_GROWTH_SECONDS=45;
+const CROP_GROWTH_SECONDS=45;let farmElapsedTime=0;
 const buildHint=document.querySelector('#buildHint');const buildHintText=document.querySelector('#buildHintText');const cancelBuildBtn=document.querySelector('#cancelBuildBtn');
 const buildRaycaster=new THREE.Raycaster(),buildPointer=new THREE.Vector2();
 const groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -542,21 +542,34 @@ function makeCropVisual(){
  for(let i=0;i<3;i++){const x=(i-1)*.43;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.65,6),stemMat);stem.position.set(x,.38,0);crop.add(stem);for(const side of [-1,1]){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.12,.48,5),leafMat);leaf.position.set(x+side*.13,.35,0);leaf.rotation.z=side*.8;leaf.rotation.x=.35;crop.add(leaf)}const fruit=new THREE.Mesh(new THREE.SphereGeometry(.12,9,8),fruitMat);fruit.position.set(x,.7,.05);fruit.userData.fruit=true;fruit.visible=false;crop.add(fruit)}
  return crop;
 }
+function canStoreRewards(rewards,needs={}){
+ const simulated=inventory.map(slot=>slot?{type:slot.type,count:slot.count}:null);
+ for(const [ingredient,amount] of Object.entries(needs)){
+  let remaining=amount;
+  for(let i=0;i<simulated.length&&remaining>0;i++){const slot=simulated[i];if(slot&&slot.type===ingredient){const take=Math.min(slot.count,remaining);slot.count-=take;remaining-=take;if(slot.count===0)simulated[i]=null}}
+ }
+ for(const [type,amount] of Object.entries(rewards)){
+  let remaining=amount;
+  for(const slot of simulated){if(slot&&slot.type===type&&slot.count<20){const add=Math.min(20-slot.count,remaining);slot.count+=add;remaining-=add;if(!remaining)break}}
+  while(remaining>0){const empty=simulated.findIndex(slot=>slot===null);if(empty<0)return false;const add=Math.min(20,remaining);simulated[empty]={type,count:add};remaining-=add}
+ }
+ return true;
+}
 function makeSeeds(){if(countItem('fiber')<2){showMessage('Você precisa de 2 fibras vegetais.');return}if(!canStoreCrafted('crop_seed')){showMessage('Mochila cheia!');return}consumeIngredients({fiber:2});addToInventory('crop_seed',2);showMessage('Você preparou 2 sementes.');renderFarming()}
 function plantNearestCrop(){
  if(countItem('crop_seed')<1){showMessage('Prepare ou consiga sementes primeiro.');return}
  const plot=farmPlots.filter(p=>!p.userData.crop).sort((a,b)=>a.position.distanceTo(playerPos)-b.position.distanceTo(playerPos))[0];
  if(!plot||plot.position.distanceTo(playerPos)>7){showMessage('Aproxime-se de um canteiro vazio.');return}
- consumeIngredients({crop_seed:1});const crop=makeCropVisual();crop.position.y=.24;crop.scale.setScalar(.18);plot.add(crop);crop.userData.plantedAt=clock.elapsedTime;crop.userData.ripe=false;plot.userData.crop=crop;
+ consumeIngredients({crop_seed:1});const crop=makeCropVisual();crop.position.y=.24;crop.scale.setScalar(.18);plot.add(crop);crop.userData.plantedAt=farmElapsedTime;crop.userData.ripe=false;plot.userData.crop=crop;
  showMessage('Semente plantada! O cultivo levará 45 segundos.');renderFarming();
 }
 function harvestNearestCrop(){
  const plot=farmPlots.filter(p=>p.userData.crop&&p.userData.crop.userData.ripe).sort((a,b)=>a.position.distanceTo(playerPos)-b.position.distanceTo(playerPos))[0];
  if(!plot||plot.position.distanceTo(playerPos)>7){showMessage('Não há cultivo maduro por perto.');return}
- if(!canStoreCrafted('wild_berry')||!canStoreCrafted('crop_seed')){showMessage('Libere espaço na mochila para colher.');return}
+ if(!canStoreRewards({wild_berry:3,crop_seed:1})){showMessage('Libere espaço na mochila para colher.');return}
  plot.remove(plot.userData.crop);plot.userData.crop=null;addToInventory('wild_berry',3);addToInventory('crop_seed',1);showMessage('Colheita: 3 frutas silvestres e 1 semente!');renderFarming();
 }
-function updateFarms(){for(const plot of farmPlots){const crop=plot.userData.crop;if(!crop)continue;const progress=Math.min(1,(clock.elapsedTime-crop.userData.plantedAt)/CROP_GROWTH_SECONDS);crop.scale.setScalar(.18+progress*.82);if(progress>=1&&!crop.userData.ripe){crop.userData.ripe=true;crop.traverse(o=>{if(o.userData.fruit)o.visible=true})}}}
+function updateFarms(){for(const plot of farmPlots){const crop=plot.userData.crop;if(!crop)continue;const progress=Math.min(1,(farmElapsedTime-crop.userData.plantedAt)/CROP_GROWTH_SECONDS);crop.scale.setScalar(.18+progress*.82);if(progress>=1&&!crop.userData.ripe){crop.userData.ripe=true;crop.traverse(o=>{if(o.userData.fruit)o.visible=true})}}}
 
 
 function findNearestResource(){
@@ -694,7 +707,7 @@ addEventListener('blur',clearMovementInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearMovementInput()});
 addEventListener('pagehide',clearMovementInput);
 const clock=new THREE.Clock();let walkPhase=0;let animBlend=0;
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(gamePaused){renderer.render(scene,camera);return}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(gamePaused){renderer.render(scene,camera);return}farmElapsedTime+=dt;
  
  let ix=move.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
  let iy=move.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
