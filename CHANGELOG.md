@@ -1,3 +1,8 @@
+## Etapa 2 — aprovação após testes Android
+- O usuário confirmou “Tudo certo” após testar no Android a movimentação, corrida, salto, rotação da câmera e retorno após alternar de aplicativo/bloquear a tela.
+- A correção que limpa joystick, corrida, câmera e entradas ao perder visibilidade/foco fica validada no teste real.
+- Etapa 2 marcada como concluída e aprovada para o escopo atual. Testes em PC ficam para uma rodada futura.
+
 ## Etapa 2 — revisão de controles para Android
 - Revisados no código o personagem 3D articulado, joystick analógico, movimento relativo à câmera, câmera livre, alternância de perspectiva, corrida, salto e animações.
 - Reforçada a limpeza de entradas quando o documento perde visibilidade, recebe `blur` ou inicia `pagehide`, para evitar joystick/corrida/câmera presos ao alternar de aplicativo ou bloquear a tela.
