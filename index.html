@@ -354,8 +354,82 @@ const resourceDefinitions={
  wild_berry:{label:'Frutas silvestres',icon:'🫐'},
  stone_axe:{label:'Machado de pedra',icon:'🪓'},
  stone_pickaxe:{label:'Picareta de pedra',icon:'⛏️'},
- simple_spear:{label:'Lança simples',icon:'🗡️'}
+ simple_spear:{label:'Lança simples',icon:'🗡️'},
+ egg:{label:'Ovo',icon:'🥚'},
+ milk:{label:'Leite',icon:'🥛'}
 };
+ 
+// Etapa 9: animais domésticos com alimentação, confiança, acompanhamento e produção.
+const domesticAnimals=[];
+let domesticElapsedTime=0;
+const animalMaterials={
+ fur:new THREE.MeshStandardMaterial({color:0xe4dfc9,roughness:1}),
+ brown:new THREE.MeshStandardMaterial({color:0x8b6542,roughness:1}),
+ dark:new THREE.MeshStandardMaterial({color:0x49372a,roughness:1}),
+ skin:new THREE.MeshStandardMaterial({color:0xd6b18a,roughness:1}),
+ red:new THREE.MeshStandardMaterial({color:0xb74432,roughness:1}),
+ beak:new THREE.MeshStandardMaterial({color:0xe0a33a,roughness:1}),
+ hoof:new THREE.MeshStandardMaterial({color:0x40352b,roughness:1})
+};
+function makeDomesticAnimal(type,x,z){
+ const group=new THREE.Group();group.position.set(x,0,z);
+ const bodyMat=type==='chicken'?animalMaterials.fur:animalMaterials.brown;
+ const body=new THREE.Mesh(new THREE.SphereGeometry(type==='chicken'?.43:.58,12,10),bodyMat);
+ body.position.set(0,type==='chicken'?.58:.78,0);body.scale.set(type==='chicken'?1.15:1.35,.88,.82);body.castShadow=true;group.add(body);
+ const head=new THREE.Group();head.position.set(0,type==='chicken'?.91:1.28,-.34);group.add(head);
+ const headMesh=new THREE.Mesh(new THREE.SphereGeometry(type==='chicken'?.22:.29,12,10),bodyMat);headMesh.castShadow=true;head.add(headMesh);
+ if(type==='chicken'){
+  const comb=new THREE.Mesh(new THREE.SphereGeometry(.105,8,7),animalMaterials.red);comb.position.y=.2;head.add(comb);
+  const beak=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,5),animalMaterials.beak);beak.rotation.x=-Math.PI/2;beak.position.set(0,-.04,-.22);head.add(beak);
+  for(const side of [-1,1]){const wing=new THREE.Mesh(new THREE.SphereGeometry(.22,9,8),animalMaterials.fur);wing.scale.set(.48,.72,1);wing.position.set(side*.36,.6,0);group.add(wing);const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,7,6),animalMaterials.dark);eye.position.set(side*.16,.04,-.17);head.add(eye)}
+  for(const side of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.32,6),animalMaterials.beak);leg.position.set(side*.16,.16,0);group.add(leg)}
+ }else{
+  for(const side of [-1,1]){const horn=new THREE.Mesh(new THREE.ConeGeometry(.075,.42,7),animalMaterials.hoof);horn.position.set(side*.2,.37,.02);horn.rotation.z=side*.28;head.add(horn);const ear=new THREE.Mesh(new THREE.ConeGeometry(.09,.36,6),animalMaterials.brown);ear.position.set(side*.32,.12,-.03);ear.rotation.z=side*1.15;head.add(ear);const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,7,6),animalMaterials.dark);eye.position.set(side*.2,.02,-.25);head.add(eye)}
+  const beard=new THREE.Mesh(new THREE.ConeGeometry(.12,.28,7),animalMaterials.brown);beard.position.set(0,-.28,-.08);head.add(beard);
+  for(const side of [-1,1])for(const front of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.065,.075,.48,7),animalMaterials.brown);leg.position.set(side*.32,.32,front*.28);leg.castShadow=true;group.add(leg);const hoof=new THREE.Mesh(new THREE.BoxGeometry(.14,.12,.16),animalMaterials.hoof);hoof.position.set(side*.32,.08,front*.28-.025);group.add(hoof)}
+  const tail=new THREE.Mesh(new THREE.ConeGeometry(.1,.34,6),animalMaterials.brown);tail.position.set(0,1.05,.48);tail.rotation.x=-.8;group.add(tail);
+ }
+ group.userData={type,tamed:false,home:new THREE.Vector3(x,0,z),phase:Math.random()*Math.PI*2,productTimer:0,productReady:false,productSeconds:type==='chicken'?38:55,step:0};
+ scene.add(group);domesticAnimals.push(group);return group;
+}
+makeDomesticAnimal('chicken',5.5,-2.2);
+makeDomesticAnimal('chicken',7.2,-4.1);
+makeDomesticAnimal('goat',-6.2,-3.2);
+function nearestDomesticAnimal(){
+ let nearest=null,dist=3.4;
+ for(const animal of domesticAnimals){const d=Math.hypot(playerPos.x-animal.position.x,playerPos.z-animal.position.z);if(d<dist){dist=d;nearest=animal}}
+ return nearest?{animal:nearest,distance:dist}:null;
+}
+function interactDomesticAnimal(animal){
+ const data=animal.userData;
+ if(!data.tamed){
+  if(countItem('wild_berry')<1){showMessage('Ofereça 1 fruta silvestre para conquistar a confiança do animal.');return}
+  consumeIngredients({wild_berry:1});data.tamed=true;data.productTimer=0;showMessage(data.type==='chicken'?'A galinha foi domesticada e começará a botar ovos!':'A cabra foi domesticada e começará a produzir leite!');
+  if(panelShade.classList.contains('open')&&panelMode==='inventory')renderInventory();return;
+ }
+ if(!data.productReady){const left=Math.max(1,Math.ceil(data.productSeconds-data.productTimer));showMessage((data.type==='chicken'?'A galinha ainda está preparando um ovo. ':'A cabra ainda está produzindo leite. ')+'Tempo aproximado: '+left+' s.');return}
+ const product=data.type==='chicken'?'egg':'milk';
+ if(!canStoreAmount(product,1)){showMessage('Mochila cheia! Libere espaço para recolher '+resourceDefinitions[product].label.toLowerCase()+'.');return}
+ addToInventory(product,1);data.productReady=false;data.productTimer=0;showMessage(data.type==='chicken'?'Ovo recolhido!':'Leite recolhido!');
+ if(panelShade.classList.contains('open')&&panelMode==='inventory')renderInventory();
+}
+function updateDomesticAnimals(dt){
+ domesticElapsedTime+=dt;
+ for(const animal of domesticAnimals){
+  const data=animal.userData;data.phase+=dt;
+  if(data.tamed){data.productTimer+=dt;if(data.productTimer>=data.productSeconds)data.productReady=true}
+  const dx=playerPos.x-animal.position.x,dz=playerPos.z-animal.position.z,dist=Math.hypot(dx,dz);
+  let tx,tz;
+  if(data.tamed&&dist>3.0){tx=playerPos.x-dx/dist*2.1;tz=playerPos.z-dz/dist*2.1}
+  else if(!data.tamed){tx=data.home.x+Math.sin(data.phase*.42+data.step)*1.25;tz=data.home.z+Math.cos(data.phase*.36+data.step)*1.1}
+  else{tx=animal.position.x;tz=animal.position.z}
+  const mx=tx-animal.position.x,mz=tz-animal.position.z,md=Math.hypot(mx,mz);
+  if(md>.12){const speed=data.tamed?1.65:.48;animal.position.x+=mx/md*Math.min(md,speed*dt);animal.position.z+=mz/md*Math.min(md,speed*dt);animal.rotation.y=Math.atan2(-mx,-mz);data.step+=dt*speed*3}
+  animal.position.y=Math.abs(Math.sin(data.phase*5+data.step))*(md>.12?.035:.012);
+  const head=animal.children.find(o=>o.type==='Group');if(head)head.rotation.x=Math.sin(data.phase*1.8)*.045;
+ }
+}
+
 function addResourceNode(type,x,z){
  const group=new THREE.Group();group.position.set(x,0,z);group.userData={type,active:true};
  if(type==='wood'){
@@ -587,6 +661,8 @@ function findNearestFarmPlot(){
   .sort((a,b)=>a.d-b.d)[0]||null;
 }
 function updateResourcePrompt(){
+ const animalNear=nearestDomesticAnimal();
+ if(animalNear){const d=animalNear.animal.userData;resourcePrompt.innerHTML=!d.tamed?'<strong>🐾 Animal selvagem</strong> · INTERAGIR para alimentar com 1 fruta silvestre':(d.productReady?'<strong>'+(d.type==='chicken'?'🥚 Ovo pronto':'🥛 Leite pronto')+'</strong> · INTERAGIR para recolher':'<strong>'+(d.type==='chicken'?'🐔 Galinha domesticada':'🐐 Cabra domesticada')+'</strong> · produção em andamento · INTERAGIR');resourcePrompt.style.opacity=1;return}
  const farm=findNearestFarmPlot();
  if(farm){
   const crop=farm.plot.userData.crop;
@@ -641,6 +717,8 @@ function updateHarvestables(dt){
 }
 function collectNearest(){
  if(gamePaused)return;
+ const animalNear=nearestDomesticAnimal();
+ if(animalNear){interactDomesticAnimal(animalNear.animal);return}
  const farm=findNearestFarmPlot();
  if(farm){
   const crop=farm.plot.userData.crop;
@@ -693,7 +771,7 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='crafting'){renderCrafting();}
  else if(mode==='building'){renderBuildingMenu();}
  else if(mode==='farming'){renderFarming();}
- else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
+ else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 panelBody.addEventListener('click',e=>{
@@ -740,6 +818,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  updateExploration();
  updateResourcePrompt();
  updateFarms();
+ updateDomesticAnimals(dt);
  updateHarvestables(dt);
  // Mistura suave entre repouso, caminhada, corrida e salto.
  const isRunning=moving&&(runHeld||keys.ShiftLeft||keys.ShiftRight);
