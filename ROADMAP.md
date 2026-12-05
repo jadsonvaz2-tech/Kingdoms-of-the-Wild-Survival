@@ -150,9 +150,9 @@ Critérios desta revisão:
 - [x] Implementar produção temporizada: galinhas produzem ovos e cabras produzem leite durante o jogo ativo.
 - [x] Permitir recolher ovos e leite pela interação, integrando os produtos à mochila e respeitando a capacidade.
 - [x] Priorizar a interação com animais próximos e exibir instruções contextuais na tela.
-- [ ] Validar no Android a aparência, aproximação, alimentação, domesticação, acompanhamento, produção e coleta; aguardar confirmação do usuário.
+- [x] Validar no Android a aparência, aproximação, alimentação, domesticação, acompanhamento, produção e coleta — usuário confirmou: “Td certo”.
 
-**Status: implementação inicial concluída; aguardando validação automatizada/deploy e teste Android. Não aprovada ainda.**
+**Status: Etapa 9 concluída e aprovada pelo usuário após teste Android.**
 
 ## Etapa 10 — Desenvolvimento da aldeia
 ## Etapa 10 — Desenvolvimento da aldeia
