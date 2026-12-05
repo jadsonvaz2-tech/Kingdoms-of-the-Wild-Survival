@@ -1,3 +1,9 @@
+## Etapa 8 — revisão técnica da agricultura (05/12/2026)
+- Corrigido o relógio do cultivo: os 45 segundos de crescimento contam apenas durante o jogo ativo e ficam pausados quando menus/telas pausam a partida.
+- Corrigida a verificação de espaço na mochila para validar a recompensa completa da colheita (3 frutas silvestres e 1 semente) antes de remover o cultivo.
+- Mantido o fluxo de canteiro construível (4 madeiras + 2 fibras), troca de 2 fibras por 2 sementes, plantio de 1 semente e colheita de 3 frutas + 1 semente.
+- Etapa 8 segue pendente de teste no Android e aprovação explícita do usuário.
+
 ## Etapa 7 — aprovação final da construção (05/12/2026)
 - Usuário confirmou: “Td certo” após os ajustes da construção.
 - A parede agora encaixa automaticamente nas bordas da fundação, com orientação ajustada.
