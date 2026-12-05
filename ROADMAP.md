@@ -58,6 +58,9 @@ Critérios desta revisão:
 **Status: Etapa 2 concluída e aprovada pelo usuário nos testes Android. Testes em PC ficam para uma rodada futura.**
 
 ## Etapa 3 — Interface e controles
+- [x] Revisar HUD, mochila de 12 espaços, menu, pausa e acesso às telas de fabricação/construção/agricultura no código.
+- [x] Corrigir a rolagem por toque nos painéis em telas Android, preservando o bloqueio de gestos na área do jogo e nos controles.
+- [ ] Testar no Android a abertura/fechamento da mochila e do menu, a rolagem dos painéis e a pausa/retomada sem movimento residual.
 - [x] Criar HUD adaptável com indicadores iniciais de vida, fome, sede e energia.
 - [x] Criar mochila/inventário inicial com 12 espaços visuais vazios.
 - [x] Criar menu adaptável com instruções de controle e botão para retomar.
