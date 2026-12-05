@@ -376,6 +376,23 @@ addResourceNode('fiber',4.2,-7.2);
 addResourceNode('wood',-7.5,-11.5);
 addResourceNode('stone',6.8,-13.0);
 addResourceNode('fiber',-10.5,-7.8);
+// Recursos adicionais distribuídos pela mata, mantendo trilha, clareira, lago e monólito livres.
+const extraResourceCounts={fiber:42,wood:10,stone:10};
+const placedResourcePositions=resourceNodes.map(node=>({x:node.position.x,z:node.position.z}));
+for(const [type,targetCount] of Object.entries(extraResourceCounts)){
+ let placed=0,attempts=0;
+ while(placed<targetCount&&attempts<5000){
+  attempts++;
+  const angle=rnd()*Math.PI*2,radius=13+rnd()*59;
+  const x=Math.cos(angle)*radius,z=Math.sin(angle)*radius;
+  if(isLandmarkClearance(x,z,1.1))continue;
+  if(placedResourcePositions.some(p=>Math.hypot(x-p.x,z-p.z)<6.2))continue;
+  addResourceNode(type,x,z);
+  placedResourcePositions.push({x,z});
+  placed++;
+ }
+}
+
 function canStoreAmount(type,amount){
  const stackSpace=inventory.reduce((total,slot)=>total+(slot&&slot.type===type?Math.max(0,20-slot.count):0),0);
  const emptySlots=inventory.filter(slot=>slot===null).length;
