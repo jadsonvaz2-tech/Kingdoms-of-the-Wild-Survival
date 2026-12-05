@@ -136,7 +136,9 @@ Critérios desta revisão:
 - [x] Criar canteiro de cultivo posicionável no terreno e integrado à construção (4 madeiras + 2 fibras).
 - [x] Criar sementes por troca de fibras, plantio em canteiro, crescimento visual em 45 segundos de tempo de jogo e colheita.
 - [x] Integrar sementes e frutas silvestres à mochila de 12 espaços.
-- [ ] Testar criação de canteiros, plantio, crescimento e colheita no Chrome Android e desktop.
+- [x] Corrigir o relógio da agricultura para avançar somente durante o jogo ativo; abrir menus/pausar não consome o tempo de crescimento.
+- [x] Validar espaço da mochila para a recompensa completa da colheita (3 frutas silvestres + 1 semente), evitando perda parcial de itens.
+- [ ] Testar criação de canteiros, plantio, crescimento e colheita no Android; a etapa permanece em validação.
 
 ## Etapa 9 — Animais domésticos
 ## Etapa 10 — Desenvolvimento da aldeia
