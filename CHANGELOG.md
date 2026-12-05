@@ -1,3 +1,8 @@
+## Etapa 10 — desenvolvimento da aldeia aprovado (05/12/2026)
+- Usuário testou a implementação no Android e confirmou: “Td certo”.
+- Registrada a aprovação do Centro da aldeia, consumo de materiais, painel de progresso, contagem de estruturas e evolução dos níveis.
+- Etapa 10 concluída e aprovada. Próxima etapa: Etapa 11 — Habitantes; iniciar somente quando o usuário disser “Continua”.
+
 ## Etapa 10 — primeira implementação do desenvolvimento da aldeia
 - Adicionada receita do Centro da aldeia (10 madeiras, 6 pedras e 4 fibras) ao menu de construção.
 - Criado modelo 3D do centro com plataforma, pilares, telhado e estandarte.
