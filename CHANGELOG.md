@@ -1,3 +1,9 @@
+## Etapa 4 — preservação de áreas de exploração
+- Auditada a geração procedural de árvores, arbustos, capim e samambaias em relação à trilha, clareira, lago e monólito.
+- Alterada a distribuição para rejeitar posições de vegetação que invadam o corredor da trilha e as áreas de leitura dos marcos geográficos.
+- Ajustada a verificação do ponto exato de colocação do capim para usar as mesmas coordenadas no teste e na criação.
+- Pendente: publicação e teste no Android para confirmar leitura visual, navegação e desempenho. Etapa 4 permanece em revisão.
+
 ## Etapa 3 — aprovação após testes Android
 - O usuário confirmou “Td certo” após testar mochila, painéis, rolagem, menu e pausa/retomada no Android.
 - A correção de rolagem dos painéis móveis fica validada no teste real.
