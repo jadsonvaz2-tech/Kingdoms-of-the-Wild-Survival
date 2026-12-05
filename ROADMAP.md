@@ -95,12 +95,14 @@ Critérios desta revisão:
 - [x] Atualizar a interface da mochila para mostrar os itens e quantidades coletadas.
 - [x] Testar a versão corrigida no Chrome Android após resolver a tela 3D em branco — usuário confirmou aprovação.
 - [x] Confirmar funcionamento geral da implementação da Etapa 5 após a correção de sintaxe e atualização do deploy.
-- [ ] Refinar distribuição e variedade dos pontos de coleta.
-- [ ] Implementar corte direto de árvores com machado, reação/queda da árvore e obtenção de madeira.
-- [ ] Implementar mineração direta de rochas com picareta, reação/quebra da rocha e obtenção de pedra.
-- [ ] Validar ferramentas, alcance, feedback visual/sonoro, inventário e controles em Android e PC.
+- [x] Refinar a interação dos pontos de coleta para priorizar o recurso acessível mais próximo.
+- [x] Registrar árvores do cenário como recursos interativos, exigir machado de pedra, aplicar resistência por golpes, reação visual e queda da árvore com obtenção de madeira.
+- [x] Registrar rochas maiores do cenário como recursos mineráveis, exigir picareta de pedra, aplicar resistência por golpes, reação visual/quebra e obtenção de pedra.
+- [x] Corrigir a verificação de espaço da mochila antes de conceder recursos, evitando coleta parcial ou perda de itens quando não houver capacidade.
+- [ ] Validar no Android a fabricação/posse das ferramentas, corte de árvores, mineração de rochas, recompensas e mochila.
+- [ ] Validar alcance, feedback visual, estabilidade e controles no Android. Testes em PC ficam para uma rodada futura.
 
-**Status atual da revisão: pendente. A aprovação histórica não cobre as mecânicas de corte e mineração que ainda não existem.**
+**Status atual da revisão: implementação publicada no código e aguardando validação real no Android. A etapa não está aprovada.**
 
 ## Etapa 6 — Fabricação
 - [x] Criar receitas iniciais para machado de pedra, picareta de pedra e lança simples.
