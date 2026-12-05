@@ -70,9 +70,18 @@
 - [x] Guardar ferramentas e armas fabricadas nos 12 espaços do inventário, respeitando o limite de pilha.
 - [x] Criar interface de fabricação acessível pela mochila e pelo atalho C no PC.
 - [x] Confirmar publicação da Etapa 6 no GitHub Pages — Actions concluído com sucesso no commit `ec7fae3855f24a704220dac6aa5f0f8d77fa9369`.
-- [ ] Testar receitas, consumo de materiais, armazenamento e interface no Chrome Android e desktop.
-- [ ] Ajustar custos e descrições das receitas após o teste real.
+- [x] Testar receitas, consumo de materiais, armazenamento e interface no Chrome Android e desktop — aprovado pelo usuário.
+- [x] Registrar aprovação do usuário para a Etapa 6.
+
+**Status: Etapa 6 concluída e aprovada pelo usuário.**
+
 ## Etapa 7 — Construção
+- [x] Criar menu de construção com piso de madeira, parede de madeira e fogueira de pedras.
+- [x] Exibir custos de materiais e bloquear seleção quando a mochila não tiver recursos suficientes.
+- [x] Implementar posicionamento no terreno por toque no Android ou clique no PC, com prévia visual e grade simples.
+- [x] Consumir os materiais ao confirmar a colocação da estrutura.
+- [ ] Testar seleção, posicionamento, consumo de materiais e controles no Chrome Android e desktop.
+- [ ] Refinar alinhamento, rotação e variedade das construções após o teste real.
 ## Etapa 8 — Agricultura
 ## Etapa 9 — Animais domésticos
 ## Etapa 10 — Desenvolvimento da aldeia
