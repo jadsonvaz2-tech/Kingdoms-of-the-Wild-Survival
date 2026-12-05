@@ -153,13 +153,18 @@ const leafMats=[0x29452b,0x365b32,0x456b3c,0x263f29,0x527444].map(c=>new THREE.M
 const bushMat=[0x31532c,0x456638,0x29472c].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
 const grassMat=new THREE.MeshStandardMaterial({color:0x718547,side:THREE.DoubleSide,roughness:1});
 const fernMat=new THREE.MeshStandardMaterial({color:0x426b36,side:THREE.DoubleSide,roughness:1});
+const harvestableTrees=[];
+const harvestableRocks=[];
 function makeTree(x,z,s=1){
  const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);const h=5.2+rnd()*3.2;
  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.17,.34,h,9),rnd()>.5?trunkMat:bark2);trunk.position.y=h/2;trunk.castShadow=true;g.add(trunk);
  for(let b=0;b<4;b++){const branch=new THREE.Mesh(new THREE.CylinderGeometry(.045,.095,1.45,6),trunkMat);branch.position.set((rnd()-.5)*1.35,h*(.55+rnd()*.18),(rnd()-.5)*1.35);branch.rotation.z=(rnd()-.5)*1.25;branch.rotation.x=(rnd()-.5)*1.25;branch.castShadow=true;g.add(branch)}
  // Copas em camadas menores e irregulares: mais leitura de galhos e menos bloqueio visual.
  for(let i=0;i<12;i++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.72+rnd()*.42,1),leafMats[Math.floor(rnd()*leafMats.length)]);crown.position.set((rnd()-.5)*3.0,h*.68+rnd()*1.65,(rnd()-.5)*3.0);crown.scale.set(.9+rnd()*.35,.72+rnd()*.38,.85+rnd()*.35);crown.castShadow=true;g.add(crown)}
- scene.add(g);return g;
+ scene.add(g);
+ g.userData={type:'tree',active:true,health:4,maxHealth:4,shake:0,falling:false,fallProgress:0,fallDirection:rnd()>.5?1:-1,trunk};
+ harvestableTrees.push(g);
+ return g;
 }
 function makeBush(x,z,s=1){
  const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
@@ -207,7 +212,12 @@ while(undergrowthPlaced<430&&undergrowthAttempts<6500){
  undergrowthPlaced++;
 }
 const rockMat=new THREE.MeshStandardMaterial({color:0x656957,roughness:1});
-for(let i=0;i<75;i++){const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.25+rnd()*.65,0),rockMat);rock.position.set((rnd()-.5)*95,.1,(rnd()-.5)*95);rock.rotation.set(rnd(),rnd(),rnd());rock.castShadow=true;scene.add(rock)}
+for(let i=0;i<75;i++){
+ const radius=.25+rnd()*.65;
+ const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(radius,0),rockMat.clone());
+ rock.position.set((rnd()-.5)*95,.1,(rnd()-.5)*95);rock.rotation.set(rnd(),rnd(),rnd());rock.castShadow=true;scene.add(rock);
+ if(radius>=.56){rock.userData={type:'mineableRock',active:true,health:3,maxHealth:3,shake:0,radius};harvestableRocks.push(rock)}
+}
 
 // Etapa 4: trilha explorável, clareira, lago e marco visual para orientação.
 const trailMat=new THREE.MeshStandardMaterial({color:0x756447,roughness:1,side:THREE.DoubleSide});
@@ -366,7 +376,13 @@ addResourceNode('fiber',4.2,-7.2);
 addResourceNode('wood',-7.5,-11.5);
 addResourceNode('stone',6.8,-13.0);
 addResourceNode('fiber',-10.5,-7.8);
+function canStoreAmount(type,amount){
+ const stackSpace=inventory.reduce((total,slot)=>total+(slot&&slot.type===type?Math.max(0,20-slot.count):0),0);
+ const emptySlots=inventory.filter(slot=>slot===null).length;
+ return stackSpace+emptySlots*20>=amount;
+}
 function addToInventory(type,amount){
+ if(!canStoreAmount(type,amount))return false;
  let remaining=amount;
  for(const slot of inventory){if(slot&&slot.type===type&&slot.count<20){const n=Math.min(20-slot.count,remaining);slot.count+=n;remaining-=n;if(!remaining)break}}
  while(remaining>0){const empty=inventory.findIndex(s=>s===null);if(empty<0)return false;const n=Math.min(20,remaining);inventory[empty]={type,count:n};remaining-=n}
@@ -498,22 +514,70 @@ function updateFarms(){for(const plot of farmPlots){const crop=plot.userData.cro
 
 
 function findNearestResource(){
- let nearest=null,dist=2.65;
- for(const node of resourceNodes){if(!node.userData.active)continue;const d=Math.hypot(playerPos.x-node.position.x,playerPos.z-node.position.z);if(d<dist){dist=d;nearest=node}}
+ let nearest=null,dist=Infinity;
+ const consider=(node,maxDistance)=>{if(!node.userData.active)return;const d=Math.hypot(playerPos.x-node.position.x,playerPos.z-node.position.z);if(d<maxDistance&&d<dist){dist=d;nearest=node}};
+ for(const node of resourceNodes)consider(node,2.65);
+ for(const tree of harvestableTrees)consider(tree,3.25);
+ for(const rock of harvestableRocks)consider(rock,2.85);
  return nearest;
 }
 let nearbyResource=null;
 function updateResourcePrompt(){
  nearbyResource=findNearestResource();
- if(nearbyResource){const def=resourceDefinitions[nearbyResource.userData.type];resourcePrompt.innerHTML='<strong>'+def.icon+' '+def.label+'</strong> · toque em INTERAGIR ou pressione E';resourcePrompt.style.opacity=1}
- else{resourcePrompt.style.opacity=0}
+ if(!nearbyResource){resourcePrompt.style.opacity=0;return}
+ const type=nearbyResource.userData.type;
+ let prompt='';
+ if(type==='tree')prompt='<strong>🌳 Árvore</strong> · requer machado de pedra · INTERAGIR';
+ else if(type==='mineableRock')prompt='<strong>🪨 Rocha</strong> · requer picareta de pedra · INTERAGIR';
+ else{const def=resourceDefinitions[type];prompt='<strong>'+def.icon+' '+def.label+'</strong> · toque em INTERAGIR ou pressione E'}
+ resourcePrompt.innerHTML=prompt;resourcePrompt.style.opacity=1;
+}
+function strikeHarvestable(target){
+ const data=target.userData;
+ const isTree=data.type==='tree',tool=isTree?'stone_axe':'stone_pickaxe';
+ if(countItem(tool)<1){showMessage(isTree?'Você precisa fabricar um machado de pedra.':'Você precisa fabricar uma picareta de pedra.');return}
+ const rewardType=isTree?'wood':'stone',rewardAmount=isTree?4:3;
+ if(!canStoreAmount(rewardType,rewardAmount)){showMessage('Mochila cheia! Libere espaço antes de coletar.');return}
+ data.health--;
+ data.shake=.24;
+ if(isTree){
+  target.traverse(part=>{if(part.isMesh)part.material.emissive?.setHex(0x24160a)});
+  showMessage('Machadada! Resistência da árvore: '+data.health+'/'+data.maxHealth);
+ }else{
+  target.material.emissive.setHex(0x38382e);
+  showMessage('Picaretada! Resistência da rocha: '+data.health+'/'+data.maxHealth);
+ }
+ if(data.health<=0){
+  data.active=false;
+  if(isTree){data.falling=true;showMessage('Árvore derrubada! +'+rewardAmount+' madeiras');}
+  else{data.broken=true;data.breakAt=0;showMessage('Rocha quebrada! +'+rewardAmount+' pedras');}
+  addToInventory(rewardType,rewardAmount);
+  if(isTree)data.rewarded=true;else data.rewarded=true;
+  if(panelShade.classList.contains('open')&&panelMode==='inventory')renderInventory();
+ }
+}
+function updateHarvestables(dt){
+ for(const tree of harvestableTrees){
+  const d=tree.userData;
+  if(d.falling){d.fallProgress=Math.min(1,d.fallProgress+dt*1.25);tree.rotation.z=d.fallDirection*d.fallProgress*1.42;if(d.fallProgress>=1){scene.remove(tree);d.falling=false}continue}
+  if(d.active&&d.shake>0){d.shake=Math.max(0,d.shake-dt);tree.rotation.z=Math.sin(clock.elapsedTime*48)*.035*(d.shake/.24)}
+  else if(d.active)tree.rotation.z=0;
+ }
+ for(const rock of harvestableRocks){
+  const d=rock.userData;
+  if(d.broken){d.breakAt+=dt;rock.scale.multiplyScalar(Math.max(.01,1-dt*5));if(d.breakAt>.55){scene.remove(rock);d.broken=false}continue}
+  if(d.active&&d.shake>0){d.shake=Math.max(0,d.shake-dt);rock.rotation.x+=dt*2.8;rock.position.y=.1+Math.sin(clock.elapsedTime*42)*.045*(d.shake/.24);rock.material.emissive.setHex(0x000000)}
+ }
 }
 function collectNearest(){
  if(gamePaused)return;
  const node=findNearestResource();
- if(!node){showMessage('Chegue mais perto de madeira, pedras ou fibras.');return}
- const type=node.userData.type,amount=type==='wood'?2:(type==='stone'?2:3);
- if(!addToInventory(type,amount)){showMessage('Mochila cheia! Abra a mochila para conferir os recursos.');return}
+ if(!node){showMessage('Chegue mais perto de madeira, pedras, árvores ou fibras.');return}
+ const type=node.userData.type;
+ if(type==='tree'||type==='mineableRock'){strikeHarvestable(node);return}
+ const amount=type==='wood'?2:(type==='stone'?2:3);
+ if(!canStoreAmount(type,amount)){showMessage('Mochila cheia! Abra a mochila para conferir os recursos.');return}
+ addToInventory(type,amount);
  node.userData.active=false;node.visible=false;
  const def=resourceDefinitions[type];showMessage('Coletado: '+amount+' × '+def.label);
  if(panelShade.classList.contains('open')&&panelMode==='inventory')renderInventory();
@@ -551,7 +615,7 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='crafting'){renderCrafting();}
  else if(mode==='building'){renderBuildingMenu();}
  else if(mode==='farming'){renderFarming();}
- else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
+ else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 panelBody.addEventListener('click',e=>{
@@ -597,6 +661,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  updateExploration();
  updateResourcePrompt();
  updateFarms();
+ updateHarvestables(dt);
  // Mistura suave entre repouso, caminhada, corrida e salto.
  const isRunning=moving&&(runHeld||keys.ShiftLeft||keys.ShiftRight);
  const targetBlend=moving?1:0;animBlend=THREE.MathUtils.damp(animBlend,targetBlend,9,dt);
