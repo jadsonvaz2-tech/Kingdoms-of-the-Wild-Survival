@@ -49,6 +49,10 @@ Critérios desta revisão:
 - [x] Corrigir altura das botas para alinhar os pés ao chão.
 - [x] Reforçar captura e liberação dos botões de toque e limpar entradas ao perder foco da janela.
 - [x] Encerrar joystick e arraste da câmera também quando o navegador emitir `lostpointercapture`.
+- [x] Revisar o fluxo dos controles de toque: joystick, câmera, correr e pular usam Pointer Events e liberam o estado ao soltar/cancelar o toque.
+- [x] Limpar movimento, corrida e arraste da câmera quando a página perde visibilidade, recebe `blur` ou inicia `pagehide`, evitando movimento preso ao alternar de aplicativo ou bloquear a tela.
+- [ ] Testar no celular Android a movimentação em todas as direções, corrida, salto e rotação da câmera após a última atualização.
+- [ ] Testar no Android a alternância de aplicativo/bloqueio da tela e confirmar que o personagem não continua andando nem correndo ao retornar.
 - [ ] Refinamento futuro: substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
 
 ## Etapa 3 — Interface e controles
