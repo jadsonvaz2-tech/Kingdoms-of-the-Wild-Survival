@@ -1,3 +1,8 @@
+## Etapa 4 — aprovação após teste Android
+- O usuário confirmou “Td certo” após testar a trilha, clareira, lago, monólito, navegação e desempenho no Android.
+- A distribuição de vegetação que preserva o corredor da trilha e as áreas dos marcos fica validada no teste real.
+- Etapa 4 marcada como concluída e aprovada novamente.
+
 ## Etapa 4 — preservação de áreas de exploração
 - Auditada a geração procedural de árvores, arbustos, capim e samambaias em relação à trilha, clareira, lago e monólito.
 - Alterada a distribuição para rejeitar posições de vegetação que invadam o corredor da trilha e as áreas de leitura dos marcos geográficos.
