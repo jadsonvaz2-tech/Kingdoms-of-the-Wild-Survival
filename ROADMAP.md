@@ -138,6 +138,7 @@ Critérios desta revisão:
 - [x] Integrar sementes e frutas silvestres à mochila de 12 espaços.
 - [x] Corrigir o relógio da agricultura para avançar somente durante o jogo ativo; abrir menus/pausar não consome o tempo de crescimento.
 - [x] Validar espaço da mochila para a recompensa completa da colheita (3 frutas silvestres + 1 semente), evitando perda parcial de itens.
+- [x] Permitir plantar, acompanhar o crescimento e colher diretamente pelo botão INTERAGIR/tecla E ao lado do canteiro, sem abrir a mochila.
 - [ ] Testar criação de canteiros, plantio, crescimento e colheita no Android; a etapa permanece em validação.
 
 ## Etapa 9 — Animais domésticos
