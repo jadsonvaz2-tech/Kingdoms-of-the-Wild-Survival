@@ -1,3 +1,13 @@
+## Auditoria geral iniciada — Etapa 1
+
+- Iniciada a revisão sequencial das 30 etapas a pedido do usuário; as aprovações anteriores passam a ser tratadas como histórico, sujeitas à nova verificação funcional.
+- Inspecionados o código principal, o roadmap, o README e o fluxo de publicação.
+- Confirmada a base HTML/CSS/JavaScript com Three.js/WebGL e publicação pelo GitHub Pages.
+- Identificada dependência do CDN jsDelivr para carregar o Three.js, ausência de suíte automatizada de testes e necessidade de fallback visível para falha de carregamento/WebGL.
+- Atualizado o README para refletir o estado real do protótipo e as limitações conhecidas.
+- Atualizado o ROADMAP com critérios de auditoria e reabertura técnica da Etapa 5: os troncos e agrupamentos de pedras coletáveis são nós separados; cortar árvores com machado e minerar rochas com picareta ainda não estão implementados.
+- A Etapa 1 permanece em revisão até a implementação e validação dos itens de robustez listados no roadmap. Nenhuma nova etapa foi iniciada.
+
 ## Etapa 8 — primeira implementação de agricultura
 - Adicionado canteiro de cultivo ao menu CONSTRUIR, com custo de 4 madeiras e 2 fibras; o canteiro usa o mesmo sistema de prévia e posicionamento da construção.
 - Adicionada tela AGRICULTURA acessível pela mochila.
