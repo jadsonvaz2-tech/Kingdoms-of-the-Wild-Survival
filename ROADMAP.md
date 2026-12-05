@@ -119,7 +119,7 @@ Critérios desta revisão:
 
 ## Etapa 7 — Construção
 
-**Revisão técnica atual — 05/12/2026: em validação Android.** A aprovação histórica permanece registrada; a auditoria encontrou e corrigiu a divergência entre a prévia translúcida e o ponto real de colocação. A prévia agora acompanha o ponto indicado pelo toque/clique no terreno. Aguardando publicação e novo teste Android antes de confirmar novamente a etapa.
+**Revisão técnica atual — 05/12/2026: em validação Android.** A aprovação histórica permanece registrada. A prévia agora começa à frente do personagem e é movimentada pelo joystick, relativa à orientação da câmera; o personagem fica parado durante o posicionamento. As posições são ajustadas a uma grade de 2 metros (snap), e a construção final usa exatamente a posição ajustada exibida na prévia. Toque no terreno para confirmar; ESC cancela no PC. Aguardando publicação e novo teste Android antes de confirmar novamente a etapa.
 - [x] Criar menu de construção com piso de madeira, parede de madeira e fogueira de pedras.
 - [x] Exibir custos de materiais e bloquear seleção quando a mochila não tiver recursos suficientes.
 - [x] Implementar posicionamento no terreno por toque no Android ou clique no PC, com prévia visual e grade simples.
