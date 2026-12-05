@@ -60,7 +60,7 @@ Critérios desta revisão:
 ## Etapa 3 — Interface e controles
 - [x] Revisar HUD, mochila de 12 espaços, menu, pausa e acesso às telas de fabricação/construção/agricultura no código.
 - [x] Corrigir a rolagem por toque nos painéis em telas Android, preservando o bloqueio de gestos na área do jogo e nos controles.
-- [ ] Testar no Android a abertura/fechamento da mochila e do menu, a rolagem dos painéis e a pausa/retomada sem movimento residual.
+- [x] Testar no Android a abertura/fechamento da mochila e do menu, a rolagem dos painéis e a pausa/retomada sem movimento residual — usuário confirmou: “Td certo”.
 - [x] Criar HUD adaptável com indicadores iniciais de vida, fome, sede e energia.
 - [x] Criar mochila/inventário inicial com 12 espaços visuais vazios.
 - [x] Criar menu adaptável com instruções de controle e botão para retomar.
@@ -70,6 +70,8 @@ Critérios desta revisão:
 - [x] Limpar joystick, corrida, teclado e arraste da câmera ao abrir mochila ou menu.
 - [x] Validar legibilidade, abertura/fechamento e interação do HUD, inventário e menus no Chrome Android e desktop — teste real informado como aprovado pelo usuário.
 - [ ] Integrar os indicadores a sistemas reais de sobrevivência e itens quando as etapas de mecânicas correspondentes forem desenvolvidas.
+
+**Status: Etapa 3 concluída e aprovada pelo usuário nos testes Android.**
 
 ## Etapa 4 — Selva, mundo aberto e exploração
 - [x] Revisar e preservar os sistemas aprovados das Etapas 1, 2 e 3 antes da expansão.
