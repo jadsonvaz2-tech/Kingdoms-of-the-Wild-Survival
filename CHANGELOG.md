@@ -1,3 +1,9 @@
+## Etapa 9 — animais domésticos aprovados
+- Usuário testou a versão publicada no Android e confirmou: “Td certo”.
+- Registrada a aprovação da implementação de galinhas e cabra, domesticação com frutas silvestres, acompanhamento do jogador, produção de ovos/leite e coleta integrada à mochila.
+- Etapa 9 — Animais domésticos — concluída e aprovada.
+- Próxima etapa do roadmap: Etapa 10 — Desenvolvimento da aldeia; iniciar somente quando o usuário disser “Continua”.
+
 ## Etapa 9 — primeira implementação de animais domésticos
 - Adicionadas duas galinhas e uma cabra 3D perto da área inicial.
 - Animais ainda não domesticados circulam pela área de origem; depois de domesticados, acompanham o jogador quando ele se afasta.
