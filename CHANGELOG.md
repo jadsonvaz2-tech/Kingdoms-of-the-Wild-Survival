@@ -1,3 +1,9 @@
+## Etapa 6 — correção da capacidade da mochila na fabricação
+- Ajustada a verificação de espaço para simular primeiro o consumo dos ingredientes da receita.
+- A fabricação agora pode ser liberada quando os próprios materiais consumidos deixam um espaço disponível na mochila.
+- A interface e a validação final da fabricação usam a mesma simulação, evitando botão indevidamente bloqueado.
+- Pendente: revalidar no Android as três receitas, o consumo dos materiais, o armazenamento e a interface. Etapa 6 permanece em validação.
+
 ## Etapa 5 — aprovação após teste Android
 - O usuário confirmou “Td certo” após testar a versão publicada no Android.
 - Registrada a aprovação da coleta de recursos, incluindo fibras adicionais, madeira, pedra, corte de árvores, mineração de rochas e integração com a mochila.
