@@ -1,3 +1,10 @@
+## Etapa 7 — prévia pelo joystick e snap de construção (05/12/2026)
+- Alterado o posicionamento: a prévia nasce à frente do sobrevivente e é movimentada pelo joystick, em relação à orientação da câmera.
+- Durante a construção, o joystick movimenta somente a prévia; o personagem permanece parado.
+- Aplicado snap de 2 metros nos eixos X/Z para alinhar pisos, paredes, fogueiras e canteiros à mesma grade.
+- A estrutura definitiva usa a posição ajustada da prévia; toque no terreno confirma e ESC cancela no PC.
+- Aguardando validação automatizada/deploy e teste Android. Etapa 7 permanece em validação.
+
 ## Etapa 7 — correção da prévia de construção (05/12/2026)
 - Na auditoria do código, identificada divergência: a prévia translúcida acompanhava uma posição à frente do personagem, mas a estrutura final era colocada no ponto do toque/clique.
 - Corrigido o acompanhamento da prévia para usar o mesmo ponto do terreno calculado para a colocação, inclusive ao mover o dedo ou ponteiro.
