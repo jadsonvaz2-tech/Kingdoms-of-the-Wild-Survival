@@ -1,3 +1,8 @@
+## Etapa 6 — aprovação após teste Android
+- O usuário confirmou “Td certo” após testar a fabricação no Android, incluindo as receitas, o consumo de materiais e o armazenamento na mochila.
+- A correção que simula o espaço liberado pelo consumo dos ingredientes fica validada no teste real.
+- Etapa 6 concluída e aprovada. Próxima etapa do roadmap: Etapa 7 — Construção.
+
 ## Etapa 6 — correção da capacidade da mochila na fabricação
 - Ajustada a verificação de espaço para simular primeiro o consumo dos ingredientes da receita.
 - A fabricação agora pode ser liberada quando os próprios materiais consumidos deixam um espaço disponível na mochila.
