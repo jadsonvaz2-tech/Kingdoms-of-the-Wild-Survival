@@ -76,7 +76,7 @@ Critérios desta revisão:
 ## Etapa 4 — Selva, mundo aberto e exploração
 - [x] Auditar a distribuição de árvores, arbustos, capim e samambaias e a posição da trilha, clareira, lago e monólito.
 - [x] Ajustar a geração de vegetação para preservar corredores visuais e áreas livres ao redor da trilha, clareira, lago e monólito.
-- [ ] Testar no Android a trilha livre, clareira, lago e monólito visíveis, além do desempenho e da movimentação entre essas áreas após o ajuste.
+- [x] Testar no Android a trilha livre, clareira, lago e monólito visíveis, além do desempenho e da movimentação entre essas áreas após o ajuste — usuário confirmou: “Td certo”.
 - [x] Revisar e preservar os sistemas aprovados das Etapas 1, 2 e 3 antes da expansão.
 - [x] Adicionar trilha visual de exploração ligando a área inicial a uma clareira.
 - [x] Criar lago e monólito como referências geográficas; reposicionar o monólito junto à clareira e ampliar sua altura, contraste e base para facilitar a localização.
@@ -85,7 +85,7 @@ Critérios desta revisão:
 - [x] Testar exploração, visibilidade do monólito, novo enquadramento da câmera e desempenho no Chrome Android e desktop — aprovado pelo usuário.
 - [x] Refinar a localização e o destaque visual do monólito e elevar a câmera em terceira pessoa após o feedback do usuário.
 
-**Status da revisão atual: aguardando teste Android da nova distribuição de vegetação. A aprovação histórica permanece registrada, mas a etapa foi reaberta para esta validação.**
+**Status: Etapa 4 concluída e aprovada novamente pelo usuário após o teste Android da distribuição de vegetação.**
 ## Etapa 5 — Coleta e recursos
 
 **Revisão técnica: reaberta.** A implementação atual cria nós coletáveis separados de troncos e rochas decorativas. O código não conecta o machado às árvores nem a picareta às rochas do cenário. Portanto, a coleta direta de árvores e mineração de rochas ainda não está implementada, mesmo que a coleta dos nós de recursos funcione.
