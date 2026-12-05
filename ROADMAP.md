@@ -69,6 +69,7 @@
 - [x] Consumir madeira, pedra e fibra da mochila ao fabricar cada item.
 - [x] Guardar ferramentas e armas fabricadas nos 12 espaços do inventário, respeitando o limite de pilha.
 - [x] Criar interface de fabricação acessível pela mochila e pelo atalho C no PC.
+- [x] Confirmar publicação da Etapa 6 no GitHub Pages — Actions concluído com sucesso no commit `ec7fae3855f24a704220dac6aa5f0f8d77fa9369`.
 - [ ] Testar receitas, consumo de materiais, armazenamento e interface no Chrome Android e desktop.
 - [ ] Ajustar custos e descrições das receitas após o teste real.
 ## Etapa 7 — Construção
