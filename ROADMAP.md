@@ -8,7 +8,7 @@ Critérios desta revisão:
 - Distinguir recurso visual, recurso parcialmente funcional e mecânica realmente jogável.
 - Corrigir falhas sem remover sistemas já aprovados.
 - Validar publicação e, quando possível, executar verificações automatizadas.
-- Solicitar teste do usuário em Android e PC antes de voltar a marcar uma etapa como aprovada.
+- Solicitar teste do usuário no Android antes de voltar a marcar uma etapa como aprovada; testes em PC ficam para uma rodada futura.
 
 
 ## Etapa 1 — Fundação do projeto
@@ -51,9 +51,11 @@ Critérios desta revisão:
 - [x] Encerrar joystick e arraste da câmera também quando o navegador emitir `lostpointercapture`.
 - [x] Revisar o fluxo dos controles de toque: joystick, câmera, correr e pular usam Pointer Events e liberam o estado ao soltar/cancelar o toque.
 - [x] Limpar movimento, corrida e arraste da câmera quando a página perde visibilidade, recebe `blur` ou inicia `pagehide`, evitando movimento preso ao alternar de aplicativo ou bloquear a tela.
-- [ ] Testar no celular Android a movimentação em todas as direções, corrida, salto e rotação da câmera após a última atualização.
-- [ ] Testar no Android a alternância de aplicativo/bloqueio da tela e confirmar que o personagem não continua andando nem correndo ao retornar.
+- [x] Testar no celular Android a movimentação em todas as direções, corrida, salto e rotação da câmera após a última atualização — usuário confirmou: “Tudo certo”.
+- [x] Testar no Android a alternância de aplicativo/bloqueio da tela e confirmar que o personagem não continua andando nem correndo ao retornar — usuário confirmou: “Tudo certo”.
 - [ ] Refinamento futuro: substituir o modelo procedural por personagem final com malha/rig profissional e animações refinadas.
+
+**Status: Etapa 2 concluída e aprovada pelo usuário nos testes Android. Testes em PC ficam para uma rodada futura.**
 
 ## Etapa 3 — Interface e controles
 - [x] Criar HUD adaptável com indicadores iniciais de vida, fome, sede e energia.
