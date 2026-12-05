@@ -112,10 +112,10 @@ Critérios desta revisão:
 - [x] Guardar ferramentas e armas fabricadas nos 12 espaços do inventário, respeitando o limite de pilha.
 - [x] Criar interface de fabricação acessível pela mochila e pelo atalho C no PC.
 - [x] Confirmar publicação da Etapa 6 no GitHub Pages — Actions concluído com sucesso no commit `ec7fae3855f24a704220dac6aa5f0f8d77fa9369`.
-- [ ] Revalidar no Android as três receitas, consumo de materiais, armazenamento e interface após a revisão da Etapa 5. Testes em PC ficam para uma rodada futura.
+- [x] Revalidar no Android as três receitas, consumo de materiais, armazenamento e interface após a revisão da Etapa 5 — usuário confirmou: “Td certo”. Testes em PC ficam para uma rodada futura.
 - [x] Registrar aprovação do usuário para a Etapa 6.
 
-**Status da revisão atual: correção de espaço de inventário publicada; aguardando novo teste no Android após a integração com a coleta revisada da Etapa 5. A etapa permanece em validação.**
+**Status: Etapa 6 concluída e aprovada pelo usuário após teste no Android.**
 
 ## Etapa 7 — Construção
 - [x] Criar menu de construção com piso de madeira, parede de madeira e fogueira de pedras.
