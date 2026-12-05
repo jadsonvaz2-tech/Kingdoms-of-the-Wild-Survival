@@ -581,7 +581,18 @@ function findNearestResource(){
  return nearest;
 }
 let nearbyResource=null;
+function findNearestFarmPlot(){
+ return farmPlots.map(plot=>({plot,d:Math.hypot(playerPos.x-plot.position.x,playerPos.z-plot.position.z)}))
+  .filter(item=>item.d<=3.2)
+  .sort((a,b)=>a.d-b.d)[0]||null;
+}
 function updateResourcePrompt(){
+ const farm=findNearestFarmPlot();
+ if(farm){
+  const crop=farm.plot.userData.crop;
+  resourcePrompt.innerHTML=crop?(crop.userData.ripe?'<strong>🌾 Canteiro pronto</strong> · toque em INTERAGIR para colher':'<strong>🌱 Cultivo crescendo</strong> · aguarde amadurecer'):'<strong>🪴 Canteiro vazio</strong> · toque em INTERAGIR para plantar';
+  resourcePrompt.style.opacity=1;return;
+ }
  nearbyResource=findNearestResource();
  if(!nearbyResource){resourcePrompt.style.opacity=0;return}
  const type=nearbyResource.userData.type;
@@ -630,8 +641,15 @@ function updateHarvestables(dt){
 }
 function collectNearest(){
  if(gamePaused)return;
+ const farm=findNearestFarmPlot();
+ if(farm){
+  const crop=farm.plot.userData.crop;
+  if(!crop){plantNearestCrop();return}
+  if(crop.userData.ripe){harvestNearestCrop();return}
+  showMessage('O cultivo ainda está crescendo. Aguarde amadurecer.');return;
+ }
  const node=findNearestResource();
- if(!node){showMessage('Chegue mais perto de madeira, pedras, árvores ou fibras.');return}
+ if(!node){showMessage('Chegue perto de um canteiro, madeira, pedras, árvores ou fibras.');return}
  const type=node.userData.type;
  if(type==='tree'||type==='mineableRock'){strikeHarvestable(node);return}
  const amount=type==='wood'?2:(type==='stone'?2:3);
