@@ -502,6 +502,10 @@ function cancelBuilding(){buildingMode=false;selectedBuilding=null;buildHint.sty
 function getBuildPoint(e){
  const rect=renderer.domElement.getBoundingClientRect();buildPointer.x=((e.clientX-rect.left)/rect.width)*2-1;buildPointer.y=-((e.clientY-rect.top)/rect.height)*2+1;buildRaycaster.setFromCamera(buildPointer,camera);const p=new THREE.Vector3();if(!buildRaycaster.ray.intersectPlane(groundPlane,p))return null;p.x=Math.round(p.x/2)*2;p.z=Math.round(p.z/2)*2;return p;
 }
+function updateBuildingPreview(e){
+ if(!buildingMode||!buildingGhost)return;
+ const p=getBuildPoint(e);if(p)buildingGhost.position.copy(p);
+}
 function placeBuilding(e){
  if(!buildingMode||!selectedBuilding){releaseLook(e);return}
  releaseLook(e);
@@ -623,8 +627,8 @@ function releaseJoy(e){if(e.pointerId!==joyPointer)return;joyPointer=null;move.x
 joystick.addEventListener('pointerup',releaseJoy);joystick.addEventListener('pointercancel',releaseJoy);joystick.addEventListener('lostpointercapture',releaseJoy);
 // Câmera livre 360°: arrastar a área de visão altera yaw e pitch, sem girar o personagem parado.
 let lookPointer=null,lastX=0,lastY=0;
-renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==2&&e.button!==0)return;lookPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerId!==lookPointer)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.0042;pitch=Math.max(-1.12,Math.min(.48,pitch-dy*.0035))});
+renderer.domElement.addEventListener('pointerdown',e=>{if(buildingMode){updateBuildingPreview(e);return}if(e.pointerType==='mouse'&&e.button!==2&&e.button!==0)return;lookPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(buildingMode){updateBuildingPreview(e);return}if(e.pointerId!==lookPointer)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.0042;pitch=Math.max(-1.12,Math.min(.48,pitch-dy*.0035))});
 function releaseLook(e){if(e.pointerId===lookPointer)lookPointer=null}
 renderer.domElement.addEventListener('pointerup',e=>{if(buildingMode){placeBuilding(e);return}releaseLook(e)});renderer.domElement.addEventListener('pointercancel',releaseLook);renderer.domElement.addEventListener('lostpointercapture',releaseLook);renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 document.querySelector('#mode').addEventListener('click',()=>{firstPerson=!firstPerson;showMessage(firstPerson?'Visão em primeira pessoa':'Visão em terceira pessoa')});
@@ -677,7 +681,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearMoveme
 addEventListener('pagehide',clearMovementInput);
 const clock=new THREE.Clock();let walkPhase=0;let animBlend=0;
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(gamePaused){renderer.render(scene,camera);return}
- if(buildingMode&&buildingGhost){const center=new THREE.Vector3();camera.getWorldDirection(center);const p=playerPos.clone().add(center.multiplyScalar(5));p.y=0;p.x=Math.round(p.x/2)*2;p.z=Math.round(p.z/2)*2;buildingGhost.position.lerp(p,.3)}
+ 
  let ix=move.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
  let iy=move.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
  const mag=Math.hypot(ix,iy);if(mag>1){ix/=mag;iy/=mag}
