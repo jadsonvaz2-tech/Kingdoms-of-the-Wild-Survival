@@ -166,6 +166,15 @@ Critérios desta revisão:
 **Status: Etapa 10 concluída e aprovada pelo usuário após teste no Android (05/12/2026).**
 
 ## Etapa 11 — Habitantes
+- [x] Criar três habitantes 3D distintos que chegam quando o Centro da aldeia é construído.
+- [x] Posicionar os habitantes ao redor do Centro da aldeia.
+- [x] Implementar circulação autônoma simples em uma área próxima à aldeia, com pausas e pequenas caminhadas.
+- [x] Permitir interação pelo botão INTERAGIR/tecla E para conversar com cada habitante.
+- [x] Exibir o nome do habitante próximo e a população atual no painel DESENVOLVIMENTO DA ALDEIA.
+- [ ] Validar no Android a chegada, aparência, circulação, interação e contagem dos habitantes; aguardar confirmação do usuário.
+
+**Status: primeira implementação concluída; aguardando validação automatizada/deploy e teste Android. Não aprovada ainda.**
+
 ## Etapa 12 — Profissões
 ## Etapa 13 — IA e rotinas
 ## Etapa 14 — Relações sociais
