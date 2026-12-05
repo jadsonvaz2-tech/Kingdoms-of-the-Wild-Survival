@@ -1,3 +1,9 @@
+## Etapa 7 — correção da prévia de construção (05/12/2026)
+- Na auditoria do código, identificada divergência: a prévia translúcida acompanhava uma posição à frente do personagem, mas a estrutura final era colocada no ponto do toque/clique.
+- Corrigido o acompanhamento da prévia para usar o mesmo ponto do terreno calculado para a colocação, inclusive ao mover o dedo ou ponteiro.
+- Durante o modo de construção, o toque/clique deixa de girar a câmera; o toque confirma a posição indicada.
+- A aprovação histórica da Etapa 7 foi preservada. A revisão atual aguarda publicação e teste no Android para nova validação.
+
 ## Etapa 6 — aprovação após teste Android
 - O usuário confirmou “Td certo” após testar a fabricação no Android, incluindo as receitas, o consumo de materiais e o armazenamento na mochila.
 - A correção que simula o espaço liberado pelo consumo dos ingredientes fica validada no teste real.
