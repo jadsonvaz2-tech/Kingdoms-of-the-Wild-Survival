@@ -161,9 +161,9 @@ Critérios desta revisão:
 - [x] Criar painel DESENVOLVIMENTO DA ALDEIA acessível pelo menu, com nível, estruturas construídas e próximo objetivo.
 - [x] Definir progressão: Acampamento (sem centro), Aldeia fundada (centro), Pequeno povoado (centro + 3 estruturas de apoio) e Aldeia estabelecida (centro + 7 estruturas de apoio).
 - [x] Integrar o painel à tela de construção para facilitar a expansão do assentamento.
-- [ ] Validar no Android a construção do Centro, consumo de materiais, painel de progresso, contagem das estruturas e mudança de nível; aguardar confirmação do usuário.
+- [x] Validar no Android a construção do Centro, consumo de materiais, painel de progresso, contagem das estruturas e mudança de nível — usuário confirmou: “Td certo”.
 
-**Status: implementação inicial concluída; aguardando validação automatizada/deploy e teste Android. Não aprovada ainda.**
+**Status: Etapa 10 concluída e aprovada pelo usuário após teste no Android (05/12/2026).**
 
 ## Etapa 11 — Habitantes
 ## Etapa 12 — Profissões
