@@ -21,10 +21,10 @@ Critérios desta revisão:
 - [x] Confirmar que o Three.js é carregado de CDN externo (jsDelivr), portanto o primeiro carregamento depende de internet.
 - [x] Criar verificação automatizada antes da publicação: extrair o módulo principal, validar sintaxe com `node --check` e conferir elementos essenciais do HTML.
 - [x] Implementar tela de aviso para ausência de WebGL 2, falha de carregamento de scripts e rejeições não tratadas, com botão para tentar novamente (publicação/teste visual ainda pendentes).
-- [ ] Avaliar estratégia de dependência local ou fallback para o Three.js, sem quebrar GitHub Pages.
+- [x] Implementar fallback de CDN para o Three.js: tenta jsDelivr e, se falhar, tenta unpkg na mesma versão; se ambos falharem, exibe aviso claro. Dependência local não foi adicionada para evitar duplicar uma biblioteca grande no repositório.
 - [x] Revalidar o fluxo de publicação após adicionar verificações automatizadas — GitHub Actions concluiu com sucesso no commit `c289a155827d83eb7cbcdb64f23bafda34a31d01`.
 
-**Revisão da Etapa 1:** estrutura mínima do jogo e publicação existem. Foi implementado tratamento visível de falhas de inicialização; ainda falta decidir/implementar uma alternativa para indisponibilidade do CDN do Three.js e testar a tela de erro e o jogo em Android e PC. A etapa permanece em revisão.
+**Revisão da Etapa 1:** estrutura mínima do jogo e publicação existem. Foi implementado tratamento visível de falhas de inicialização; ainda falta validar a nova sequência de carregamento na publicação e testar o jogo e as mensagens de erro em Android e PC. A etapa permanece em revisão.
 
 ## Etapa 2 — Sobrevivente e movimentação 3D
 - [x] Criar personagem provisório em malha 3D para validar escala e movimento.
