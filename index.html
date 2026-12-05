@@ -202,7 +202,7 @@ while(undergrowthPlaced<430&&undergrowthAttempts<6500){
  undergrowthAttempts++;const x=(rnd()-.5)*115,z=(rnd()-.5)*115;
  if(Math.hypot(x,z)<=5.5||isLandmarkClearance(x,z,.35))continue;
  makeBush(x,z,.48+rnd()*.78);
- if(undergrowthPlaced<300&&!isLandmarkClearance(x+(rnd()-.5),z+(rnd()-.5),.1))makeGrass(x+(rnd()-.5),z+(rnd()-.5),.58+rnd()*.72);
+ if(undergrowthPlaced<300){const gx=x+(rnd()-.5),gz=z+(rnd()-.5);if(!isLandmarkClearance(gx,gz,.1))makeGrass(gx,gz,.58+rnd()*.72)}
  if(undergrowthPlaced<100&&!isLandmarkClearance(x+.6,z-.4,.1))makeFern(x+.6,z-.4,.62+rnd()*.62);
  undergrowthPlaced++;
 }
