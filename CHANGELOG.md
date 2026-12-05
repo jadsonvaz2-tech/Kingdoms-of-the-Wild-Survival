@@ -1,3 +1,10 @@
+## Etapa 7 — aprovação final da construção (05/12/2026)
+- Usuário confirmou: “Td certo” após os ajustes da construção.
+- A parede agora encaixa automaticamente nas bordas da fundação, com orientação ajustada.
+- Adicionado botão CANCELAR para remover a prévia sem gastar materiais.
+- Interface de construção simplificada para liberar a visão do terreno; joystick movimenta a prévia sem mover o personagem.
+- Etapa 7 — Construção — registrada como concluída e aprovada. Próxima etapa somente quando o usuário solicitar “Continua”.
+
 ## Etapa 7 — prévia pelo joystick e snap de construção (05/12/2026)
 - Alterado o posicionamento: a prévia nasce à frente do sobrevivente e é movimentada pelo joystick, em relação à orientação da câmera.
 - Durante a construção, o joystick movimenta somente a prévia; o personagem permanece parado.
