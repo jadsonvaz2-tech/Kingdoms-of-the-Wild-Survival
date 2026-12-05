@@ -1,3 +1,13 @@
+## Etapa 10 — primeira implementação do desenvolvimento da aldeia
+- Adicionada receita do Centro da aldeia (10 madeiras, 6 pedras e 4 fibras) ao menu de construção.
+- Criado modelo 3D do centro com plataforma, pilares, telhado e estandarte.
+- Estruturas colocadas durante a sessão são contabilizadas para o desenvolvimento da aldeia.
+- Adicionado painel DESENVOLVIMENTO DA ALDEIA ao menu, mostrando nível, estruturas de apoio e próximo objetivo.
+- Progressão inicial: Acampamento; Aldeia fundada (centro); Pequeno povoado (centro + 3 estruturas de apoio); Aldeia estabelecida (centro + 7 estruturas de apoio).
+- O painel permite abrir a construção diretamente para continuar expandindo o assentamento.
+- Commit do código: `cdab2db9e10ee032cfefe0b3cad53827ed5a9e62`.
+- Pendente: validação automatizada, confirmação do deploy e teste Android. Etapa 10 permanece em andamento e não aprovada.
+
 ## Etapa 9 — animais domésticos aprovados
 - Usuário testou a versão publicada no Android e confirmou: “Td certo”.
 - Registrada a aprovação da implementação de galinhas e cabra, domesticação com frutas silvestres, acompanhamento do jogador, produção de ovos/leite e coleta integrada à mochila.
