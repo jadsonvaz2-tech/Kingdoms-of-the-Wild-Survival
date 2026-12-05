@@ -1,3 +1,11 @@
+## Etapa 6 — primeira implementação de fabricação
+- Adicionadas três receitas iniciais: machado de pedra, picareta de pedra e lança simples.
+- A tela de fabricação informa os ingredientes exigidos e a quantidade disponível na mochila.
+- A fabricação só é habilitada quando há materiais suficientes e espaço para guardar o item.
+- Ao fabricar, os ingredientes são consumidos e o item produzido é adicionado ao inventário.
+- A fabricação pode ser aberta pelo botão dentro da mochila ou pela tecla C no PC; o painel também permite voltar à mochila.
+- Pendente: validar as receitas, o consumo e a interface em testes reais no Chrome Android e desktop.
+
 ## Etapa 5 — aprovação do usuário
 - Após a correção da tela 3D em branco e a atualização da versão publicada, o usuário confirmou: “Aprovada”.
 - A implementação inicial de coleta de madeira, pedra e fibra vegetal e a mochila funcional de 12 espaços ficam registradas como aprovadas.
