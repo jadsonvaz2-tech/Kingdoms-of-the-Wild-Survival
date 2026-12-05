@@ -88,7 +88,7 @@ Critérios desta revisão:
 **Status: Etapa 4 concluída e aprovada novamente pelo usuário após o teste Android da distribuição de vegetação.**
 ## Etapa 5 — Coleta e recursos
 
-**Revisão técnica: reaberta.** A implementação atual cria nós coletáveis separados de troncos e rochas decorativas. O código não conecta o machado às árvores nem a picareta às rochas do cenário. Portanto, a coleta direta de árvores e mineração de rochas ainda não está implementada, mesmo que a coleta dos nós de recursos funcione.
+**Revisão técnica: implementação e teste Android aprovados pelo usuário.** A etapa inclui coleta de nós de recursos, corte de árvores com machado, mineração de rochas com picareta e integração com a mochila.
 - [x] Criar pontos de coleta de madeira, pedra e fibra vegetal no mundo, próximos à área inicial.
 - [x] Implementar coleta por botão INTERAGIR no Android e tecla E no PC, com verificação de proximidade.
 - [x] Integrar recursos coletados à mochila de 12 espaços, com pilhas de até 20 unidades.
@@ -100,10 +100,10 @@ Critérios desta revisão:
 - [x] Registrar árvores do cenário como recursos interativos, exigir machado de pedra, aplicar resistência por golpes, reação visual e queda da árvore com obtenção de madeira.
 - [x] Registrar rochas maiores do cenário como recursos mineráveis, exigir picareta de pedra, aplicar resistência por golpes, reação visual/quebra e obtenção de pedra.
 - [x] Corrigir a verificação de espaço da mochila antes de conceder recursos, evitando coleta parcial ou perda de itens quando não houver capacidade.
-- [ ] Validar no Android a fabricação/posse das ferramentas, corte de árvores, mineração de rochas, recompensas e mochila.
-- [ ] Validar alcance, feedback visual, estabilidade e controles no Android. Testes em PC ficam para uma rodada futura.
+- [x] Validar no Android a fabricação/posse das ferramentas, corte de árvores, mineração de rochas, recompensas e mochila — usuário confirmou: “Td certo”.
+- [x] Validar alcance, feedback visual, estabilidade e controles no Android — usuário confirmou: “Td certo”. Testes em PC ficam para uma rodada futura.
 
-**Status atual da revisão: implementação publicada no código e aguardando validação real no Android. A etapa não está aprovada.**
+**Status: Etapa 5 concluída e aprovada pelo usuário após teste no Android.**
 
 ## Etapa 6 — Fabricação
 - [x] Criar receitas iniciais para machado de pedra, picareta de pedra e lança simples.
