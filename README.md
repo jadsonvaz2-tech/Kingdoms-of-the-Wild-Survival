@@ -1,22 +1,38 @@
 # Kingdoms of the Wild – Survival
 
-Jogo de sobrevivência medieval em **3D real**, executado diretamente no Chrome para PC e Android. Desenvolvido com HTML, CSS, JavaScript e Three.js/WebGL. **Godot não será utilizado.**
+Jogo de sobrevivência medieval em **3D para navegador**, desenvolvido com HTML, CSS, JavaScript e Three.js/WebGL. A experiência é executada no Chrome para PC e Android, sem exigir instalação de uma engine pelo jogador. O projeto não utiliza Godot.
 
-## O mundo
-O sobrevivente começa no interior de uma selva densa, cercado por árvores altas com copas e folhas, arbustos, samambaias, cipós, pedras, raízes e capim alto. O cenário é um mundo 3D: o personagem se desloca no espaço e a câmera acompanha seu movimento.
+## Plataforma e execução
+- Aplicação web servida pelo GitHub Pages.
+- Renderização 3D com Three.js, carregado pelo CDN jsDelivr via import map.
+- Interface adaptada para mouse/teclado e telas de toque.
+- O carregamento do jogo depende de conexão com a internet para obter o módulo Three.js externo.
 
-## Controles implementados
-- Android: joystick virtual analógico circular de 360°.
-- Câmera 360°: arraste na tela para olhar para os lados e para cima/baixo.
-- Botão para alternar primeira e terceira pessoa.
-- Botões de corrida e pulo.
-- PC: WASD ou setas, Shift para correr, Espaço para pular, V para alternar perspectiva e arraste do mouse para olhar.
+## Controles atualmente implementados
+- Android: joystick virtual analógico circular de 360 graus.
+- Câmera livre: arraste a tela para olhar ao redor.
+- Alternância entre primeira e terceira pessoa.
+- Botões de correr, pular e interagir.
+- PC: WASD/setas para mover, Shift para correr, Espaço para pular, V para alternar perspectiva, E para interagir, I para mochila, C para fabricação e Escape para menu.
 
-## Tecnologia
-- Three.js sobre WebGL.
-- GitHub Pages para publicação no navegador.
-- Interface adaptável a toque e mouse/teclado.
-- Sem instalação de programas pelo jogador.
+## Sistemas presentes no protótipo
+- Sobrevivente procedural articulado com animações básicas.
+- Selva 3D com árvores, arbustos, samambaias, capim e rochas.
+- Trilha, clareira, lago, monólito, bússola e coordenadas aproximadas.
+- Mochila de 12 espaços e coleta de nós de recursos próximos.
+- Fabricação inicial de ferramentas e lança.
+- Construção inicial de piso, parede, fogueira e canteiro.
+- Primeira implementação de agricultura, ainda pendente de validação prática.
 
-## Estado
-Etapa 2 em andamento: sobrevivente procedural articulado com animações de caminhada/corrida/salto, joystick circular e câmera 360°. A interface mobile foi reorganizada, as copas foram reduzidas e detalhadas e a área inicial ficou mais livre para a câmera. O sobrevivente recebeu proporções revisadas e articulações adicionais nos cotovelos e joelhos para movimentos mais naturais. A publicação no GitHub Pages foi validada com sucesso em 03/12/2026. Ainda faltam aprovação do modelo final profissional e testes reais de controles no Chrome Android e desktop.
+## Estado real do projeto
+O roadmap contém 30 etapas. As etapas 1 a 7 foram anteriormente marcadas como aprovadas, mas o projeto entrou agora em uma **revisão técnica completa desde a Etapa 1**. As marcações antigas de aprovação não dispensam nova verificação do funcionamento real. A Etapa 5, por exemplo, ainda não possui corte direto de árvores nem mineração direta das rochas; esses recursos estão pendentes de implementação e teste.
+
+Nenhuma etapa será considerada validada nesta revisão apenas por haver código relacionado a ela. Cada sistema será inspecionado, testado quando possível e submetido à confirmação do usuário.
+
+## Limitações técnicas já identificadas
+- Não há, neste momento, uma suíte automatizada de testes de jogabilidade.
+- O módulo Three.js é carregado de um CDN externo; sem acesso a esse serviço o jogo pode não iniciar.
+- A versão atual usa modelos e animações procedurais provisórios.
+- A compatibilidade de cada alteração precisa ser conferida em navegador desktop e Android.
+
+Consulte [ROADMAP.md](ROADMAP.md) para o escopo e o andamento das 30 etapas e [CHANGELOG.md](CHANGELOG.md) para o histórico de alterações.
