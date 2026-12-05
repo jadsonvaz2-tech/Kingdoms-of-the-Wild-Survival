@@ -1,3 +1,9 @@
+## Etapa 7 — aprovação do usuário
+- O usuário confirmou a aprovação da Etapa 7 — Construção.
+- A implementação de piso de madeira, parede de madeira, fogueira de pedras, prévia e posicionamento no terreno fica registrada como aprovada.
+- O GitHub Actions confirmou o deploy da implementação no commit `cedf2c43c94fdb439adf4254d132e9e74eb5b62e` com conclusão `success` (execução 47555842996).
+- Etapa 7 concluída. Iniciada a Etapa 8 — Agricultura, preservando as funcionalidades anteriores.
+
 ## Etapa 7 — início da construção
 - O usuário aprovou a Etapa 6 — Fabricação; aprovação registrada e etapa concluída.
 - Iniciado o sistema de construção com três estruturas: piso de madeira (4 madeiras), parede de madeira (3 madeiras e 1 fibra) e fogueira de pedras (4 pedras).
