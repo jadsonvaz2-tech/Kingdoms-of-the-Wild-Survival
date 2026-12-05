@@ -1,3 +1,9 @@
+## Etapa 3 — revisão de interface para Android
+- Revisados no código HUD estático de vida/fome/sede/energia, inventário de 12 espaços, menu, pausa e navegação para fabricação, construção e agricultura.
+- Identificado que o bloqueio global de gestos de toque poderia impedir a rolagem de painéis altos em telas móveis.
+- Removido o bloqueio global de gestos do documento e aplicado rolagem vertical controlada aos painéis, mantendo os controles do jogo com suas próprias áreas de toque.
+- Pendente: publicar e testar no Android abertura/fechamento, rolagem, pausa e retomada. A Etapa 3 permanece em revisão.
+
 ## Etapa 2 — aprovação após testes Android
 - O usuário confirmou “Tudo certo” após testar no Android a movimentação, corrida, salto, rotação da câmera e retorno após alternar de aplicativo/bloquear a tela.
 - A correção que limpa joystick, corrida, câmera e entradas ao perder visibilidade/foco fica validada no teste real.
