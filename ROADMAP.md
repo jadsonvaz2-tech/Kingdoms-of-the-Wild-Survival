@@ -96,6 +96,7 @@ Critérios desta revisão:
 - [x] Testar a versão corrigida no Chrome Android após resolver a tela 3D em branco — usuário confirmou aprovação.
 - [x] Confirmar funcionamento geral da implementação da Etapa 5 após a correção de sintaxe e atualização do deploy.
 - [x] Refinar a interação dos pontos de coleta para priorizar o recurso acessível mais próximo.
+- [x] Espalhar recursos adicionais pela mata: 42 pontos extras de fibra vegetal, 10 de madeira e 10 de pedra, com distância mínima entre pontos e preservação da trilha, clareira, lago e monólito.
 - [x] Registrar árvores do cenário como recursos interativos, exigir machado de pedra, aplicar resistência por golpes, reação visual e queda da árvore com obtenção de madeira.
 - [x] Registrar rochas maiores do cenário como recursos mineráveis, exigir picareta de pedra, aplicar resistência por golpes, reação visual/quebra e obtenção de pedra.
 - [x] Corrigir a verificação de espaço da mochila antes de conceder recursos, evitando coleta parcial ou perda de itens quando não houver capacidade.
