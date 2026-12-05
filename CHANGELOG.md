@@ -1,3 +1,10 @@
+## Etapa 8 — primeira implementação de agricultura
+- Adicionado canteiro de cultivo ao menu CONSTRUIR, com custo de 4 madeiras e 2 fibras; o canteiro usa o mesmo sistema de prévia e posicionamento da construção.
+- Adicionada tela AGRICULTURA acessível pela mochila.
+- Implementada troca de 2 fibras vegetais por 2 sementes, plantio no canteiro vazio mais próximo e crescimento visual em 45 segundos de tempo de jogo.
+- A colheita de um cultivo maduro adiciona 3 frutas silvestres e 1 semente à mochila de 12 espaços.
+- Pendente: testar canteiro, plantio, crescimento e colheita no Chrome Android e desktop. Etapa 8 permanece em andamento.
+
 ## Etapa 7 — aprovação do usuário
 - O usuário confirmou a aprovação da Etapa 7 — Construção.
 - A implementação de piso de madeira, parede de madeira, fogueira de pedras, prévia e posicionamento no terreno fica registrada como aprovada.
