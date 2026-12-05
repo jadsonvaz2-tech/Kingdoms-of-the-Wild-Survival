@@ -1,3 +1,8 @@
+## Etapa 3 — aprovação após testes Android
+- O usuário confirmou “Td certo” após testar mochila, painéis, rolagem, menu e pausa/retomada no Android.
+- A correção de rolagem dos painéis móveis fica validada no teste real.
+- Etapa 3 marcada como concluída e aprovada.
+
 ## Etapa 3 — revisão de interface para Android
 - Revisados no código HUD estático de vida/fome/sede/energia, inventário de 12 espaços, menu, pausa e navegação para fabricação, construção e agricultura.
 - Identificado que o bloqueio global de gestos de toque poderia impedir a rolagem de painéis altos em telas móveis.
