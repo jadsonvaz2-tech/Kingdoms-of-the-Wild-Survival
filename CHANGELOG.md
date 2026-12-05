@@ -1,3 +1,11 @@
+## Etapa 11 — primeira implementação de habitantes
+- Ao construir o Centro da aldeia, chegam três habitantes com modelos 3D e nomes próprios: Lia, Bento e Rosa.
+- Os habitantes circulam autonomamente em uma pequena área ao redor do Centro, alternando caminhadas e pausas.
+- O jogador pode se aproximar e usar INTERAGIR no Android ou E no PC para conversar; cada habitante apresenta falas próprias.
+- O painel DESENVOLVIMENTO DA ALDEIA passa a mostrar a população atual.
+- Commit do código: `d6e4cc27425d84be3b852d7a49ca703371e3dbd0`.
+- Pendente: validação automatizada, confirmação do deploy e teste Android. Etapa 11 permanece em andamento e não aprovada.
+
 ## Etapa 10 — desenvolvimento da aldeia aprovado (05/12/2026)
 - Usuário testou a implementação no Android e confirmou: “Td certo”.
 - Registrada a aprovação do Centro da aldeia, consumo de materiais, painel de progresso, contagem de estruturas e evolução dos níveis.
