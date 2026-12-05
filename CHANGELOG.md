@@ -1,3 +1,9 @@
+## Etapa 5 — distribuição ampliada de recursos
+- Adicionados 42 pontos extras de fibra vegetal espalhados pela mata, além dos pontos iniciais.
+- Adicionados também 10 pontos extras de madeira e 10 de pedra para diversificar a coleta durante a exploração.
+- Aplicado espaçamento mínimo entre os novos pontos e mantidas livres as áreas da trilha, clareira, lago e monólito.
+- Pendente: validação visual, distribuição, alcance de coleta e desempenho no Android. Etapa 5 continua aguardando aprovação do usuário.
+
 ## Etapa 5 — corte de árvores e mineração de rochas
 - Registradas as árvores geradas na mata como alvos de coleta direta; cada árvore exige machado de pedra e recebe golpes antes de cair, concedendo madeira.
 - Registradas as rochas maiores como alvos de mineração; cada rocha exige picareta de pedra e recebe golpes antes de quebrar, concedendo pedra.
