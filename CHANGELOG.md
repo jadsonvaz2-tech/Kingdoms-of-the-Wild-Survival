@@ -1,3 +1,8 @@
+## Etapa 5 — aprovação após teste Android
+- O usuário confirmou “Td certo” após testar a versão publicada no Android.
+- Registrada a aprovação da coleta de recursos, incluindo fibras adicionais, madeira, pedra, corte de árvores, mineração de rochas e integração com a mochila.
+- Etapa 5 concluída e aprovada. Próxima etapa do roadmap: Etapa 6 — Fabricação.
+
 ## Etapa 5 — distribuição ampliada de recursos
 - Adicionados 42 pontos extras de fibra vegetal espalhados pela mata, além dos pontos iniciais.
 - Adicionados também 10 pontos extras de madeira e 10 de pedra para diversificar a coleta durante a exploração.
