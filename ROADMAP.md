@@ -24,7 +24,7 @@ Critérios desta revisão:
 - [x] Implementar fallback de CDN para o Three.js: tenta jsDelivr e, se falhar, tenta unpkg na mesma versão; se ambos falharem, exibe aviso claro. Dependência local não foi adicionada para evitar duplicar uma biblioteca grande no repositório.
 - [x] Revalidar o fluxo de publicação após adicionar verificações automatizadas — GitHub Actions concluiu com sucesso no commit `c289a155827d83eb7cbcdb64f23bafda34a31d01`.
 
-**Revisão da Etapa 1:** estrutura mínima do jogo e publicação existem. Foi implementado tratamento visível de falhas de inicialização; ainda falta validar a nova sequência de carregamento na publicação e testar o jogo e as mensagens de erro em Android e PC. A etapa permanece em revisão.
+**Status: Etapa 1 concluída e aprovada pelo usuário (teste no celular Android).**
 
 ## Etapa 2 — Sobrevivente e movimentação 3D
 - [x] Criar personagem provisório em malha 3D para validar escala e movimento.
