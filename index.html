@@ -611,14 +611,14 @@ function collectNearest(){
  if(panelShade.classList.contains('open')&&panelMode==='inventory')renderInventory();
 }
 
-const lookTarget=new THREE.Vector3();const move={x:0,y:0};let lastMove=0;
+const lookTarget=new THREE.Vector3();const move={x:0,y:0};const buildMove={x:0,y:0};let lastMove=0;
 function showMessage(t){const el=document.querySelector('#message');el.textContent=t;el.style.opacity=1;clearTimeout(showMessage.timer);showMessage.timer=setTimeout(()=>el.style.opacity=0,1600)}
 // Joystick analógico: vetor contínuo, sem botões direcionais.
 let joyPointer=null;
-function updateStick(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=43,len=Math.hypot(dx,dy),k=len>max?max/len:1;const x=dx*k,y=dy*k;stick.style.transform=`translate(${x}px,${y}px)`;move.x=x/max;move.y=-y/max}
+function updateStick(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=Math.max(24,(r.width-56)/2),len=Math.hypot(dx,dy),k=len>max?max/len:1;const x=dx*k,y=dy*k;stick.style.transform=`translate(${x}px,${y}px)`;const vx=x/max,vy=-y/max;move.x=vx;move.y=vy;buildMove.x=vx;buildMove.y=vy}
 joystick.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);updateStick(e)});
 joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer)updateStick(e)});
-function releaseJoy(e){if(e.pointerId!==joyPointer)return;joyPointer=null;move.x=0;move.y=0;stick.style.transform='translate(0,0)'}
+function releaseJoy(e){if(e.pointerId!==joyPointer)return;joyPointer=null;move.x=0;move.y=0;buildMove.x=0;buildMove.y=0;stick.style.transform='translate(0,0)'}
 joystick.addEventListener('pointerup',releaseJoy);joystick.addEventListener('pointercancel',releaseJoy);joystick.addEventListener('lostpointercapture',releaseJoy);
 // Câmera livre 360°: arrastar a área de visão altera yaw e pitch, sem girar o personagem parado.
 let lookPointer=null,lastX=0,lastY=0;
@@ -681,7 +681,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  let iy=move.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
  const mag=Math.hypot(ix,iy);if(mag>1){ix/=mag;iy/=mag}
  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- if(buildingMode&&buildingGhost){const buildVelocity=forward.clone().multiplyScalar(iy).add(right.clone().multiplyScalar(ix));if(buildVelocity.lengthSq()>.001){buildVelocity.normalize();buildingGhost.position.copy(snapBuildPosition(buildingGhost.position.clone().addScaledVector(buildVelocity,4.5*dt)))}}
+ if(buildingMode&&buildingGhost){const bx=buildMove.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),by=buildMove.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);const buildVelocity=forward.clone().multiplyScalar(by).add(right.clone().multiplyScalar(bx));if(buildVelocity.lengthSq()>.001){buildVelocity.normalize();buildingGhost.position.copy(snapBuildPosition(buildingGhost.position.clone().addScaledVector(buildVelocity,4.5*dt)))}}
  const velocity=buildingMode?new THREE.Vector3():forward.clone().multiplyScalar(iy).add(right.clone().multiplyScalar(ix));
  const moving=!buildingMode&&velocity.lengthSq()>.002;const speed=(runHeld||keys.ShiftLeft||keys.ShiftRight)?6.1:3.15;
  if(moving){velocity.normalize();playerPos.addScaledVector(velocity,speed*dt);player.rotation.y=Math.atan2(-velocity.x,-velocity.z);walkPhase+=dt*speed*(speed>4?2.55:2.15)}
