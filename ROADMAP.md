@@ -155,7 +155,16 @@ Critérios desta revisão:
 **Status: Etapa 9 concluída e aprovada pelo usuário após teste Android.**
 
 ## Etapa 10 — Desenvolvimento da aldeia
-## Etapa 10 — Desenvolvimento da aldeia
+- [x] Adicionar receita de construção do Centro da aldeia, com custo de 10 madeiras, 6 pedras e 4 fibras.
+- [x] Criar modelo 3D do Centro da aldeia com base, pilares, telhado e estandarte.
+- [x] Registrar as estruturas construídas durante a sessão para calcular o desenvolvimento do assentamento.
+- [x] Criar painel DESENVOLVIMENTO DA ALDEIA acessível pelo menu, com nível, estruturas construídas e próximo objetivo.
+- [x] Definir progressão: Acampamento (sem centro), Aldeia fundada (centro), Pequeno povoado (centro + 3 estruturas de apoio) e Aldeia estabelecida (centro + 7 estruturas de apoio).
+- [x] Integrar o painel à tela de construção para facilitar a expansão do assentamento.
+- [ ] Validar no Android a construção do Centro, consumo de materiais, painel de progresso, contagem das estruturas e mudança de nível; aguardar confirmação do usuário.
+
+**Status: implementação inicial concluída; aguardando validação automatizada/deploy e teste Android. Não aprovada ainda.**
+
 ## Etapa 11 — Habitantes
 ## Etapa 12 — Profissões
 ## Etapa 13 — IA e rotinas
