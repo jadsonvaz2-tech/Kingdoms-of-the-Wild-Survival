@@ -16,10 +16,11 @@ Critérios desta revisão:
 - [x] Restaurar o estado salvo ao reabrir o jogo, sem depender de conta ou servidor.
 - [x] Adicionar salvamento automático a cada 10 segundos e ao sair/recarregar a página.
 - [x] Adicionar SALVAR AGORA e NOVO JOGO com confirmação no menu.
-- [ ] Confirmar execução do GitHub Actions e publicação no GitHub Pages.
-- [ ] Testar no Android: coletar itens, construir, plantar/domesticar, salvar, fechar/reabrir e conferir a restauração; testar também NOVO JOGO.
+- [x] Confirmar publicação no GitHub Pages e funcionamento do salvamento no Android — usuário confirmou: “Tudo certo”.
+- [x] Testar no Android: salvar e restaurar o progresso; usuário confirmou: “Tudo certo”.
+- [ ] Testar NOVO JOGO e confirmar a limpeza do progresso salvo.
 
-**Status: implementação enviada; aguardando deploy e teste Android. Não altera a aprovação da Etapa 11.**
+**Status: salvamento local testado e aprovado pelo usuário no Android. O teste de NOVO JOGO permanece pendente. A Etapa 11 continua em andamento e não aprovada.**
 
 ## Etapa 1 — Fundação do projeto
 - [x] Reiniciar o repositório e remover os arquivos da implementação anterior.
