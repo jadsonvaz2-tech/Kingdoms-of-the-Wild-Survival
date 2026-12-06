@@ -77,6 +77,13 @@
 
 #buildHint{pointer-events:auto;display:none;align-items:center;gap:10px;max-width:calc(100vw - 28px);white-space:nowrap}#buildHintText{font-size:11px;color:#f1ecd9}#cancelBuildBtn{min-height:38px;padding:0 14px;border:1px solid #e8e2c777;border-radius:9px;background:#9b5545;color:#fff;font-weight:850;font-size:11px;touch-action:manipulation}body.building-mode #brand,body.building-mode #status,body.building-mode #survivalHud,body.building-mode #topActions,body.building-mode #mode,body.building-mode #actions,body.building-mode #lookHint,body.building-mode #exploreHud,body.building-mode #landmarkHint,body.building-mode #resourcePrompt{display:none!important}body.building-mode #buildHint{display:flex!important;top:auto;bottom:max(18px,env(safe-area-inset-bottom));z-index:30}\n #startupError{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:#101b16;color:#f1ecd9;text-align:center;font-family:system-ui,sans-serif}
 #startupError.visible{display:flex}
+ #characterLoading{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:radial-gradient(ellipse at center,#293b2b 0%,#101b16 72%);color:#f1ecd9;text-align:center;font-family:system-ui,sans-serif;transition:opacity .25s ease,visibility .25s ease}
+ #characterLoading.hidden{opacity:0;visibility:hidden;pointer-events:none}
+ #characterLoading .loadingSpinner{width:38px;height:38px;border:3px solid #e8e2c744;border-top-color:#c5d49a;border-radius:50%;animation:loadingSpin .8s linear infinite}
+ #characterLoading strong{font-size:15px;letter-spacing:.08em}
+ #characterLoading span{font-size:12px;color:#d7ddc9}
+ @keyframes loadingSpin{to{transform:rotate(360deg)}}
+ @media(prefers-reduced-motion:reduce){#characterLoading .loadingSpinner{animation:none}}
 #startupErrorCard{width:min(460px,100%);padding:24px;border:1px solid #d9d0a866;border-radius:18px;background:linear-gradient(160deg,#293b2b,#111b15);box-shadow:0 18px 60px #0009}
 #startupError h1{margin:0 0 12px;font-size:20px}#startupError p{font-size:14px;line-height:1.55;color:#d7ddc9}
 #startupRetry{min-height:44px;padding:0 18px;border:1px solid #d9d0a866;border-radius:11px;background:#788b56;color:#10190f;font-weight:800}
@@ -85,6 +92,7 @@
 <body>
 <div id="game"></div>
 <div id="startupError" role="alert" aria-live="assertive"><div id="startupErrorCard"><h1>Não foi possível iniciar o jogo</h1><p id="startupErrorText">O jogo encontrou um problema ao carregar os recursos gráficos. Verifique sua conexão com a internet e tente novamente.</p><button id="startupRetry" type="button">TENTAR NOVAMENTE</button></div></div>
+<div id="characterLoading" role="status" aria-live="polite"><div class="loadingSpinner" aria-hidden="true"></div><strong>CARREGANDO PERSONAGEM…</strong><span>Preparando o Ranger e suas animações</span></div>
 
 <div id="brand">KINGDOMS OF THE WILD · 3D</div>
 <div id="status">SELVA PROFUNDA · SOBREVIVÊNCIA</div>
@@ -511,6 +519,8 @@ player.add(proceduralVisual);
 let rangerModel=null,rangerMixer=null,rangerActions={},activeRangerAction=null;
 let rangerAnimationNames={idle:null,walk:null,run:null};
 async function loadRangerSurvivor(){
+ const loadingScreen=document.getElementById('characterLoading');
+ const finishLoading=()=>loadingScreen?.classList.add('hidden');
  try{
   let GLTFLoader;
   try{({GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'))}
@@ -556,6 +566,8 @@ async function loadRangerSurvivor(){
  }catch(error){
   console.warn('Não foi possível carregar o Ranger KayKit; mantendo o sobrevivente procedural.',error);
   proceduralVisual.visible=true;
+ }finally{
+  finishLoading();
  }
 }
 function updateRangerAnimation(moving,isRunning,dt){
