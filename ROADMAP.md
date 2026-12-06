@@ -266,8 +266,9 @@ Critérios desta revisão:
 
 **Status: implementação inicial publicada; aguardando validação automatizada e teste no Android.**
 - [x] Ampliar a exploração com três novos pontos de interesse 3D: Gruta do Eco, Ruínas Esquecidas e Torre da Sentinela.
+- [x] Corrigir sobreposição das ruínas com a aldeia: reposicionar automaticamente o ponto de interesse para longe do Centro da aldeia, sem mover construções do jogador.
 - [x] Integrar os locais ao HUD de exploração: identificação da região ao se aproximar e aviso de descoberta durante a sessão.
-- [ ] Validar sintaxe, publicação, desempenho e leitura visual dos novos locais no Android.
+- [ ] Validar sintaxe, publicação, desempenho, afastamento das ruínas e leitura visual dos novos locais no Android.
 - [ ] Receber aprovação explícita do usuário.
 
 ## Etapa 19 — Fauna e ecossistemas
