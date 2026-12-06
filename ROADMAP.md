@@ -221,6 +221,8 @@ Critérios desta revisão:
 - [ ] Receber aprovação explícita do usuário.
 
 **Status: Etapa 14 implementada para teste; não aprovada.**
+- Correção de rotina: ciclos de trabalho, descanso e caminhada agora alternam com destinos explícitos; ao terminar uma interação social, o habitante retoma o estado anterior sem perder o destino. Aguardando novo teste Android.
+
 
 ## Etapa 14 — Relações sociais
 ## Etapa 15 — Administração da aldeia
