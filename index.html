@@ -415,7 +415,7 @@ function makeVillager(name,index,x,z){
   const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.42,3,7),shirt);arm.position.set(side*.34,1.18,0);arm.rotation.z=side*-.12;arm.castShadow=true;group.add(arm);
   const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.48,3,7),villagerMaterials.pants);leg.position.set(side*.13,.39,0);leg.castShadow=true;group.add(leg);
  }
- group.userData={name,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),timer:1+index*.7,phase:index*1.8,step:0,dialogue:index,profession:null,workTimer:0,state:'wandering',routineTimer:2+index,socialTimer:0,socialCooldown:0,workSpot:new THREE.Vector3(x,0,z)};
+ group.userData={name,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),timer:1+index*.7,phase:index*1.8,step:0,dialogue:index,profession:null,workTimer:0,state:'wandering',routineTimer:2+index,socialTimer:0,socialCooldown:0,workSpot:new THREE.Vector3(x,0,z),relationship:0,lastSocialAction:0};
  scene.add(group);villagers.push(group);return group;
 }
 function foundVillage(position){
@@ -433,7 +433,31 @@ function nearestVillager(){
 }
 function interactVillager(villager){
  selectedVillagerForProfession=villager;
- openPanel('professions');
+ openPanel('relationships');
+}
+function renderRelationships(){
+ panelTitle.textContent='RELAÇÕES DA ALDEIA';
+ const d=selectedVillagerForProfession?.userData;
+ if(!d){panelBody.innerHTML='<p class="panelNote">Nenhum habitante selecionado.</p><button class="panelButton" id="backMenu">VOLTAR</button>';return}
+ const score=Math.max(0,Math.min(100,Number(d.relationship)||0));
+ const rank=score>=75?'Grande amizade':score>=40?'Amizade':score>=15?'Conhecido':'Desconhecido';
+ const profession=d.profession?professionDefinitions[d.profession].label:'Sem profissão';
+ panelBody.innerHTML='<p class="panelNote"><b>'+d.name+'</b><br>Relação: '+rank+' · '+score+'/100<br>Profissão: '+profession+'</p><p class="panelNote">Converse e demonstre atenção para fortalecer a amizade. Presentear custa 1 fruta silvestre.</p><button class="panelButton" data-social-action="talk">CONVERSAR</button><button class="panelButton" data-social-action="ask">PERGUNTAR SOBRE A ALDEIA</button><button class="panelButton" data-social-action="praise">ELOGIAR O TRABALHO</button><button class="panelButton" data-social-action="gift">PRESENTEAR COM FRUTA 🫐</button><button class="panelButton" id="openVillagerProfession">GERENCIAR PROFISSÃO</button><button class="panelButton" id="backMenu">VOLTAR</button>';
+}
+function performSocialAction(action){
+ const d=selectedVillagerForProfession?.userData;if(!d)return;
+ const now=performance.now(),last=d.lastSocialAction||0;
+ if(now-last<12000){showMessage('Espere um pouco antes de iniciar outra conversa.');return}
+ let gain=0,message='';
+ if(action==='talk'){gain=3;message=d.name+': Que bom conversar com você! A aldeia está ficando cada vez melhor.'}
+ if(action==='ask'){gain=2;message=d.name+': Estamos trabalhando juntos para construir um lugar seguro.'}
+ if(action==='praise'){gain=3;message=d.name+': Obrigado! Seu reconhecimento me anima.'}
+ if(action==='gift'){
+  if(countItem('wild_berry')<1){showMessage('Você precisa de 1 fruta silvestre para presentear.');return}
+  consumeIngredients({wild_berry:1});gain=8;message=d.name+': Muito obrigado pelo presente! Vou guardar com carinho.'
+ }
+ d.relationship=Math.min(100,(Number(d.relationship)||0)+gain);d.lastSocialAction=now;
+ showMessage(message);renderRelationships();saveGame(false);
 }
 function renderProfessions(){
  panelTitle.textContent='PROFISSÃO DO HABITANTE';
@@ -890,12 +914,15 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='farming'){renderFarming();}
  else if(mode==='village'){renderVillage();}
  else if(mode==='professions'){renderProfessions();}
+ else if(mode==='relationships'){renderRelationships();}
  else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 document.querySelector('#saveNowBtn')?.addEventListener('click',()=>saveGame(true));
 document.querySelector('#newGameBtn')?.addEventListener('click',startNewGame);
 panelBody.addEventListener('click',e=>{
+ const social=e.target.closest('[data-social-action]');if(social){performSocialAction(social.dataset.socialAction);return}
+ if(e.target.closest('#openVillagerProfession')){openPanel('professions');return}
  const profession=e.target.closest('[data-profession]');if(profession&&selectedVillagerForProfession){const id=profession.dataset.profession;selectedVillagerForProfession.userData.profession=id==='none'?null:id;selectedVillagerForProfession.userData.workTimer=0;showMessage(id==='none'?'Profissão removida.':'Profissão atribuída: '+professionDefinitions[id].label);openPanel('professions');return}
  const craft=e.target.closest('[data-craft]');if(craft&&!craft.disabled){craftItem(craft.dataset.craft);return}
  if(e.target.closest('#openCrafting')){openPanel('crafting');return}
@@ -946,7 +973,7 @@ function buildSaveData(){
   animals:domesticAnimals.map(a=>({type:a.userData.type,tamed:!!a.userData.tamed,x:a.position.x,z:a.position.z,productTimer:a.userData.productTimer,productReady:!!a.userData.productReady,phase:a.userData.phase})),
   villageFounded:!!villageCenterPosition,
   villageStock:{...villageStock},
-  villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer}))
+  villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer,relationship:Number(v.userData.relationship)||0}))
  };
 }
 function saveGame(showFeedback=false){
@@ -986,7 +1013,7 @@ function loadGame(){
  if(Array.isArray(data.animals))domesticAnimals.forEach((animal,i)=>{const saved=data.animals[i];if(!saved)return;animal.position.set(Number(saved.x)||0,0,Number(saved.z)||0);animal.userData.tamed=!!saved.tamed;animal.userData.productTimer=Math.max(0,Number(saved.productTimer)||0);animal.userData.productReady=!!saved.productReady;animal.userData.phase=Number(saved.phase)||0});
  if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
  if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
- if(Array.isArray(data.villagers))villagers.forEach((v,i)=>{const saved=data.villagers[i];if(saved){v.userData.profession=professionDefinitions[saved.profession]?saved.profession:null;v.userData.workTimer=Math.max(0,Math.min(30,Number(saved.workTimer)||0));v.userData.state=['working','wandering','resting'].includes(saved.state)?saved.state:(v.userData.profession?'working':'wandering');v.userData.routineTimer=Math.max(0,Math.min(30,Number(saved.routineTimer)||2));if(v.userData.state==='working'){const a=(v.userData.dialogue||0)*Math.PI*2/3;v.userData.target.set(v.userData.home.x+Math.cos(a)*1.8,0,v.userData.home.z+Math.sin(a)*1.8)}}});
+ if(Array.isArray(data.villagers))villagers.forEach((v,i)=>{const saved=data.villagers[i];if(saved){v.userData.profession=professionDefinitions[saved.profession]?saved.profession:null;v.userData.relationship=Math.max(0,Math.min(100,Number(saved.relationship)||0));v.userData.workTimer=Math.max(0,Math.min(30,Number(saved.workTimer)||0));v.userData.state=['working','wandering','resting'].includes(saved.state)?saved.state:(v.userData.profession?'working':'wandering');v.userData.routineTimer=Math.max(0,Math.min(30,Number(saved.routineTimer)||2));if(v.userData.state==='working'){const a=(v.userData.dialogue||0)*Math.PI*2/3;v.userData.target.set(v.userData.home.x+Math.cos(a)*1.8,0,v.userData.home.z+Math.sin(a)*1.8)}}});
  player.position.copy(playerPos);
  return true;
 }
