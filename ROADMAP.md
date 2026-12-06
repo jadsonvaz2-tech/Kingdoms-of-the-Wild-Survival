@@ -199,6 +199,18 @@ Critérios desta revisão:
 - [x] Aprovação do usuário.
 
 ## Etapa 13 — IA e rotinas
+
+**Status: implementação enviada; aguardando validação no Android.**
+- [x] Criar estados de rotina para os habitantes: trabalhando, caminhando pela aldeia e descansando.
+- [x] Fazer habitantes com profissão se deslocarem até pontos de trabalho próximos à aldeia e alternarem períodos de atividade e pausa.
+- [x] Fazer habitantes sem profissão circularem pela área da aldeia e descansarem entre caminhadas.
+- [x] Fazer os habitantes perceberem a aproximação do jogador, interromperem brevemente a rotina e se virarem para ele.
+- [x] Preservar a produção de recursos da Etapa 12, sem alterar sua cadência ou limite do estoque.
+- [x] Incluir estado e temporizador da rotina no salvamento local.
+- [ ] Testar no Android as rotinas, reações ao jogador, profissões, produção e restauração após recarregar.
+- [ ] Aprovação do usuário.
+
+
 ## Etapa 14 — Relações sociais
 ## Etapa 15 — Administração da aldeia
 ## Etapa 16 — Economia
