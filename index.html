@@ -407,6 +407,13 @@ const domesticAnimals=[];
 // Etapa 12: profissões, produção de recursos e estoque comunitário persistente.
 const villagers=[];
 let selectedVillagerForProfession=null;
+// Etapa 20: missões individuais dos habitantes, com entrega de recursos e recompensas únicas.
+const missionDefinitions=[
+ {id:'lia_berries',villagerIndex:0,title:'Cestas para a horta',description:'Lia precisa de frutas silvestres para preparar a horta comunitária.',item:'wild_berry',itemLabel:'frutas silvestres',amount:3,reward:6},
+ {id:'bento_wood',villagerIndex:1,title:'Reforço para as construções',description:'Bento está reunindo madeira para reforçar as estruturas da aldeia.',item:'wood',itemLabel:'madeiras',amount:5,reward:8},
+ {id:'rosa_fiber',villagerIndex:2,title:'Fibras para os artesãos',description:'Rosa precisa de fibras vegetais para preparar materiais de trabalho.',item:'fiber',itemLabel:'fibras vegetais',amount:4,reward:7}
+];
+const missionState={lia_berries:'available',bento_wood:'available',rosa_fiber:'available'};
 const villageStock={wood:0,fiber:0,wild_berry:0};
 // Etapa 16: tesouraria local e conversão de excedentes do armazém em moeda.
 let villageCoins=0;
@@ -634,6 +641,33 @@ function sellToMerchant(type){
  saveGame(false);renderMerchant();
 }
 
+function missionForVillager(villagerData){return missionDefinitions.find(m=>m.villagerIndex===villagerData.dialogue)||null}
+function renderMissionCard(mission){
+ const status=missionState[mission.id]||'available',owned=countItem(mission.item),progress=Math.min(owned,mission.amount);
+ let action='',stateText='Disponível';
+ if(status==='available')action='<button class="panelButton" data-mission-action="accept:'+mission.id+'">ACEITAR MISSÃO</button>';
+ else if(status==='active'){stateText='Em andamento · '+progress+'/'+mission.amount;action='<button class="panelButton" data-mission-action="deliver:'+mission.id+'" '+(owned>=mission.amount?'':'disabled')+'>ENTREGAR RECURSOS</button>'}
+ else stateText='Concluída · recompensa recebida';
+ return '<article class="craftRecipe"><div class="craftRecipeHead"><span class="craftIcon">📜</span><span class="craftName">'+mission.title+'</span></div><div class="craftDesc">'+mission.description+'</div><div class="craftNeeds">Objetivo: '+mission.amount+' '+mission.itemLabel+' · Recompensa: '+mission.reward+' moedas</div><div class="craftNeeds">Estado: '+stateText+'</div>'+action+'</article>';
+}
+function renderMissionJournal(){
+ panelTitle.textContent='DIÁRIO DE MISSÕES';
+ panelBody.innerHTML='<p class="panelNote">Converse com Lia, Bento e Rosa para aceitar tarefas. Entregue os recursos solicitados para receber moedas. Cada missão pode ser concluída uma única vez.</p><div id="craftRecipes">'+missionDefinitions.map(renderMissionCard).join('')+'</div><button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
+}
+function acceptMission(id){
+ const mission=missionDefinitions.find(m=>m.id===id);if(!mission||missionState[id]!=='available')return;
+ missionState[id]='active';showMessage('Missão aceita: '+mission.title+'.');saveGame(false);
+ if(panelMode==='relationships')renderRelationships();else renderMissionJournal();
+}
+function deliverMission(id){
+ const mission=missionDefinitions.find(m=>m.id===id);if(!mission||missionState[id]!=='active')return;
+ if(countItem(mission.item)<mission.amount){showMessage('Você ainda precisa reunir '+mission.amount+' '+mission.itemLabel+'.');return}
+ consumeIngredients({[mission.item]:mission.amount});missionState[id]='completed';playerCoins+=mission.reward;
+ const villager=villagers.find(v=>v.userData.dialogue===mission.villagerIndex);
+ if(villager)villager.userData.relationship=Math.min(100,(Number(villager.userData.relationship)||0)+10);
+ showMessage('Missão concluída! +'+mission.reward+' moedas.');saveGame(false);
+ if(panelMode==='relationships')renderRelationships();else renderMissionJournal();
+}
 function renderRelationships(){
  panelTitle.textContent='RELAÇÕES DA ALDEIA';
  const d=selectedVillagerForProfession?.userData;
@@ -641,7 +675,8 @@ function renderRelationships(){
  const score=Math.max(0,Math.min(100,Number(d.relationship)||0));
  const rank=score>=75?'Grande amizade':score>=40?'Amizade':score>=15?'Conhecido':'Desconhecido';
  const profession=d.profession?professionDefinitions[d.profession].label:'Sem profissão';
- panelBody.innerHTML='<p class="panelNote"><b>'+d.name+'</b><br>Relação: '+rank+' · '+score+'/100<br>Profissão: '+profession+'</p><p class="panelNote">Converse e demonstre atenção para fortalecer a amizade. Presentear custa 1 fruta silvestre.</p><button class="panelButton" data-social-action="talk">CONVERSAR</button><button class="panelButton" data-social-action="ask">PERGUNTAR SOBRE A ALDEIA</button><button class="panelButton" data-social-action="praise">ELOGIAR O TRABALHO</button><button class="panelButton" data-social-action="gift">PRESENTEAR COM FRUTA 🫐</button><button class="panelButton" id="openVillagerProfession">GERENCIAR PROFISSÃO</button><button class="panelButton" id="backMenu">VOLTAR</button>';
+  const mission=missionForVillager(d);
+ panelBody.innerHTML='<p class="panelNote"><b>'+d.name+'</b><br>Relação: '+rank+' · '+score+'/100<br>Profissão: '+profession+'</p><p class="panelNote">Converse e demonstre atenção para fortalecer a amizade. Presentear custa 1 fruta silvestre.</p>'+(mission?renderMissionCard(mission):'')+'<button class="panelButton" data-social-action="talk">CONVERSAR</button><button class="panelButton" data-social-action="ask">PERGUNTAR SOBRE A ALDEIA</button><button class="panelButton" data-social-action="praise">ELOGIAR O TRABALHO</button><button class="panelButton" data-social-action="gift">PRESENTEAR COM FRUTA 🫐</button><button class="panelButton" id="openVillagerProfession">GERENCIAR PROFISSÃO</button><button class="panelButton" id="backMenu">VOLTAR</button>';
 }
 function performSocialAction(action){
  const d=selectedVillagerForProfession?.userData;if(!d)return;
@@ -1184,7 +1219,8 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='professions'){renderProfessions();}
  else if(mode==='relationships'){renderRelationships();}
  else if(mode==='merchant'){renderMerchant();}
- else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
+  else if(mode==='missions'){renderMissionJournal();}
+ else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="openMissions" class="panelButton">DIÁRIO DE MISSÕES</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 document.querySelector('#saveNowBtn')?.addEventListener('click',()=>saveGame(true));
@@ -1200,6 +1236,8 @@ panelBody.addEventListener('click',e=>{
  if(e.target.closest('#openCrafting')){openPanel('crafting');return}
  if(e.target.closest('#openFarming')){openPanel('farming');return}
  if(e.target.closest('#openVillage')){openPanel('village');return}
+  if(e.target.closest('#openMissions')){openPanel('missions');return}
+  const missionAction=e.target.closest('[data-mission-action]');if(missionAction&&!missionAction.disabled){const [action,id]=missionAction.dataset.missionAction.split(':');if(action==='accept')acceptMission(id);else if(action==='deliver')deliverMission(id);return}
  if(e.target.closest('#openVillageAdmin')){openPanel('villageAdmin');return}
  if(e.target.closest('#backVillageAdmin')){openPanel('village');return}
  const transfer=e.target.closest('[data-village-transfer]');if(transfer){const [action,type,amount]=transfer.dataset.villageTransfer.split(':');transferVillageStock(action,type,Number(amount));return}
@@ -1253,6 +1291,7 @@ function buildSaveData(){
   villageStock:{...villageStock},
   villageCoins,
   playerCoins,
+   missions:{...missionState},
   villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer,relationship:Number(v.userData.relationship)||0}))
  };
 }
@@ -1294,7 +1333,8 @@ function loadGame(){
  if(Array.isArray(data.wildlife))wildAnimals.forEach((animal,i)=>{const saved=data.wildlife[i];if(!saved)return;animal.position.set(Number(saved.x)||animal.position.x,0,Number(saved.z)||animal.position.z);animal.userData.phase=Number(saved.phase)||0;animal.userData.target.copy(animal.position)});
  if(Array.isArray(data.wildlifeSeen)){data.wildlifeSeen.filter(t=>wildlifeInfo[t]).forEach(t=>wildlifeSeen.add(t));document.querySelector('#wildlifeCount').textContent='FAUNA '+wildlifeSeen.size+'/4'}
  if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
- if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
+ if(data.missions&&typeof data.missions==='object')for(const mission of missionDefinitions){const status=data.missions[mission.id];if(['available','active','completed'].includes(status))missionState[mission.id]=status}
+  if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
  villageCoins=Math.max(0,Math.floor(Number(data.villageCoins)||0));
  playerCoins=Math.max(0,Math.floor(Number(data.playerCoins)||0));
  if(Array.isArray(data.villagers))villagers.forEach((v,i)=>{const saved=data.villagers[i];if(saved){v.userData.profession=professionDefinitions[saved.profession]?saved.profession:null;v.userData.relationship=Math.max(0,Math.min(100,Number(saved.relationship)||0));v.userData.workTimer=Math.max(0,Math.min(30,Number(saved.workTimer)||0));v.userData.state=['working','wandering','resting'].includes(saved.state)?saved.state:(v.userData.profession?'working':'wandering');v.userData.routineTimer=Math.max(0,Math.min(30,Number(saved.routineTimer)||2));if(v.userData.state==='working'){const a=(v.userData.dialogue||0)*Math.PI*2/3;v.userData.target.set(v.userData.home.x+Math.cos(a)*1.8,0,v.userData.home.z+Math.sin(a)*1.8)}}});
