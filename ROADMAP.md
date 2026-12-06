@@ -187,6 +187,17 @@ Critérios desta revisão:
 **Status: Etapa 11 concluída e aprovada pelo usuário.**
 
 ## Etapa 12 — Profissões
+
+**Status: implementação enviada; aguardando validação no Android.**
+- [x] Permitir atribuir ou remover profissão ao interagir com Lia, Bento ou Rosa.
+- [x] Criar as funções iniciais Agricultor, Lenhador e Coletor.
+- [x] Exibir a profissão atual de cada habitante no painel de profissões e no desenvolvimento da aldeia.
+- [x] Implementar produção passiva de 1 recurso a cada 30 segundos de jogo ativo por trabalhador: fruta silvestre (Agricultor), madeira (Lenhador) e fibra (Coletor).
+- [x] Armazenar a produção no estoque da aldeia, com limite de 99 unidades por recurso.
+- [x] Incluir profissões, temporizadores e estoque da aldeia no salvamento local.
+- [ ] Validar no Android atribuição, remoção, produção, estoque, pausa e restauração após recarregar.
+- [ ] Aprovação do usuário.
+
 ## Etapa 13 — IA e rotinas
 ## Etapa 14 — Relações sociais
 ## Etapa 15 — Administração da aldeia
