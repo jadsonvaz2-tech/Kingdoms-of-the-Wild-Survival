@@ -182,9 +182,9 @@ Critérios desta revisão:
 - [x] Implementar circulação autônoma simples em uma área próxima à aldeia, com pausas e pequenas caminhadas.
 - [x] Permitir interação pelo botão INTERAGIR/tecla E para conversar com cada habitante.
 - [x] Exibir o nome do habitante próximo e a população atual no painel DESENVOLVIMENTO DA ALDEIA.
-- [ ] Validar no Android a chegada, aparência, circulação, interação e contagem dos habitantes; aguardar confirmação do usuário.
+- [x] Validar no Android a chegada, aparência, circulação, interação e contagem dos habitantes — usuário confirmou a conclusão da Etapa 11.
 
-**Status: primeira implementação concluída; aguardando validação automatizada/deploy e teste Android. Não aprovada ainda.**
+**Status: Etapa 11 concluída e aprovada pelo usuário.**
 
 ## Etapa 12 — Profissões
 ## Etapa 13 — IA e rotinas
