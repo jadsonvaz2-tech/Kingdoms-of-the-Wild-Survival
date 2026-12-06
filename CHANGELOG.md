@@ -1,3 +1,12 @@
+## Etapa 12 — Profissões (implementação para teste)
+- Adicionada atribuição e remoção de profissão ao interagir com Lia, Bento ou Rosa.
+- Profissões iniciais: Agricultor (frutas silvestres), Lenhador (madeira) e Coletor (fibra).
+- Cada trabalhador gera 1 unidade do recurso correspondente a cada 30 segundos de jogo ativo; o estoque da aldeia limita cada recurso a 99 unidades.
+- O painel de profissões mostra a função atual; o painel de desenvolvimento mostra profissões e estoque.
+- Profissões, progresso de trabalho e estoque são incluídos no salvamento local.
+- Commit do jogo: `2bff87f6155d3c2f70e266040401666082e4364f`.
+- Aguardando testes e aprovação do usuário no Android; etapa não aprovada.
+
 ## Etapa 11 — Habitantes concluída e aprovada
 - O usuário confirmou explicitamente: “Etapa 11 concluída”.
 - Etapa 11 marcada como concluída e aprovada no roadmap.
