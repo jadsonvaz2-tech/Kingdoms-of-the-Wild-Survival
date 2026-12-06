@@ -1,3 +1,11 @@
+## Etapa 14 — Relações sociais (implementação para teste)
+- Adicionada tela individual de relacionamento para Lia, Bento e Rosa.
+- Ações sociais: conversar (+3), perguntar sobre a aldeia (+2), elogiar (+3) e presentear com fruta silvestre (+8; consome 1 unidade).
+- Relacionamento limitado a 100 pontos, com faixas de vínculo exibidas no painel.
+- Intervalo de 12 segundos entre ações sociais para evitar repetição contínua.
+- Pontuação incluída no salvamento local; profissões e rotinas existentes preservadas.
+- Aguardando validação automatizada/deploy, teste Android e aprovação do usuário.
+
 ## Etapa 13 — IA e rotinas concluída e aprovada
 - Usuário testou no Android e confirmou: “Funcionou”.
 - Rotinas de trabalho, caminhadas, descanso e reação à aproximação do jogador aprovadas.
