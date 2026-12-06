@@ -264,11 +264,13 @@ Critérios desta revisão:
 **Status: Etapa 17 concluída e aprovada pelo usuário no Android.**
 ## Etapa 18 — Exploração avançada
 
-**Status: implementação inicial publicada; aguardando validação automatizada e teste no Android.**
+**Status: implementação publicada e validação automatizada/deploy aprovados; aguardando teste visual e aprovação no Android.**
 - [x] Ampliar a exploração com três novos pontos de interesse 3D: Gruta do Eco, Ruínas Esquecidas e Torre da Sentinela.
 - [x] Corrigir sobreposição das ruínas com a aldeia: reposicionar automaticamente o ponto de interesse para longe do Centro da aldeia, sem mover construções do jogador.
 - [x] Integrar os locais ao HUD de exploração: identificação da região ao se aproximar e aviso de descoberta durante a sessão.
-- [ ] Validar sintaxe, publicação, desempenho, afastamento das ruínas e leitura visual dos novos locais no Android.
+- [x] Validar sintaxe do módulo JavaScript e elementos essenciais do HTML pelo GitHub Actions.
+- [x] Confirmar deploy do GitHub Pages no commit `fdedc8a83fba474cd03199983c8c9ca8b4d26d8c` (workflow concluído com sucesso).
+- [ ] Testar no Android o desempenho, o afastamento das ruínas da aldeia e a leitura visual dos três novos locais.
 - [ ] Receber aprovação explícita do usuário.
 
 ## Etapa 19 — Fauna e ecossistemas
