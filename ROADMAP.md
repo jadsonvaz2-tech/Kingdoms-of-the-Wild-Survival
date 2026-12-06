@@ -309,6 +309,18 @@ Critérios desta revisão:
 
 
 ## Etapa 22 — Reinos
+
+**Status: implementação publicada; aguardando teste e aprovação no Android.**
+- [x] Preservar as etapas aprovadas, os territórios da Etapa 21 e a versão 1 do salvamento local.
+- [x] Criar três reinos: Valedouro, Reino das Cinzas e Reino da Sentinela, cada um com governante, capital, princípio e descrição.
+- [x] Associar cada reino a um dos três territórios existentes e identificar suas bandeiras/fronteiras por cores próprias.
+- [x] Adicionar o painel REINOS E DIPLOMACIA ao menu, com relação de 0 a 100 e estado de aliança.
+- [x] Permitir enviar tributo por 8 moedas para aumentar 15 pontos de relação; permitir propor aliança por 25 moedas após atingir 30 pontos.
+- [x] Persistir relações e alianças no save local e manter compatibilidade com partidas antigas sem dados de reinos.
+- [x] Validar sintaxe JavaScript no GitHub Actions e publicar no GitHub Pages — workflow 47687903990 concluído com sucesso.
+- [ ] Testar no Android o painel, os três reinos, tributos, aliança e persistência após recarregar.
+- [ ] Receber aprovação explícita do usuário.
+
 ## Etapa 23 — Exércitos
 ## Etapa 24 — Guerras
 ## Etapa 25 — Política e diplomacia
