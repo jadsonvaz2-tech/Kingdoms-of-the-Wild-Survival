@@ -1,3 +1,9 @@
+## Correção transversal — salvamento local do progresso (teste Android aprovado)
+- Usuário testou a restauração do progresso no Android e confirmou: “Tudo certo”.
+- Salvamento automático, restauração e salvamento manual aprovados no teste informado.
+- Pendente: testar NOVO JOGO e confirmar a exclusão do progresso após confirmação.
+- A aprovação desta correção não aprova nem encerra a Etapa 11 — Habitantes.
+
 ## Correção transversal — salvamento local do progresso
 - Adicionado sistema de save versionado em `localStorage`, sem conta ou servidor.
 - O save registra inventário, posição e orientação do jogador, nós de recursos coletados, resistência/estado de árvores e rochas, construções e rotações, plantações e progresso de crescimento, estado/posição/produção dos animais e fundação da aldeia com habitantes.
