@@ -4,8 +4,9 @@
 - Habitantes sem profissão exploram a área próxima à aldeia e fazem pausas.
 - Ao perceber o jogador por perto, cada habitante interrompe brevemente a rotina e se vira em sua direção.
 - Estado da rotina e temporizador são preservados no salvamento local.
-- Commit do jogo: `1442b745039c71359337b0756cb6d3d28d514dd9`.
-- GitHub Actions: execução 47631459432 iniciada; publicação ainda não confirmada.
+- Commit inicial com erro de integração: `1442b745039c71359337b0756cb6d3d28d514dd9`.
+- Corrigida a substituição do bloco de IA sem alterar os sistemas anteriores; commit de correção: `c948a06a60b7aafec591272230e07bd3a118f33a`.
+- GitHub Actions: execução 47631534472 iniciada para validar sintaxe e publicar; resultado ainda pendente.
 - Pendente: testar no Android e receber aprovação do usuário. Etapa 13 permanece em andamento.
 
 ## Etapa 12 — Profissões concluída e aprovada
