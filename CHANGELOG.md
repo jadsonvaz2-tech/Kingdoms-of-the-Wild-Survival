@@ -1,10 +1,13 @@
-## Etapa 22 — Reinos (implementação publicada para teste)
-- Criados três reinos com identidade, governantes, capitais, princípios e descrições.
-- Os três territórios da Etapa 21 agora estão associados a reinos e exibem bandeiras/fronteiras com cores distintas; territórios reivindicados continuam usando a cor da aldeia.
-- Adicionado o painel REINOS E DIPLOMACIA com relação de 0 a 100, tributo de 8 moedas (+15 de relação) e proposta de aliança por 25 moedas após atingir 30 pontos.
-- Relações e alianças são salvas e restauradas sem alterar a versão 1 do save; partidas antigas recebem relações neutras.
-- GitHub Actions validou a sintaxe JavaScript e publicou o commit `80d91fe6e16fce58ecc2493edc4bd61690ee6277` com sucesso (workflow 47687903990).
-- Aguardando teste no Android e aprovação do usuário; Etapa 22 permanece em andamento.
+## Etapa 22 — Gestão da aldeia e sete vilas independentes (implementação publicada para teste)
+- Reformulada a direção do projeto para priorizar construção e gerenciamento de cidade medieval; o sistema de reinos e diplomacia fica em segundo plano, sem ser apagado.
+- Criadas sete vilas independentes com nomes, líderes, posições, especialidades, populações e capacidades próprias.
+- Construídos núcleos 3D com salão central, seis casas/edifícios de apoio, horta, cercas e estandartes.
+- Adicionados dois moradores visíveis por comunidade, com movimentação autônoma; a população total é simulada separadamente.
+- Cada vila mantém estoques e tesouraria próprios. A cada 60 segundos de jogo ativo, produção e consumo são atualizados; o crescimento depende de alimentos e moradias disponíveis.
+- Criado o painel VILAS INDEPENDENTES com liderança, população, localização, especialidade, condição, estoques e produção.
+- O HUD de exploração identifica a vila quando o jogador se aproxima.
+- Os dados das sete comunidades são salvos no campo opcional `settlements`, sem alterar a versão 1 do save e mantendo compatibilidade com partidas anteriores.
+- Aguardando validação automatizada, publicação e teste no Chrome Android; etapa não aprovada até confirmação do usuário.
 
 ## Etapa 20 — primeira implementação de missões
 - Criadas três tarefas de aldeia: Lia solicita 3 frutas silvestres para a horta (6 moedas); Bento solicita 5 madeiras para reforçar construções (8 moedas); Rosa solicita 4 fibras vegetais para materiais de trabalho (7 moedas).
