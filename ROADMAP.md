@@ -38,6 +38,7 @@ Critérios desta revisão:
 **Status: Etapa 1 concluída e aprovada pelo usuário (teste no celular Android).**
 
 ## Etapa 2 — Sobrevivente e movimentação 3D
+- [ ] Ajuste solicitado na revisão: baixar a câmera isométrica e aproximá-la um pouco por trás do personagem (altura vertical 7,5; recuo horizontal 9,5); aguardando teste do usuário no Android.
 - [x] Criar personagem provisório em malha 3D para validar escala e movimento.
 - [x] Criar joystick virtual analógico circular de 360 graus, sem setas.
 - [x] Implementar movimento em relação à orientação da câmera.
