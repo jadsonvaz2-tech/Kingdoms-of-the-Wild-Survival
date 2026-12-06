@@ -367,6 +367,9 @@ const domesticAnimals=[];
 const villagers=[];
 let selectedVillagerForProfession=null;
 const villageStock={wood:0,fiber:0,wild_berry:0};
+// Etapa 16: tesouraria local e conversão de excedentes do armazém em moeda.
+let villageCoins=0;
+const villageExchangeRates={wood:2,fiber:1,wild_berry:1};
 const professionDefinitions={farmer:{label:'Agricultor',icon:'🌱',resource:'wild_berry',amount:1},woodcutter:{label:'Lenhador',icon:'🪓',resource:'wood',amount:1},gatherer:{label:'Coletor',icon:'🧺',resource:'fiber',amount:1}};
 let villageCenterPosition=null;
 let domesticElapsedTime=0;
@@ -696,7 +699,14 @@ function renderVillage(){
 function renderVillageAdmin(){
  panelTitle.textContent='ADMINISTRAÇÃO DA ALDEIA';
  const resources=[{id:'wood',label:'Madeira',icon:'🪵'},{id:'fiber',label:'Fibra vegetal',icon:'🌿'},{id:'wild_berry',label:'Fruta silvestre',icon:'🫐'}];
- panelBody.innerHTML='<p class="panelNote">Gerencie o armazém comunitário. Deposite recursos da mochila ou retire materiais para uso nas construções e fabricação. Limite: 99 unidades por recurso.</p>'+resources.map(r=>'<p class="panelNote"><b>'+r.icon+' '+r.label+'</b><br>Armazém: '+villageStock[r.id]+'/99 · Mochila: '+countItem(r.id)+'</p><button class="panelButton" data-village-transfer="deposit:'+r.id+':1">DEPOSITAR 1</button><button class="panelButton" data-village-transfer="deposit:'+r.id+':5">DEPOSITAR 5</button><button class="panelButton" data-village-transfer="withdraw:'+r.id+':1">RETIRAR 1</button><button class="panelButton" data-village-transfer="withdraw:'+r.id+':5">RETIRAR 5</button>').join('')+'<button class="panelButton" id="backVillageAdmin">VOLTAR À ALDEIA</button>';
+ panelBody.innerHTML='<p class="panelNote">Gerencie o armazém comunitário. Deposite recursos da mochila ou retire materiais para uso nas construções e fabricação. Limite: 99 unidades por recurso.</p><p class="panelNote"><b>TESOURARIA</b><br>🪙 Moedas da aldeia: '+villageCoins+'</p>'+resources.map(r=>'<p class="panelNote"><b>'+r.icon+' '+r.label+'</b><br>Armazém: '+villageStock[r.id]+'/99 · Mochila: '+countItem(r.id)+'</p><button class="panelButton" data-village-transfer="deposit:'+r.id+':1">DEPOSITAR 1</button><button class="panelButton" data-village-transfer="deposit:'+r.id+':5">DEPOSITAR 5</button><button class="panelButton" data-village-transfer="withdraw:'+r.id+':1">RETIRAR 1</button><button class="panelButton" data-village-transfer="withdraw:'+r.id+':5">RETIRAR 5</button><p class="panelNote">Valor fixo de contribuição: madeira = 2 moedas; fibra e fruta = 1 moeda cada.</p><button class="panelButton" data-village-convert="wood:1">CONVERTER 1 MADEIRA · +2 MOEDAS</button><button class="panelButton" data-village-convert="wood:5">CONVERTER 5 MADEIRAS · +10 MOEDAS</button><button class="panelButton" data-village-convert="fiber:1">CONVERTER 1 FIBRA · +1 MOEDA</button><button class="panelButton" data-village-convert="fiber:5">CONVERTER 5 FIBRAS · +5 MOEDAS</button><button class="panelButton" data-village-convert="wild_berry:1">CONVERTER 1 FRUTA · +1 MOEDA</button><button class="panelButton" data-village-convert="wild_berry:5">CONVERTER 5 FRUTAS · +5 MOEDAS</button><button class="panelButton" id="backVillageAdmin">VOLTAR À ALDEIA</button>;
+}
+function convertVillageResource(type,amount){
+ const rate=villageExchangeRates[type];
+ if(!rate||!Number.isInteger(amount)||amount<1||villageStock[type]<amount){showMessage('Estoque insuficiente para essa contribuição.');return}
+ villageStock[type]-=amount;villageCoins+=amount*rate;
+ showMessage('Contribuição registrada: +'+(amount*rate)+' moedas na tesouraria.');
+ saveGame(false);renderVillageAdmin();
 }
 function transferVillageStock(action,type,amount){
  if(!Object.prototype.hasOwnProperty.call(villageStock,type)||!Number.isInteger(amount)||amount<1)return;
@@ -985,6 +995,7 @@ panelBody.addEventListener('click',e=>{
  if(e.target.closest('#openVillageAdmin')){openPanel('villageAdmin');return}
  if(e.target.closest('#backVillageAdmin')){openPanel('village');return}
  const transfer=e.target.closest('[data-village-transfer]');if(transfer){const [action,type,amount]=transfer.dataset.villageTransfer.split(':');transferVillageStock(action,type,Number(amount));return}
+ const conversion=e.target.closest('[data-village-convert]');if(conversion){const [type,amount]=conversion.dataset.villageConvert.split(':');convertVillageResource(type,Number(amount));return}
  if(e.target.closest('#saveNowBtn')){saveGame(true);return}
  if(e.target.closest('#newGameBtn')){startNewGame();return}
  if(e.target.closest('#openBuildingFromVillage')){openPanel('building');return}
@@ -1030,6 +1041,7 @@ function buildSaveData(){
   animals:domesticAnimals.map(a=>({type:a.userData.type,tamed:!!a.userData.tamed,x:a.position.x,z:a.position.z,productTimer:a.userData.productTimer,productReady:!!a.userData.productReady,phase:a.userData.phase})),
   villageFounded:!!villageCenterPosition,
   villageStock:{...villageStock},
+  villageCoins, 
   villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer,relationship:Number(v.userData.relationship)||0}))
  };
 }
@@ -1070,6 +1082,7 @@ function loadGame(){
  if(Array.isArray(data.animals))domesticAnimals.forEach((animal,i)=>{const saved=data.animals[i];if(!saved)return;animal.position.set(Number(saved.x)||0,0,Number(saved.z)||0);animal.userData.tamed=!!saved.tamed;animal.userData.productTimer=Math.max(0,Number(saved.productTimer)||0);animal.userData.productReady=!!saved.productReady;animal.userData.phase=Number(saved.phase)||0});
  if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
  if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
+ villageCoins=Math.max(0,Math.floor(Number(data.villageCoins)||0));
  if(Array.isArray(data.villagers))villagers.forEach((v,i)=>{const saved=data.villagers[i];if(saved){v.userData.profession=professionDefinitions[saved.profession]?saved.profession:null;v.userData.relationship=Math.max(0,Math.min(100,Number(saved.relationship)||0));v.userData.workTimer=Math.max(0,Math.min(30,Number(saved.workTimer)||0));v.userData.state=['working','wandering','resting'].includes(saved.state)?saved.state:(v.userData.profession?'working':'wandering');v.userData.routineTimer=Math.max(0,Math.min(30,Number(saved.routineTimer)||2));if(v.userData.state==='working'){const a=(v.userData.dialogue||0)*Math.PI*2/3;v.userData.target.set(v.userData.home.x+Math.cos(a)*1.8,0,v.userData.home.z+Math.sin(a)*1.8)}}});
  player.position.copy(playerPos);
  return true;
