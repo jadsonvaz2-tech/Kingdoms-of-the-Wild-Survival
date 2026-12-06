@@ -46,4 +46,4 @@ Implementadas três missões de aldeia com aceitação pelos habitantes, objetiv
 
 
 ## Etapa 21 — Territórios (em teste)
-O mundo passa a ter três áreas reivindicáveis ligadas à Gruta do Eco, às Ruínas Esquecidas e à Torre da Sentinela. Após fundar a aldeia, aproxime-se do estandarte de cada região e use INTERAGIR para reivindicá-la, pagando 5 madeiras e 3 pedras. O painel TERRITÓRIOS e o HUD mostram o controle; as reivindicações são persistidas no salvamento local. A etapa aguarda confirmação do deploy e teste no Android.
+O mundo passa a ter três áreas reivindicáveis ligadas à Gruta do Eco, às Ruínas Esquecidas e à Torre da Sentinela. Após fundar a aldeia, aproxime-se do estandarte de cada região e use INTERAGIR para reivindicá-la, pagando 5 madeiras e 3 pedras. O painel TERRITÓRIOS e o HUD mostram o controle; as reivindicações são persistidas no salvamento local. Implementação publicada no GitHub Pages; aguarda teste no Android e aprovação do usuário.
