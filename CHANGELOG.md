@@ -1,3 +1,9 @@
+## Etapa 12 — Profissões concluída e aprovada
+- Usuário testou a implementação no Android e confirmou: “Funcionou”.
+- Atribuição e remoção de profissões, produção passiva, estoque da aldeia e persistência foram aprovados pelo usuário.
+- Etapa 12 marcada como concluída no roadmap.
+- Próxima etapa: Etapa 13 — IA e rotinas; iniciar somente quando o usuário disser “Continua”.
+
 ## Etapa 12 — Profissões (implementação para teste)
 - Adicionada atribuição e remoção de profissão ao interagir com Lia, Bento ou Rosa.
 - Profissões iniciais: Agricultor (frutas silvestres), Lenhador (madeira) e Coletor (fibra).
