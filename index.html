@@ -254,6 +254,37 @@ const capstone=new THREE.Mesh(new THREE.DodecahedronGeometry(.92,0),stoneMat);ca
 const runeLine=new THREE.Mesh(new THREE.BoxGeometry(.11,1.8,.035),new THREE.MeshStandardMaterial({color:0xe0d39a,emissive:0x76652c,emissiveIntensity:.55,roughness:.7}));runeLine.position.set(0,2.35,-.52);landmark.add(runeLine);
 const markerBase=new THREE.Mesh(new THREE.CylinderGeometry(1.65,1.9,.22,12),new THREE.MeshStandardMaterial({color:0x8b8060,roughness:1}));markerBase.position.y=.11;markerBase.castShadow=true;landmark.add(markerBase);
 const markerRing=new THREE.Mesh(new THREE.TorusGeometry(2.25,.09,8,32),new THREE.MeshStandardMaterial({color:0xc5b77c,metalness:.18,roughness:.65,emissive:0x55451c,emissiveIntensity:.3}));markerRing.rotation.x=Math.PI/2;markerRing.position.y=.16;landmark.add(markerRing);scene.add(landmark);
+
+// Etapa 18: novos pontos de interesse para exploração terrestre.
+const explorationSites=[];
+function addExplorationSite(id,name,x,z,kind){
+ const g=new THREE.Group();g.position.set(x,0,z);
+ const stone=new THREE.MeshStandardMaterial({color:0x777967,roughness:1});
+ const dark=new THREE.MeshStandardMaterial({color:0x302f26,roughness:1});
+ const wood=new THREE.MeshStandardMaterial({color:0x60452c,roughness:1});
+ if(kind==='cave'){
+  const left=new THREE.Mesh(new THREE.DodecahedronGeometry(2.2,0),stone);left.position.set(-1.45,1.45,0);left.scale.set(.8,1.25,1);g.add(left);
+  const right=left.clone();right.position.x=1.45;g.add(right);
+  const top=new THREE.Mesh(new THREE.DodecahedronGeometry(2.25,0),stone);top.position.set(0,3.1,0);top.scale.set(1.35,.62,1);g.add(top);
+  const mouth=new THREE.Mesh(new THREE.CircleGeometry(1.25,20),dark);mouth.position.set(0,1.25,.12);g.add(mouth);
+ }else if(kind==='ruins'){
+  for(let i=0;i<4;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(.7,2.8+(i%2)*.6,.7),stone);p.position.set((i%2?1:-1)*2,1.4,Math.floor(i/2)*4-2);p.rotation.z=(i%2?.04:-.05);g.add(p)}
+  const lintel=new THREE.Mesh(new THREE.BoxGeometry(4.8,.55,.8),stone);lintel.position.set(0,3,0);g.add(lintel);
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(6,.18,6),stone);floor.position.y=.08;g.add(floor);
+ }else{
+  const legs=[];
+  for(const x0 of [-1,1])for(const z0 of [-1,1]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,4.2,6),wood);leg.position.set(x0,2.1,z0);leg.rotation.z=x0*.12;g.add(leg);legs.push(leg)}
+  const deck=new THREE.Mesh(new THREE.BoxGeometry(3.2,.25,3.2),wood);deck.position.y=3.4;g.add(deck);
+  const roof=new THREE.Mesh(new THREE.ConeGeometry(2.35,1.6,4),wood);roof.position.y=5.1;roof.rotation.y=Math.PI/4;g.add(roof);
+ }
+ const marker=new THREE.Mesh(new THREE.TorusGeometry(2.8,.07,6,28),new THREE.MeshStandardMaterial({color:0xc5b77c,emissive:0x55451c,emissiveIntensity:.25}));marker.rotation.x=Math.PI/2;marker.position.y=.12;g.add(marker);
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+ scene.add(g);explorationSites.push({id,name,x,z,group:g,shown:false});
+}
+addExplorationSite('cave','GRUTA DO ECO',67,-17,'cave');
+addExplorationSite('ruins','RUÍNAS ESQUECIDAS',13,-72,'ruins');
+addExplorationSite('watchtower','TORRE DA SENTINELA',-68,18,'tower');
+
 const compassEl=document.querySelector('#compass'),coordsEl=document.querySelector('#coordinates'),regionEl=document.querySelector('#regionName'),landmarkHint=document.querySelector('#landmarkHint');
 let landmarkShown=false;
 function updateExploration(){
@@ -262,8 +293,18 @@ function updateExploration(){
  compassEl.textContent=dirs[idx];
  coordsEl.textContent='X '+String(Math.round(playerPos.x)).padStart(3,'0')+' · Z '+String(Math.round(playerPos.z)).padStart(3,'0');
  const d=Math.hypot(playerPos.x+25,playerPos.z+48);
- regionEl.textContent=d<18?'MONÓLITO ANTIGO':(Math.hypot(playerPos.x-39,playerPos.z+57)<18?'LAGO SILENCIOSO':(Math.hypot(playerPos.x+31,playerPos.z+48)<14?'CLAREIRA DA TRILHA':'MATA CENTRAL'));
- if(d<14&&!landmarkShown){landmarkShown=true;landmarkHint.textContent='MARCO DE PEDRA · PONTO DE REFERÊNCIA';landmarkHint.style.opacity=1;setTimeout(()=>landmarkHint.style.opacity=0,2600)}
+ const baseRegions=[
+  {name:'MONÓLITO ANTIGO',x:-25,z:-48,r:18},
+  {name:'LAGO SILENCIOSO',x:39,z:-57,r:18},
+  {name:'CLAREIRA DA TRILHA',x:-31,z:-48,r:14}
+ ];
+ const nearbySite=explorationSites.map(site=>({...site,distance:Math.hypot(playerPos.x-site.x,playerPos.z-site.z)})).filter(site=>site.distance<19).sort((a,b)=>a.distance-b.distance)[0];
+ const nearbyBase=baseRegions.map(site=>({...site,distance:Math.hypot(playerPos.x-site.x,playerPos.z-site.z)})).filter(site=>site.distance<site.r).sort((a,b)=>a.distance-b.distance)[0];
+ regionEl.textContent=nearbySite&&(!nearbyBase||nearbySite.distance<nearbyBase.distance)?nearbySite.name:(nearbyBase?nearbyBase.name:'MATA CENTRAL');
+ if(nearbySite&&nearbySite.distance<12){
+  const site=explorationSites.find(item=>item.id===nearbySite.id);
+  if(site&&!site.shown){site.shown=true;landmarkHint.textContent='NOVO LOCAL DESCOBERTO · '+site.name;landmarkHint.style.opacity=1;setTimeout(()=>landmarkHint.style.opacity=0,3000)}
+ }else if(d<14&&!landmarkShown){landmarkShown=true;landmarkHint.textContent='MARCO DE PEDRA · PONTO DE REFERÊNCIA';landmarkHint.style.opacity=1;setTimeout(()=>landmarkHint.style.opacity=0,2600)}
  if(d>18)landmarkShown=false;
 }
 
