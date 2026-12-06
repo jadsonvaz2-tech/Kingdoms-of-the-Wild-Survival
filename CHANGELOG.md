@@ -1,3 +1,7 @@
+## 06/12/2026 — Revisão da Etapa 2
+- Ajustada a câmera isométrica: reduzido o recuo horizontal de 11,5 para 9,5 e a altura de 11,5 para 7,5, deixando o enquadramento mais baixo e próximo por trás do personagem.
+- Alteração aguardando validação do usuário no Chrome Android.
+
 ## Etapa 22 — Gestão da aldeia e sete vilas independentes (implementação publicada para teste)
 - Reformulada a direção do projeto para priorizar construção e gerenciamento de cidade medieval; o sistema de reinos e diplomacia fica em segundo plano, sem ser apagado.
 - Criadas sete vilas independentes com nomes, líderes, posições, especialidades, populações e capacidades próprias.
