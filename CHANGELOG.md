@@ -1,3 +1,13 @@
+## Etapa 13 — IA e rotinas (implementação para teste)
+- Os habitantes agora alternam entre trabalho, caminhadas curtas e descanso, em ciclos autônomos.
+- Aldeões com profissão deslocam-se para pontos de trabalho próximos à aldeia; a produção continua no ritmo aprovado na Etapa 12.
+- Habitantes sem profissão exploram a área próxima à aldeia e fazem pausas.
+- Ao perceber o jogador por perto, cada habitante interrompe brevemente a rotina e se vira em sua direção.
+- Estado da rotina e temporizador são preservados no salvamento local.
+- Commit do jogo: `1442b745039c71359337b0756cb6d3d28d514dd9`.
+- GitHub Actions: execução 47631459432 iniciada; publicação ainda não confirmada.
+- Pendente: testar no Android e receber aprovação do usuário. Etapa 13 permanece em andamento.
+
 ## Etapa 12 — Profissões concluída e aprovada
 - Usuário testou a implementação no Android e confirmou: “Funcionou”.
 - Atribuição e remoção de profissões, produção passiva, estoque da aldeia e persistência foram aprovados pelo usuário.
