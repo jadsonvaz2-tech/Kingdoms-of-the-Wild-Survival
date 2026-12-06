@@ -283,6 +283,14 @@ Critérios desta revisão:
 - [x] Validar sintaxe, publicação, desempenho e comportamento da fauna no Android — GitHub Actions validou o módulo e publicou a versão; usuário confirmou: “Td certo”.
 - [x] Receber aprovação explícita do usuário.
 ## Etapa 20 — Missões
+
+**Status: implementação enviada; aguardando conclusão do GitHub Actions e teste no Android.**
+- [x] Criar três missões iniciais dadas por Lia, Bento e Rosa, com objetivos de coleta/entrega de recursos.
+- [x] Implementar aceitação, acompanhamento de progresso, entrega de itens e recompensas em moedas.
+- [x] Integrar missões ao painel de relacionamento dos habitantes e ao Diário de Missões no menu.
+- [x] Persistir estados disponíveis, ativos e concluídos no salvamento local, sem alterar a versão dos saves existentes.
+- [ ] Validar sintaxe, publicação, aceitação/entrega, recompensas e persistência no Android.
+- [ ] Receber aprovação explícita do usuário.
 ## Etapa 21 — Territórios
 ## Etapa 22 — Reinos
 ## Etapa 23 — Exércitos
