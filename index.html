@@ -440,7 +440,10 @@ function renderProfessions(){
  const d=selectedVillagerForProfession?.userData;
  if(!d){panelBody.innerHTML='<p class="panelNote">Nenhum habitante selecionado.</p><button class="panelButton" id="backMenu">VOLTAR</button>';return}
  const current=d.profession?professionDefinitions[d.profession].label:'Sem profissão';
- panelBody.innerHTML='<p class="panelNote"><b>'+d.name+'</b><br>Profissão atual: '+current+'</p><p class="panelNote">Escolha uma função. Enquanto a aldeia estiver ativa, cada trabalhador produz 1 recurso a cada 30 segundos, armazenado no estoque da aldeia.</p>'+Object.entries(professionDefinitions).map(([id,p])=>'<button class="panelButton" data-profession="'+id+'">'+p.icon+' '+p.label+' · Produz '+(p.resource==='wood'?'madeira':p.resource==='fiber'?'fibra':'fruta silvestre')+'</button>').join('')+'<button class="panelButton" data-profunction updateVillagers(dt){
+ panelBody.innerHTML='<p class="panelNote"><b>'+d.name+'</b><br>Profissão atual: '+current+'</p><p class="panelNote">Escolha uma função. Enquanto a aldeia estiver ativa, cada trabalhador produz 1 recurso a cada 30 segundos, armazenado no estoque da aldeia.</p>'+Object.entries(professionDefinitions).map(([id,p])=>'<button class="panelButton" data-profession="'+id+'">'+p.icon+' '+p.label+' · Produz '+(p.resource==='wood'?'madeira':p.resource==='fiber'?'fibra':'fruta silvestre')+'</button>').join('')+'<button class="panelButton" data-profession="none">REMOVER PROFISSÃO</button><button class="panelButton" id="backMenu">VOLTAR</button>';
+}
+
+function updateVillagers(dt){
  for(const villager of villagers){
   const d=villager.userData;d.phase+=dt;
   d.socialCooldown=Math.max(0,(d.socialCooldown||0)-dt);
@@ -477,8 +480,6 @@ function renderProfessions(){
   }
   villager.position.y=Math.abs(Math.sin(d.phase*2.2))*(dist>.12?.025:.008);
   for(let i=0;i<villager.children.length;i++){const part=villager.children[i];if(i>=4)part.rotation.x=dist>.12&&d.state!=='social'?Math.sin(d.step+(i%2)*Math.PI)*.22:Math.sin(d.phase*1.4+i)*.025}
- }
-}];if(i>=4)part.rotation.x=dist>.12?Math.sin(d.step+(i%2)*Math.PI)*.22:Math.sin(d.phase*1.4+i)*.025}
  }
 }
 function nearestDomesticAnimal(){
