@@ -461,4 +461,4 @@
 - Adicionado contador TERRITÓRIOS no HUD, painel de consulta no menu e interação por proximidade com o botão INTERAGIR/tecla E.
 - As conquistas territoriais são salvas em campo opcional do save atual; partidas antigas continuam compatíveis.
 - Commit de implementação: `8d0076b2ea3b11f5a233f946fc13f34c22404ca5`.
-- Validação de sintaxe pelo GitHub Actions concluída; publicação e teste Android ainda pendentes.
+- Validação de sintaxe e publicação confirmadas pelo GitHub Actions (workflow 173, sucesso); teste Android ainda pendente.
