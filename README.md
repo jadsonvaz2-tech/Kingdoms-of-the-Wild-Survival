@@ -23,7 +23,9 @@ Jogo de sobrevivência medieval em **3D para navegador**, desenvolvido com HTML,
 - Fabricação inicial de ferramentas e lança.
 - Construção inicial de piso, parede, fogueira e canteiro.
 - Agricultura e criação de animais domésticos.
-- Missões, territórios reivindicáveis, três reinos e diplomacia com tributos e alianças.
+- Missões e territórios reivindicáveis.
+- Sete vilas independentes com população, liderança, especialidades, construções, estoques e economia simulada.
+- Sistema de reinos e diplomacia mantido como recurso secundário, fora da prioridade imediata.
 
 ## Estado real do projeto
 O roadmap contém 30 etapas. As etapas 1 a 7 foram anteriormente marcadas como aprovadas, mas o projeto entrou agora em uma **revisão técnica completa desde a Etapa 1**. As marcações antigas de aprovação não dispensam nova verificação do funcionamento real. A Etapa 5, por exemplo, ainda não possui corte direto de árvores nem mineração direta das rochas; esses recursos estão pendentes de implementação e teste.
@@ -52,3 +54,7 @@ O mundo passa a ter três áreas reivindicáveis ligadas à Gruta do Eco, às Ru
 
 ## Estado da Etapa 22 — Reinos
 A versão publicada inclui Valedouro, Reino das Cinzas e Reino da Sentinela, com territórios associados, painel de diplomacia, relações, tributos e alianças persistentes. A implementação aguarda teste no Chrome Android e aprovação do usuário.
+
+
+## Etapa 22 — Gestão da aldeia e sete vilas independentes
+O mundo agora inclui sete comunidades independentes além da aldeia do jogador: Pedra Alta, Porto do Carvalho, Vale Verde, Bosque Longo, Campo Dourado, Serra Fria e Lagoa Clara. Cada uma possui liderança, população, capacidade habitacional, especialidade produtiva, construções próprias e estoques separados. As economias simulam produção e consumo em ciclos de jogo ativo, e os dados são persistidos no save local. A implementação está publicada para teste e ainda aguarda confirmação do usuário no Chrome Android.
