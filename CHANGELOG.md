@@ -1,3 +1,11 @@
+## Etapa 20 — primeira implementação de missões
+- Criadas três tarefas de aldeia: Lia solicita 3 frutas silvestres para a horta (6 moedas); Bento solicita 5 madeiras para reforçar construções (8 moedas); Rosa solicita 4 fibras vegetais para materiais de trabalho (7 moedas).
+- Cada missão pode ser aceita uma única vez, acompanhada no Diário de Missões e concluída pela entrega dos recursos exigidos.
+- A conclusão consome os itens, credita a recompensa na carteira individual e aumenta o relacionamento com o habitante que solicitou a tarefa.
+- Adicionado acesso ao Diário de Missões pelo menu e exibição da missão individual no painel de relacionamento de cada habitante.
+- Estados das missões são incluídos no salvamento local; partidas antigas recebem os três estados como disponíveis.
+- Aguardando conclusão do GitHub Actions e teste real no Android. Etapa 20 permanece em andamento.
+
 ## Etapa 19 — Fauna e ecossistemas aprovada
 - O usuário testou a versão publicada no Android e confirmou: “Td certo”.
 - Registrada a aprovação da fauna selvagem: veados, javalis, lobos e raposas, seus comportamentos, avistamentos e contador de espécies.
