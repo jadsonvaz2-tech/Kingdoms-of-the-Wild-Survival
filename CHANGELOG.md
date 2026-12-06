@@ -400,3 +400,12 @@
 - Definido joystick virtual analógico circular para celular, em substituição às setas.
 - Documentada a movimentação em mundo 3D, com câmera acompanhando o personagem e cenário espacial real.
 - Recriada a documentação e o roadmap oficial de 30 etapas.
+
+## Etapa 17 — primeira implementação de mercadores e comércio
+- Adicionado mercador viajante junto ao centro da aldeia, criado quando a aldeia é fundada e restaurado quando uma partida salva é carregada.
+- O mercador tem interação própria e não interfere nos diálogos, relacionamentos ou profissões de Lia, Bento e Rosa.
+- Criada carteira individual do jogador, separada da tesouraria comunitária, com persistência no salvamento local.
+- Implementada compra de frutas silvestres, sementes, machado de pedra, picareta de pedra e lança simples.
+- Implementada venda unitária de madeira, pedra, fibra vegetal, frutas silvestres, ovos e leite.
+- As transações verificam moedas, itens disponíveis e espaço na mochila; o painel atualiza o saldo e as opções após cada operação.
+- Pendente: validação automatizada, confirmação do deploy e teste real de compra, venda e persistência no Android. Etapa 17 permanece em andamento.
