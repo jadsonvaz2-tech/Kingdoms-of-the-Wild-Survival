@@ -285,19 +285,25 @@ addExplorationSite('cave','GRUTA DO ECO',67,-17,'cave');
 addExplorationSite('ruins','RUÍNAS ESQUECIDAS',13,-72,'ruins');
 addExplorationSite('watchtower','TORRE DA SENTINELA',-68,18,'tower');
 
-// Etapa 21: territórios de expansão, com marcos e fronteiras visíveis.
+// Etapa 22: três reinos com identidade, governantes e relações diplomáticas.
+const kingdomDefinitions=[
+ {id:'valedouro',name:'Reino de Valedouro',ruler:'Rainha Elira',capital:'Solar do Vale',motto:'Prosperidade e comércio',color:0xb28a48,description:'Um reino de campos férteis, mercadores e antigas rotas comerciais.'},
+ {id:'cinzas',name:'Reino das Cinzas',ruler:'Rei Darius',capital:'Fortaleza das Ruínas',motto:'Resistência e memória',color:0x9b6650,description:'Uma coroa erguida entre ruínas antigas, conhecida por sua disciplina e metalurgia.'},
+ {id:'sentinela',name:'Reino da Sentinela',ruler:'Rainha Maelis',capital:'Torre Alta',motto:'Vigilância e honra',color:0x668a9b,description:'Um domínio de florestas profundas e postos de vigia que protegem as fronteiras.'}
+];
+// Etapa 21: territórios de expansão, agora associados aos reinos da Etapa 22.
 const territoryDefinitions=[
- {id:'echo_valley',name:'Vale do Eco',site:'GRUTA DO ECO',x:67,z:-17,radius:22,flagX:4.4,flagZ:3.6},
- {id:'forgotten_ruins',name:'Campos das Ruínas',site:'RUÍNAS ESQUECIDAS',x:13,z:-72,radius:22,flagX:4.4,flagZ:3.6},
- {id:'sentinel_forest',name:'Bosque da Sentinela',site:'TORRE DA SENTINELA',x:-68,z:18,radius:22,flagX:4.4,flagZ:3.6}
+ {id:'echo_valley',kingdomId:'valedouro',name:'Vale do Eco',site:'GRUTA DO ECO',x:67,z:-17,radius:22,flagX:4.4,flagZ:3.6},
+ {id:'forgotten_ruins',kingdomId:'cinzas',name:'Campos das Ruínas',site:'RUÍNAS ESQUECIDAS',x:13,z:-72,radius:22,flagX:4.4,flagZ:3.6},
+ {id:'sentinel_forest',kingdomId:'sentinela',name:'Bosque da Sentinela',site:'TORRE DA SENTINELA',x:-68,z:18,radius:22,flagX:4.4,flagZ:3.6}
 ];
 const territories=[];
 function setTerritoryVisual(territory,claimed){
  territory.claimed=claimed;
- territory.bannerMaterial.color.setHex(claimed?0x77994b:0x77796e);
- territory.bannerMaterial.emissive.setHex(claimed?0x263b13:0x10110e);
- territory.ringMaterial.color.setHex(claimed?0x8cae55:0x77796e);
- territory.ringMaterial.emissive.setHex(claimed?0x344b19:0x171813);
+ territory.bannerMaterial.color.setHex(claimed?0x77994b:territory.kingdomColor);
+ territory.bannerMaterial.emissive.setHex(claimed?0x263b13:0x21190e);
+ territory.ringMaterial.color.setHex(claimed?0x8cae55:territory.kingdomColor);
+ territory.ringMaterial.emissive.setHex(claimed?0x344b19:0x21190e);
 }
 function createTerritoryMarker(def){
  const group=new THREE.Group();group.position.set(def.x+def.flagX,0,def.z+def.flagZ);
@@ -310,10 +316,37 @@ function createTerritoryMarker(def){
  const ringMaterial=new THREE.MeshStandardMaterial({color:0x77796e,emissive:0x171813,roughness:.85});
  const ring=new THREE.Mesh(new THREE.TorusGeometry(def.radius,.105,6,96),ringMaterial);ring.rotation.x=Math.PI/2;ring.position.set(-def.flagX,.12,-def.flagZ);ring.receiveShadow=true;group.add(ring);
  scene.add(group);
- const territory={...def,group,bannerMaterial,ringMaterial,claimed:false};
+ const kingdom=kingdomDefinitions.find(k=>k.id===def.kingdomId);
+ const territory={...def,group,bannerMaterial,ringMaterial,kingdomColor:kingdom?.color||0x77796e,claimed:false};
  territories.push(territory);setTerritoryVisual(territory,false);
 }
 territoryDefinitions.forEach(createTerritoryMarker);
+const kingdoms=kingdomDefinitions.map(def=>({...def,relation:0,allied:false}));
+function renderKingdoms(){
+ panelTitle.textContent='REINOS';
+ const rows=kingdoms.map(k=>{
+  const territory=territories.find(t=>t.kingdomId===k.id);
+  const relationLabel=k.relation>=70?'Respeito elevado':k.relation>=30?'Relações cordiais':'Relações neutras';
+  const allianceLabel=k.allied?'Aliado da sua aldeia':'Ainda sem aliança';
+  return '<section class="buildRecipe"><b>'+k.name+'</b><p>'+k.description+'</p><p><b>Governante:</b> '+k.ruler+' · <b>Capital:</b> '+k.capital+'</p><p><b>Princípio:</b> '+k.motto+'</p><p><b>Território:</b> '+territory.name+' · '+(territory.claimed?'reivindicado pela sua aldeia':'não reivindicado')+'</p><p><b>Relação:</b> '+k.relation+'/100 — '+relationLabel+'</p><p><b>Diplomacia:</b> '+allianceLabel+'</p><button class="craftButton" data-kingdom-action="tribute:'+k.id+'" '+(k.allied||playerCoins<8?'disabled':'')+'>Enviar tributo · 8 moedas (+15)</button><button class="craftButton" data-kingdom-action="alliance:'+k.id+'" '+(k.allied||k.relation<30||playerCoins<25?'disabled':'')+'>Propor aliança · 25 moedas</button></section>';
+ }).join('');
+ panelBody.innerHTML='<p class="panelNote"><b>Diplomacia dos reinos</b><br>Conheça os poderes vizinhos, fortaleça relações com tributos e conquiste alianças. Sua carteira atual: '+playerCoins+' moedas.</p>'+rows+'<button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
+}
+function performKingdomAction(action,id){
+ const kingdom=kingdoms.find(k=>k.id===id);if(!kingdom)return;
+ if(kingdom.allied){showMessage('Sua aldeia já é aliada deste reino.');renderKingdoms();return}
+ if(action==='tribute'){
+  if(playerCoins<8){showMessage('Você precisa de 8 moedas para enviar o tributo.');return}
+  playerCoins-=8;kingdom.relation=Math.min(100,kingdom.relation+15);
+  showMessage('Tributo enviado a '+kingdom.name+'. Relação melhorou.');
+ }else if(action==='alliance'){
+  if(kingdom.relation<30){showMessage('Melhore a relação para pelo menos 30 antes de propor uma aliança.');return}
+  if(playerCoins<25){showMessage('Você precisa de 25 moedas para selar a aliança.');return}
+  playerCoins-=25;kingdom.relation=Math.min(100,kingdom.relation+10);kingdom.allied=true;
+  showMessage('Aliança firmada com '+kingdom.name+'!');
+ }
+ saveGame(false);renderKingdoms();
+}
 const territoryCountEl=document.querySelector('#territoryCount');
 function updateTerritoryHud(){
  const claimed=territories.filter(t=>t.claimed).length;
@@ -1283,7 +1316,8 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='merchant'){renderMerchant();}
   else if(mode==='missions'){renderMissionJournal();}
   else if(mode==='territories'){renderTerritories();}
- else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="openMissions" class="panelButton">DIÁRIO DE MISSÕES</button><button id="openTerritories" class="panelButton">TERRITÓRIOS</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
+  else if(mode==='kingdoms'){renderKingdoms();}
+ else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="openMissions" class="panelButton">DIÁRIO DE MISSÕES</button><button id="openTerritories" class="panelButton">TERRITÓRIOS</button><button id="openKingdoms" class="panelButton">REINOS E DIPLOMACIA</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 document.querySelector('#saveNowBtn')?.addEventListener('click',()=>saveGame(true));
@@ -1301,6 +1335,8 @@ panelBody.addEventListener('click',e=>{
  if(e.target.closest('#openVillage')){openPanel('village');return}
   if(e.target.closest('#openMissions')){openPanel('missions');return}
   if(e.target.closest('#openTerritories')){openPanel('territories');return}
+  if(e.target.closest('#openKingdoms')){openPanel('kingdoms');return}
+  const kingdomAction=e.target.closest('[data-kingdom-action]');if(kingdomAction&&!kingdomAction.disabled){const [action,id]=kingdomAction.dataset.kingdomAction.split(':');performKingdomAction(action,id);return}
   const missionAction=e.target.closest('[data-mission-action]');if(missionAction&&!missionAction.disabled){const [action,id]=missionAction.dataset.missionAction.split(':');if(action==='accept')acceptMission(id);else if(action==='deliver')deliverMission(id);return}
  if(e.target.closest('#openVillageAdmin')){openPanel('villageAdmin');return}
  if(e.target.closest('#backVillageAdmin')){openPanel('village');return}
@@ -1357,6 +1393,7 @@ function buildSaveData(){
   playerCoins,
    missions:{...missionState},
    territories:territories.filter(t=>t.claimed).map(t=>t.id),
+   kingdoms:Object.fromEntries(kingdoms.map(k=>[k.id,{relation:k.relation,allied:k.allied}])),
   villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer,relationship:Number(v.userData.relationship)||0}))
  };
 }
@@ -1400,6 +1437,7 @@ function loadGame(){
  if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
  if(data.missions&&typeof data.missions==='object')for(const mission of missionDefinitions){const status=data.missions[mission.id];if(['available','active','completed'].includes(status))missionState[mission.id]=status}
  if(Array.isArray(data.territories))for(const id of data.territories){const territory=territories.find(t=>t.id===id);if(territory&&villageCenterPosition)setTerritoryVisual(territory,true)}
+ if(data.kingdoms&&typeof data.kingdoms==='object')for(const kingdom of kingdoms){const saved=data.kingdoms[kingdom.id];if(saved){kingdom.relation=Math.max(0,Math.min(100,Number(saved.relation)||0));kingdom.allied=!!saved.allied}}
  updateTerritoryHud();
   if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
  villageCoins=Math.max(0,Math.floor(Number(data.villageCoins)||0));
