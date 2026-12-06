@@ -1,3 +1,9 @@
+## Etapa 11 — Habitantes concluída e aprovada
+- O usuário confirmou explicitamente: “Etapa 11 concluída”.
+- Etapa 11 marcada como concluída e aprovada no roadmap.
+- Três habitantes 3D (Lia, Bento e Rosa), circulação autônoma, interação por INTERAGIR/E e contagem no painel da aldeia permanecem registrados como entregues.
+- Próxima etapa disponível: Etapa 12 — Profissões; iniciar somente quando o usuário disser “Continua”.
+
 ## Correção transversal — salvamento local do progresso (teste Android aprovado)
 - Usuário testou a restauração do progresso no Android e confirmou: “Tudo certo”.
 - Salvamento automático, restauração e salvamento manual aprovados no teste informado.
