@@ -369,6 +369,8 @@ let selectedVillagerForProfession=null;
 const villageStock={wood:0,fiber:0,wild_berry:0};
 // Etapa 16: tesouraria local e conversão de excedentes do armazém em moeda.
 let villageCoins=0;
+let playerCoins=0;
+let merchantNpc=null;
 const villageExchangeRates={wood:2,fiber:1,wild_berry:1};
 const professionDefinitions={farmer:{label:'Agricultor',icon:'🌱',resource:'wild_berry',amount:1},woodcutter:{label:'Lenhador',icon:'🪓',resource:'wood',amount:1},gatherer:{label:'Coletor',icon:'🧺',resource:'fiber',amount:1}};
 let villageCenterPosition=null;
@@ -407,7 +409,7 @@ makeDomesticAnimal('chicken',5.5,-2.2);
 makeDomesticAnimal('chicken',7.2,-4.1);
 makeDomesticAnimal('goat',-6.2,-3.2);
 const villagerMaterials={skin:new THREE.MeshStandardMaterial({color:0xc9966e,roughness:1}),cloth:[0x6c8050,0x8a6044,0x526d83].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1})),pants:new THREE.MeshStandardMaterial({color:0x514537,roughness:1}),hair:new THREE.MeshStandardMaterial({color:0x38291f,roughness:1}),leather:new THREE.MeshStandardMaterial({color:0x765333,roughness:1})};
-function makeVillager(name,index,x,z){
+function makeVillager(name,index,x,z,isMerchant=false){
  const group=new THREE.Group();group.position.set(x,0,z);
  const shirt=villagerMaterials.cloth[index%villagerMaterials.cloth.length];
  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.27,.55,4,8),shirt);torso.position.y=1.12;torso.castShadow=true;group.add(torso);
@@ -418,8 +420,8 @@ function makeVillager(name,index,x,z){
   const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.42,3,7),shirt);arm.position.set(side*.34,1.18,0);arm.rotation.z=side*-.12;arm.castShadow=true;group.add(arm);
   const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.48,3,7),villagerMaterials.pants);leg.position.set(side*.13,.39,0);leg.castShadow=true;group.add(leg);
  }
- group.userData={name,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),timer:1+index*.7,phase:index*1.8,step:0,dialogue:index,profession:null,workTimer:0,state:'wandering',routineTimer:2+index,socialTimer:0,socialCooldown:0,workSpot:new THREE.Vector3(x,0,z),relationship:0,lastSocialAction:0};
- scene.add(group);villagers.push(group);return group;
+ group.userData={name,isMerchant,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),timer:1+index*.7,phase:index*1.8,step:0,dialogue:index,profession:null,workTimer:0,state:'wandering',routineTimer:2+index,socialTimer:0,socialCooldown:0,workSpot:new THREE.Vector3(x,0,z),relationship:0,lastSocialAction:0};
+ scene.add(group);if(!isMerchant)villagers.push(group);return group;
 }
 function foundVillage(position){
  if(villageCenterPosition)return;
@@ -427,17 +429,59 @@ function foundVillage(position){
  makeVillager('Aldeã Lia',0,position.x-3.4,position.z+2.4);
  makeVillager('Aldeão Bento',1,position.x+3.1,position.z+2.8);
  makeVillager('Aldeã Rosa',2,position.x+.2,position.z-4.0);
- showMessage('Três habitantes chegaram à aldeia!');
+ merchantNpc=makeVillager('Mercador viajante',3,position.x+5.2,position.z+5.0,true);
+ showMessage('Três habitantes chegaram à aldeia! Um mercador montou sua banca.');
 }
 function nearestVillager(){
  let nearest=null,dist=3.5;
- for(const villager of villagers){const d=Math.hypot(playerPos.x-villager.position.x,playerPos.z-villager.position.z);if(d<dist){dist=d;nearest=villager}}
+ for(const villager of villagers){if(villager.userData.isMerchant)continue;const d=Math.hypot(playerPos.x-villager.position.x,playerPos.z-villager.position.z);if(d<dist){dist=d;nearest=villager}}
  return nearest?{villager:nearest,distance:dist}:null;
 }
+function nearestMerchant(){if(!merchantNpc)return null;const distance=Math.hypot(playerPos.x-merchantNpc.position.x,playerPos.z-merchantNpc.position.z);return distance<=3.8?{merchant:merchantNpc,distance}:null;}
+function interactMerchant(){openPanel('merchant');}
 function interactVillager(villager){
  selectedVillagerForProfession=villager;
  openPanel('relationships');
 }
+
+// Etapa 17: comércio local com carteira do jogador, compra e venda no mercador da aldeia.
+const merchantGoods={
+ wood:{label:'Madeira',icon:'🪵',sell:1},
+ stone:{label:'Pedra',icon:'🪨',sell:1},
+ fiber:{label:'Fibra vegetal',icon:'🌿',sell:1},
+ wild_berry:{label:'Fruta silvestre',icon:'🫐',sell:2},
+ egg:{label:'Ovo',icon:'🥚',sell:3},
+ milk:{label:'Leite',icon:'🥛',sell:4}
+};
+const merchantStock=[
+ {id:'wild_berry',label:'Fruta silvestre',icon:'🫐',price:3},
+ {id:'crop_seed',label:'Sementes',icon:'🌱',price:4},
+ {id:'stone_axe',label:'Machado de pedra',icon:'🪓',price:18},
+ {id:'stone_pickaxe',label:'Picareta de pedra',icon:'⛏️',price:20},
+ {id:'simple_spear',label:'Lança simples',icon:'🗡️',price:12}
+];
+function renderMerchant(){
+ panelTitle.textContent='MERCADOR';
+ const sellRows=Object.entries(merchantGoods).map(([id,item])=>{const qty=countItem(id);return '<article class="craftRecipe"><div class="craftRecipeHead"><span class="craftIcon">'+item.icon+'</span><span class="craftName">'+item.label+'</span></div><div class="craftNeeds">Na mochila: '+qty+' · Recebe '+item.sell+' moeda(s) por unidade</div><button class="craftButton" data-merchant-sell="'+id+'" '+(qty>0?'':'disabled')+'>VENDER 1 UNIDADE</button></article>'}).join('');
+ const buyRows=merchantStock.map(item=>{const canAfford=playerCoins>=item.price;const canCarry=canStoreAmount(item.id,1);return '<article class="craftRecipe"><div class="craftRecipeHead"><span class="craftIcon">'+item.icon+'</span><span class="craftName">'+item.label+'</span></div><div class="craftNeeds">Preço: '+item.price+' moedas · Saldo: '+playerCoins+'</div><button class="craftButton" data-merchant-buy="'+item.id+'" '+(canAfford&&canCarry?'':'disabled')+'>COMPRAR</button></article>'}).join('');
+ panelBody.innerHTML='<p class="panelNote"><b>Carteira: '+playerCoins+' moedas</b><br>Compre suprimentos e ferramentas ou venda recursos e produtos da sua mochila. O estoque do mercador é limitado aos itens exibidos.</p><h3>COMPRAR</h3><div id="craftRecipes">'+buyRows+'</div><h3>VENDER</h3><div id="craftRecipes">'+sellRows+'</div><button id="merchantBack" class="panelButton">FECHAR COMÉRCIO</button>';
+}
+function buyFromMerchant(type){
+ const item=merchantStock.find(g=>g.id===type);if(!item)return;
+ if(playerCoins<item.price){showMessage('Moedas insuficientes.');return}
+ if(!canStoreAmount(type,1)){showMessage('Mochila cheia. Libere espaço antes de comprar.');return}
+ playerCoins-=item.price;
+ if(!addToInventory(type,1)){playerCoins+=item.price;showMessage('Não foi possível guardar o item.');return}
+ showMessage('Compra realizada: '+item.label+'.');
+ saveGame(false);renderMerchant();
+}
+function sellToMerchant(type){
+ const item=merchantGoods[type];if(!item||countItem(type)<1){showMessage('Você não possui esse item para vender.');return}
+ consumeIngredients({[type]:1});playerCoins+=item.sell;
+ showMessage('Venda realizada: +'+item.sell+' moeda(s).');
+ saveGame(false);renderMerchant();
+}
+
 function renderRelationships(){
  panelTitle.textContent='RELAÇÕES DA ALDEIA';
  const d=selectedVillagerForProfession?.userData;
@@ -861,6 +905,8 @@ function findNearestFarmPlot(){
   .sort((a,b)=>a.d-b.d)[0]||null;
 }
 function updateResourcePrompt(){
+ const merchantNear=nearestMerchant();
+ if(merchantNear){resourcePrompt.innerHTML='<strong>🧳 Mercador viajante</strong> · INTERAGIR para comprar e vender';resourcePrompt.style.opacity=1;return}
  const villagerNear=nearestVillager();
  if(villagerNear){resourcePrompt.innerHTML='<strong>🧑‍🌾 '+villagerNear.villager.userData.name+'</strong> · INTERAGIR para conversar';resourcePrompt.style.opacity=1;return}
  const animalNear=nearestDomesticAnimal();
@@ -919,6 +965,8 @@ function updateHarvestables(dt){
 }
 function collectNearest(){
  if(gamePaused)return;
+ const merchantNear=nearestMerchant();
+ if(merchantNear){interactMerchant();return}
  const villagerNear=nearestVillager();
  if(villagerNear){interactVillager(villagerNear.villager);return}
  const animalNear=nearestDomesticAnimal();
@@ -979,12 +1027,16 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='villageAdmin'){renderVillageAdmin();}
  else if(mode==='professions'){renderProfessions();}
  else if(mode==='relationships'){renderRelationships();}
+ else if(mode==='merchant'){renderMerchant();}
  else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 document.querySelector('#saveNowBtn')?.addEventListener('click',()=>saveGame(true));
 document.querySelector('#newGameBtn')?.addEventListener('click',startNewGame);
 panelBody.addEventListener('click',e=>{
+ if(e.target.closest('#merchantBack')){closePanel();return}
+ const merchantBuy=e.target.closest('[data-merchant-buy]');if(merchantBuy&&!merchantBuy.disabled){buyFromMerchant(merchantBuy.dataset.merchantBuy);return}
+ const merchantSell=e.target.closest('[data-merchant-sell]');if(merchantSell&&!merchantSell.disabled){sellToMerchant(merchantSell.dataset.merchantSell);return}
  const social=e.target.closest('[data-social-action]');if(social){performSocialAction(social.dataset.socialAction);return}
  if(e.target.closest('#openVillagerProfession')){openPanel('professions');return}
  const profession=e.target.closest('[data-profession]');if(profession&&selectedVillagerForProfession){const id=profession.dataset.profession;selectedVillagerForProfession.userData.profession=id==='none'?null:id;selectedVillagerForProfession.userData.workTimer=0;showMessage(id==='none'?'Profissão removida.':'Profissão atribuída: '+professionDefinitions[id].label);openPanel('professions');return}
@@ -1041,7 +1093,8 @@ function buildSaveData(){
   animals:domesticAnimals.map(a=>({type:a.userData.type,tamed:!!a.userData.tamed,x:a.position.x,z:a.position.z,productTimer:a.userData.productTimer,productReady:!!a.userData.productReady,phase:a.userData.phase})),
   villageFounded:!!villageCenterPosition,
   villageStock:{...villageStock},
-  villageCoins, 
+  villageCoins,
+  playerCoins,
   villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer,relationship:Number(v.userData.relationship)||0}))
  };
 }
@@ -1083,6 +1136,7 @@ function loadGame(){
  if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
  if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
  villageCoins=Math.max(0,Math.floor(Number(data.villageCoins)||0));
+ playerCoins=Math.max(0,Math.floor(Number(data.playerCoins)||0));
  if(Array.isArray(data.villagers))villagers.forEach((v,i)=>{const saved=data.villagers[i];if(saved){v.userData.profession=professionDefinitions[saved.profession]?saved.profession:null;v.userData.relationship=Math.max(0,Math.min(100,Number(saved.relationship)||0));v.userData.workTimer=Math.max(0,Math.min(30,Number(saved.workTimer)||0));v.userData.state=['working','wandering','resting'].includes(saved.state)?saved.state:(v.userData.profession?'working':'wandering');v.userData.routineTimer=Math.max(0,Math.min(30,Number(saved.routineTimer)||2));if(v.userData.state==='working'){const a=(v.userData.dialogue||0)*Math.PI*2/3;v.userData.target.set(v.userData.home.x+Math.cos(a)*1.8,0,v.userData.home.z+Math.sin(a)*1.8)}}});
  player.position.copy(playerPos);
  return true;
