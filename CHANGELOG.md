@@ -1,3 +1,7 @@
+## Etapa 15 — administração da aldeia (aprovada)
+- Usuário testou no Android e confirmou: “Funcionou”.
+- Etapa 15 aprovada: painel de administração do armazém, depósitos e retiradas de recursos entre mochila e estoque comunitário.
+
 ## Etapa 15 — administração da aldeia (implementação para teste)
 - Adicionado painel de administração do armazém comunitário dentro do desenvolvimento da aldeia.
 - O painel mostra habitantes, trabalhadores e estoque de madeira, fibra vegetal e frutas silvestres.
