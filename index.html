@@ -690,7 +690,29 @@ function renderVillage(){
  panelTitle.textContent='DESENVOLVIMENTO DA ALDEIA';
  const p=getVillageProgress();
  const count=id=>villageStructures.filter(s=>s.type===id).length;
- panelBody.innerHTML='<p class="panelNote"><b>Nível '+p.level+' · '+p.names[p.level]+'</b></p><p class="panelNote">Centro da aldeia: '+(p.center?'construído':'ainda não construído')+'<br>Habitantes: '+villagers.length+'<br>Estruturas de apoio: '+p.support+'<br>Pisos: '+count('floor')+' · Paredes: '+count('wall')+'<br>Fogueiras: '+count('firepit')+' · Canteiros: '+count('farm_plot')+'</p><p class="panelNote"><b>ESTOQUE DA ALDEIA</b><br>🪵 Madeira: '+villageStock.wood+' · 🌿 Fibra: '+villageStock.fiber+' · 🫐 Frutas: '+villageStock.wild_berry+'</p><p class="panelNote"><b>PROFISSÕES</b><br>'+villagers.map(v=>v.userData.name+': '+(v.userData.profession?professionDefinitions[v.userData.profession].label:'Sem profissão')).join('<br>')+'</p><p class="panelNote">Próximo objetivo: '+p.next+'.'+(p.level<3?' Progresso: '+p.support+'/'+p.required+' estruturas de apoio.':'')+'</p><button class="panelButton" id="openBuildingFromVillage">ABRIR CONSTRUÇÃO</button><button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
+ const workers=villagers.filter(v=>!!v.userData.profession).length;
+ panelBody.innerHTML='<p class="panelNote"><b>Nível '+p.level+' · '+p.names[p.level]+'</b></p><p class="panelNote">Centro da aldeia: '+(p.center?'construído':'ainda não construído')+'<br>Habitantes: '+villagers.length+' · Trabalhadores: '+workers+'<br>Estruturas de apoio: '+p.support+'<br>Pisos: '+count('floor')+' · Paredes: '+count('wall')+'<br>Fogueiras: '+count('firepit')+' · Canteiros: '+count('farm_plot')+'</p><p class="panelNote"><b>ESTOQUE DA ALDEIA</b><br>🪵 Madeira: '+villageStock.wood+' · 🌿 Fibra: '+villageStock.fiber+' · 🫐 Frutas: '+villageStock.wild_berry+'</p><p class="panelNote"><b>PROFISSÕES</b><br>'+villagers.map(v=>v.userData.name+': '+(v.userData.profession?professionDefinitions[v.userData.profession].label:'Sem profissão')).join('<br>')+'</p><p class="panelNote">Próximo objetivo: '+p.next+'.'+(p.level<3?' Progresso: '+p.support+'/'+p.required+' estruturas de apoio.':'')+'</p><button class="panelButton" id="openVillageAdmin">ADMINISTRAR ESTOQUE</button><button class="panelButton" id="openBuildingFromVillage">ABRIR CONSTRUÇÃO</button><button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
+}
+function renderVillageAdmin(){
+ panelTitle.textContent='ADMINISTRAÇÃO DA ALDEIA';
+ const resources=[{id:'wood',label:'Madeira',icon:'🪵'},{id:'fiber',label:'Fibra vegetal',icon:'🌿'},{id:'wild_berry',label:'Fruta silvestre',icon:'🫐'}];
+ panelBody.innerHTML='<p class="panelNote">Gerencie o armazém comunitário. Deposite recursos da mochila ou retire materiais para uso nas construções e fabricação. Limite: 99 unidades por recurso.</p>'+resources.map(r=>'<p class="panelNote"><b>'+r.icon+' '+r.label+'</b><br>Armazém: '+villageStock[r.id]+'/99 · Mochila: '+countItem(r.id)+'</p><button class="panelButton" data-village-transfer="deposit:'+r.id+':1">DEPOSITAR 1</button><button class="panelButton" data-village-transfer="deposit:'+r.id+':5">DEPOSITAR 5</button><button class="panelButton" data-village-transfer="withdraw:'+r.id+':1">RETIRAR 1</button><button class="panelButton" data-village-transfer="withdraw:'+r.id+':5">RETIRAR 5</button>').join('')+'<button class="panelButton" id="backVillageAdmin">VOLTAR À ALDEIA</button>';
+}
+function transferVillageStock(action,type,amount){
+ if(!Object.prototype.hasOwnProperty.call(villageStock,type)||!Number.isInteger(amount)||amount<1)return;
+ if(action==='deposit'){
+  const available=countItem(type),room=99-villageStock[type],moved=Math.min(amount,available,room);
+  if(moved<1){showMessage(available<1?'Você não tem esse recurso na mochila.':'O armazém já está cheio.');return}
+  consumeIngredients({[type]:moved});villageStock[type]+=moved;
+  showMessage('Depositado no armazém: '+moved+' unidade(s).');
+ }else if(action==='withdraw'){
+  const available=villageStock[type],moved=Math.min(amount,available);
+  if(moved<1){showMessage('Não há esse recurso no armazém.');return}
+  if(!canStoreAmount(type,moved)){showMessage('Mochila sem espaço suficiente.');return}
+  if(!addToInventory(type,moved)){showMessage('Não foi possível guardar na mochila.');return}
+  villageStock[type]-=moved;showMessage('Retirado do armazém: '+moved+' unidade(s).');
+ }else return;
+ saveGame(false);renderVillageAdmin();
 }
 let buildingMode=false,selectedBuilding=null,buildingGhost=null,buildingCursor=null;
 const farmPlots=[];const placedFoundations=[];
@@ -944,6 +966,7 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='building'){renderBuildingMenu();}
  else if(mode==='farming'){renderFarming();}
  else if(mode==='village'){renderVillage();}
+ else if(mode==='villageAdmin'){renderVillageAdmin();}
  else if(mode==='professions'){renderProfessions();}
  else if(mode==='relationships'){renderRelationships();}
  else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
@@ -959,6 +982,9 @@ panelBody.addEventListener('click',e=>{
  if(e.target.closest('#openCrafting')){openPanel('crafting');return}
  if(e.target.closest('#openFarming')){openPanel('farming');return}
  if(e.target.closest('#openVillage')){openPanel('village');return}
+ if(e.target.closest('#openVillageAdmin')){openPanel('villageAdmin');return}
+ if(e.target.closest('#backVillageAdmin')){openPanel('village');return}
+ const transfer=e.target.closest('[data-village-transfer]');if(transfer){const [action,type,amount]=transfer.dataset.villageTransfer.split(':');transferVillageStock(action,type,Number(amount));return}
  if(e.target.closest('#saveNowBtn')){saveGame(true);return}
  if(e.target.closest('#newGameBtn')){startNewGame();return}
  if(e.target.closest('#openBuildingFromVillage')){openPanel('building');return}
