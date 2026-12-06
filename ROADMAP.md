@@ -303,7 +303,7 @@ Critérios desta revisão:
 - [x] Integrar interação pelo botão INTERAGIR/tecla E, contador no HUD e painel TERRITÓRIOS.
 - [x] Salvar e restaurar as áreas reivindicadas sem invalidar partidas antigas.
 - [x] Validar sintaxe JavaScript no GitHub Actions.
-- [ ] Confirmar deploy do GitHub Pages.
+- [x] Confirmar deploy do GitHub Pages — workflow 173 concluído com sucesso no commit `8d0076b2ea3b11f5a233f946fc13f34c22404ca5`.
 - [ ] Testar no Android: explorar os três marcos, reivindicar uma área, conferir custo/contador e restaurar o progresso após recarregar.
 - [ ] Receber aprovação explícita do usuário.
 
