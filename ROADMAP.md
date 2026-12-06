@@ -11,6 +11,16 @@ Critérios desta revisão:
 - Solicitar teste do usuário no Android antes de voltar a marcar uma etapa como aprovada; testes em PC ficam para uma rodada futura.
 
 
+## Correção transversal — salvamento local do progresso
+- [x] Implementar armazenamento versionado no navegador (`localStorage`) para inventário, posição/orientação do jogador, recursos coletados, resistência de árvores/rochas, construções, rotações, plantações, animais e fundação/habitantes da aldeia.
+- [x] Restaurar o estado salvo ao reabrir o jogo, sem depender de conta ou servidor.
+- [x] Adicionar salvamento automático a cada 10 segundos e ao sair/recarregar a página.
+- [x] Adicionar SALVAR AGORA e NOVO JOGO com confirmação no menu.
+- [ ] Confirmar execução do GitHub Actions e publicação no GitHub Pages.
+- [ ] Testar no Android: coletar itens, construir, plantar/domesticar, salvar, fechar/reabrir e conferir a restauração; testar também NOVO JOGO.
+
+**Status: implementação enviada; aguardando deploy e teste Android. Não altera a aprovação da Etapa 11.**
+
 ## Etapa 1 — Fundação do projeto
 - [x] Reiniciar o repositório e remover os arquivos da implementação anterior.
 - [x] Definir jogo 3D real para navegador, com Three.js/WebGL.
