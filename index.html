@@ -297,6 +297,17 @@ const territoryDefinitions=[
  {id:'forgotten_ruins',kingdomId:'cinzas',name:'Campos das Ruínas',site:'RUÍNAS ESQUECIDAS',x:13,z:-72,radius:22,flagX:4.4,flagZ:3.6},
  {id:'sentinel_forest',kingdomId:'sentinela',name:'Bosque da Sentinela',site:'TORRE DA SENTINELA',x:-68,z:18,radius:22,flagX:4.4,flagZ:3.6}
 ];
+// Etapa 22 reformulada: sete comunidades independentes com população e economia próprias.
+const settlementDefinitions=[
+{id:'pedra_alta',name:'Pedra Alta',leader:'Anciã Marta',x:112,z:0,population:18,capacity:30,specialty:'Pedreira e cantaria',production:{wood:1,food:4,stone:5,coins:2},color:0x9b9b88},
+{id:'porto_carvalho',name:'Porto do Carvalho',leader:'Mestre Arven',x:70,z:92,population:22,capacity:30,specialty:'Pesca e comércio',production:{wood:2,food:7,stone:1,coins:5},color:0x648f9b},
+{id:'vale_verde',name:'Vale Verde',leader:'Alcaldesa Helena',x:-25,z:118,population:20,capacity:30,specialty:'Agricultura',production:{wood:1,food:9,stone:1,coins:2},color:0x78964c},
+{id:'bosque_longo',name:'Bosque Longo',leader:'Guardião Toren',x:-112,z:50,population:16,capacity:30,specialty:'Madeira e caça',production:{wood:7,food:5,stone:1,coins:2},color:0x527b49},
+{id:'campo_dourado',name:'Campo Dourado',leader:'Conselheira Inês',x:-105,z:-72,population:24,capacity:30,specialty:'Grãos e criação',production:{wood:1,food:10,stone:1,coins:3},color:0xb59a50},
+{id:'serra_fria',name:'Serra Fria',leader:'Chefe Odran',x:5,z:-128,population:14,capacity:30,specialty:'Mineração e metalurgia',production:{wood:2,food:3,stone:6,coins:4},color:0x8b8294},
+{id:'lagoa_clara',name:'Lagoa Clara',leader:'Regente Amália',x:112,z:-95,population:19,capacity:30,specialty:'Pesca e artesanato',production:{wood:2,food:8,stone:1,coins:3},color:0x6d9b9b}
+];
+const independentSettlements=settlementDefinitions.map(def=>({...def,food:45,wood:24,stone:16,coins:30,cycle:0,elapsed:0,status:'Estável',residents:[]}));
 const territories=[];
 function setTerritoryVisual(territory,claimed){
  territory.claimed=claimed;
@@ -682,6 +693,71 @@ function foundVillage(position){
  merchantNpc=makeVillager('Mercador viajante',3,position.x+5.2,position.z+5.0,true);
  showMessage('Três habitantes chegaram à aldeia! Um mercador montou sua banca.');
 }
+
+// Núcleos visuais e moradores das sete comunidades independentes.
+const settlementBuildingMaterials=independentSettlements.map(s=>({wall:new THREE.MeshStandardMaterial({color:0x9a805b,roughness:1}),roof:new THREE.MeshStandardMaterial({color:s.color,roughness:.95}),wood:new THREE.MeshStandardMaterial({color:0x59402a,roughness:1}),stone:new THREE.MeshStandardMaterial({color:0x77796e,roughness:1}),field:new THREE.MeshStandardMaterial({color:0x586b3d,roughness:1})}));
+const settlementCropMaterial=new THREE.MeshStandardMaterial({color:0x6f8e42,roughness:1});
+function makeSettlementBuilding(x,z,kind,m,scale=1){
+ const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);
+ const hall=kind==='hall',store=kind==='store',w=hall?5.2:(store?3.8:3.2),d=hall?4.5:(store?3.6:3),h=hall?3.5:2.65;
+ const base=new THREE.Mesh(new THREE.BoxGeometry(w+.35,.28,d+.35),m.stone);base.position.y=.14;g.add(base);
+ const walls=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m.wall);walls.position.y=.28+h/2;walls.castShadow=true;walls.receiveShadow=true;g.add(walls);
+ const door=new THREE.Mesh(new THREE.BoxGeometry(.82,1.75,.12),m.wood);door.position.set(0,1.15,-d/2-.07);g.add(door);
+ for(const side of [-1,1]){const win=new THREE.Mesh(new THREE.BoxGeometry(.62,.68,.1),m.wood);win.position.set(side*w*.31,1.85,-d/2-.075);g.add(win)}
+ const r1=new THREE.Mesh(new THREE.BoxGeometry(w*.58,.22,d+1),m.roof);r1.position.set(-w*.25,.28+h+.48,0);r1.rotation.z=-.48;r1.castShadow=true;g.add(r1);
+ const r2=new THREE.Mesh(new THREE.BoxGeometry(w*.58,.22,d+1),m.roof);r2.position.set(w*.25,.28+h+.48,0);r2.rotation.z=.48;r2.castShadow=true;g.add(r2);
+ if(hall){const chimney=new THREE.Mesh(new THREE.BoxGeometry(.55,1.35,.55),m.stone);chimney.position.set(w*.3,h+.65,d*.18);g.add(chimney)}
+ scene.add(g);
+}
+function makeSettlementResident(s,index){
+ const g=new THREE.Group(),x=s.x+Math.cos(index*2.4)*4.2,z=s.z+Math.sin(index*2.4)*4.2;g.position.set(x,0,z);
+ const shirt=villagerMaterials.cloth[(index+s.residents.length)%villagerMaterials.cloth.length];
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.23,.48,4,7),shirt);torso.position.y=1.08;g.add(torso);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.19,10,8),villagerMaterials.skin);head.position.y=1.68;g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.195,10,7),villagerMaterials.hair);hair.position.set(0,1.78,.025);hair.scale.set(1,.52,1);g.add(hair);
+ for(const side of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.34,3,6),shirt);arm.position.set(side*.28,1.12,0);arm.rotation.z=side*-.14;g.add(arm);const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.38,3,6),villagerMaterials.pants);leg.position.set(side*.105,.38,0);g.add(leg)}
+ g.userData={home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),phase:index*1.7+s.residents.length,decision:1+index,speed:.42+(index%3)*.08};
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(g);s.residents.push(g);
+}
+function createIndependentSettlements(){
+ independentSettlements.forEach((s,index)=>{
+  const m=settlementBuildingMaterials[index],x=s.x,z=s.z;
+  makeSettlementBuilding(x,z,'hall',m,1.12);
+  [[-7,-5],[-1,-8],[6,-5],[-7,5],[1,7],[7,5]].forEach((p,i)=>makeSettlementBuilding(x+p[0],z+p[1],i===5?'store':'house',m,.84));
+  const field=new THREE.Mesh(new THREE.BoxGeometry(8,.12,5),m.field);field.position.set(x-10,.06,z+1);scene.add(field);
+  for(let row=0;row<3;row++)for(let col=0;col<6;col++){const crop=new THREE.Mesh(new THREE.ConeGeometry(.16,.62,5),settlementCropMaterial);crop.position.set(x-13+col*1.05,.38,z-.5+row*1.35);crop.rotation.z=.08*(col%2?1:-1);scene.add(crop)}
+  for(let side=0;side<4;side++)for(let i=0;i<5;i++){const t=-1+2*i/4,px=x+(side<2?t*13:(side===2?-13:13)),pz=z+(side<2?(side===0?-12:12):t*12);const post=new THREE.Mesh(new THREE.BoxGeometry(.18,1.15,.18),m.wood);post.position.set(px,.57,pz);scene.add(post)}
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,3.3,6),m.wood);pole.position.set(x+10,1.65,z-10);scene.add(pole);
+  const flag=new THREE.Mesh(new THREE.BoxGeometry(1.05,.72,.08),new THREE.MeshStandardMaterial({color:s.color,side:THREE.DoubleSide,roughness:.9}));flag.position.set(x+10.5,2.75,z-10);scene.add(flag);
+  makeSettlementResident(s,0);makeSettlementResident(s,1);
+ });
+}
+createIndependentSettlements();
+function updateIndependentSettlements(dt){
+ for(const s of independentSettlements){
+  s.elapsed+=dt;
+  while(s.elapsed>=60){
+   s.elapsed-=60;s.cycle++;const foodUse=Math.ceil(s.population*.16);
+   s.food=Math.max(0,Math.min(999,s.food+s.production.food-foodUse));
+   s.wood=Math.min(999,s.wood+s.production.wood);s.stone=Math.min(999,s.stone+s.production.stone);s.coins=Math.min(9999,s.coins+s.production.coins);
+   if(s.cycle%4===0&&s.food>=12&&s.population<s.capacity)s.population++;
+   s.status=s.food<6?'Alimentos baixos':(s.population>=s.capacity?'Moradias ocupadas':'Estável');
+  }
+  for(const resident of s.residents){
+   const d=resident.userData;d.phase+=dt;d.decision-=dt;
+   if(d.decision<=0||Math.hypot(d.target.x-resident.position.x,d.target.z-resident.position.z)<.35){const a=Math.random()*Math.PI*2,r=1.5+Math.random()*4.2;d.target.set(d.home.x+Math.cos(a)*r,0,d.home.z+Math.sin(a)*r);d.decision=3+Math.random()*5}
+   const dx=d.target.x-resident.position.x,dz=d.target.z-resident.position.z,dist=Math.hypot(dx,dz);
+   if(dist>.12){const step=Math.min(dist,d.speed*dt);resident.position.x+=dx/dist*step;resident.position.z+=dz/dist*step;resident.rotation.y=Math.atan2(-dx,-dz)}
+   resident.position.y=Math.abs(Math.sin(d.phase*3.4))*(dist>.2?.025:.008);
+  }
+ }
+}
+function renderSettlements(){
+ panelTitle.textContent='VILAS INDEPENDENTES';
+ const cards=independentSettlements.map(s=>'<section class="buildRecipe"><b>🏘️ '+s.name+'</b><p><b>Liderança:</b> '+s.leader+'<br><b>População:</b> '+s.population+'/'+s.capacity+' habitantes<br><b>Especialidade:</b> '+s.specialty+'<br><b>Condição:</b> '+s.status+'</p><p><b>Armazéns locais</b><br>🌾 Alimentos: '+s.food+' · 🪵 Madeira: '+s.wood+'<br>🪨 Pedra: '+s.stone+' · 🪙 Moedas: '+s.coins+'</p><p><b>Produção por ciclo:</b> '+s.production.food+' alimentos, '+s.production.wood+' madeiras, '+s.production.stone+' pedras e '+s.production.coins+' moedas. Ciclo de 60 segundos de jogo ativo.</p></section>').join('');
+ panelBody.innerHTML='<p class="panelNote"><b>7 comunidades independentes</b><br>Cada vila tem liderança, população, moradias, especialidade, armazém e economia próprios. Dois moradores visíveis representam a comunidade; a população total é simulada separadamente. Produção e consumo avançam enquanto o jogo está ativo.</p>'+cards+'<button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
+}
+
 function nearestVillager(){
  let nearest=null,dist=3.5;
  for(const villager of villagers){if(villager.userData.isMerchant)continue;const d=Math.hypot(playerPos.x-villager.position.x,playerPos.z-villager.position.z);if(d<dist){dist=d;nearest=villager}}
@@ -1317,7 +1393,8 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
   else if(mode==='missions'){renderMissionJournal();}
   else if(mode==='territories'){renderTerritories();}
   else if(mode==='kingdoms'){renderKingdoms();}
- else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="openMissions" class="panelButton">DIÁRIO DE MISSÕES</button><button id="openTerritories" class="panelButton">TERRITÓRIOS</button><button id="openKingdoms" class="panelButton">REINOS E DIPLOMACIA</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
+  else if(mode==='settlements'){renderSettlements();}
+ else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="openMissions" class="panelButton">DIÁRIO DE MISSÕES</button><button id="openSettlements" class="panelButton">VILAS INDEPENDENTES · 7</button><button id="openTerritories" class="panelButton">TERRITÓRIOS</button><button id="openKingdoms" class="panelButton">REINOS E DIPLOMACIA · SECUNDÁRIO</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 document.querySelector('#saveNowBtn')?.addEventListener('click',()=>saveGame(true));
@@ -1334,7 +1411,8 @@ panelBody.addEventListener('click',e=>{
  if(e.target.closest('#openFarming')){openPanel('farming');return}
  if(e.target.closest('#openVillage')){openPanel('village');return}
   if(e.target.closest('#openMissions')){openPanel('missions');return}
-  if(e.target.closest('#openTerritories')){openPanel('territories');return}
+  if(e.target.closest('#openSettlements')){openPanel('settlements');return}
+   if(e.target.closest('#openTerritories')){openPanel('territories');return}
   if(e.target.closest('#openKingdoms')){openPanel('kingdoms');return}
   const kingdomAction=e.target.closest('[data-kingdom-action]');if(kingdomAction&&!kingdomAction.disabled){const [action,id]=kingdomAction.dataset.kingdomAction.split(':');performKingdomAction(action,id);return}
   const missionAction=e.target.closest('[data-mission-action]');if(missionAction&&!missionAction.disabled){const [action,id]=missionAction.dataset.missionAction.split(':');if(action==='accept')acceptMission(id);else if(action==='deliver')deliverMission(id);return}
@@ -1394,6 +1472,7 @@ function buildSaveData(){
    missions:{...missionState},
    territories:territories.filter(t=>t.claimed).map(t=>t.id),
    kingdoms:Object.fromEntries(kingdoms.map(k=>[k.id,{relation:k.relation,allied:k.allied}])),
+   settlements:independentSettlements.map(s=>({id:s.id,population:s.population,food:s.food,wood:s.wood,stone:s.stone,coins:s.coins,cycle:s.cycle,elapsed:s.elapsed,status:s.status})),
   villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer,relationship:Number(v.userData.relationship)||0}))
  };
 }
@@ -1438,6 +1517,7 @@ function loadGame(){
  if(data.missions&&typeof data.missions==='object')for(const mission of missionDefinitions){const status=data.missions[mission.id];if(['available','active','completed'].includes(status))missionState[mission.id]=status}
  if(Array.isArray(data.territories))for(const id of data.territories){const territory=territories.find(t=>t.id===id);if(territory&&villageCenterPosition)setTerritoryVisual(territory,true)}
  if(data.kingdoms&&typeof data.kingdoms==='object')for(const kingdom of kingdoms){const saved=data.kingdoms[kingdom.id];if(saved){kingdom.relation=Math.max(0,Math.min(100,Number(saved.relation)||0));kingdom.allied=!!saved.allied}}
+ if(Array.isArray(data.settlements))for(const saved of data.settlements){const s=independentSettlements.find(item=>item.id===saved.id);if(s){s.population=Math.max(1,Math.min(s.capacity,Number(saved.population)||s.population));for(const key of ['food','wood','stone','coins'])s[key]=Math.max(0,Math.min(9999,Number(saved[key])||0));s.cycle=Math.max(0,Math.floor(Number(saved.cycle)||0));s.elapsed=Math.max(0,Math.min(59.99,Number(saved.elapsed)||0));s.status=['Estável','Alimentos baixos','Moradias ocupadas'].includes(saved.status)?saved.status:'Estável'}}
  updateTerritoryHud();
   if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
  villageCoins=Math.max(0,Math.floor(Number(data.villageCoins)||0));
@@ -1474,6 +1554,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  updateDomesticAnimals(dt);
  updateWildlife(dt);
  updateVillagers(dt);
+ updateIndependentSettlements(dt);
  updateHarvestables(dt);
  // Mistura suave entre repouso, caminhada, corrida e salto.
  const isRunning=moving&&(runHeld||keys.ShiftLeft||keys.ShiftRight);
