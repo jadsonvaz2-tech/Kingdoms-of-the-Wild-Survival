@@ -295,7 +295,7 @@ Critérios desta revisão:
 
 ## Etapa 21 — Territórios
 
-**Status: implementação publicada, aguardando teste no Android e aprovação do usuário.**
+**Status: Etapa 21 concluída e aprovada pelo usuário após teste no Android.**
 - [x] Preservar os sistemas existentes e a versão 1 do salvamento local.
 - [x] Criar três áreas reivindicáveis ligadas aos pontos de exploração: Vale do Eco, Campos das Ruínas e Bosque da Sentinela.
 - [x] Adicionar marcos com bandeiras e limites territoriais visíveis no mundo 3D.
@@ -304,8 +304,8 @@ Critérios desta revisão:
 - [x] Salvar e restaurar as áreas reivindicadas sem invalidar partidas antigas.
 - [x] Validar sintaxe JavaScript no GitHub Actions.
 - [x] Confirmar deploy do GitHub Pages — workflow 173 concluído com sucesso no commit `8d0076b2ea3b11f5a233f946fc13f34c22404ca5`.
-- [ ] Testar no Android: explorar os três marcos, reivindicar uma área, conferir custo/contador e restaurar o progresso após recarregar.
-- [ ] Receber aprovação explícita do usuário.
+- [x] Testar no Android: explorar os marcos, reivindicar território, conferir custo/contador e persistência — usuário confirmou: “Funcionou”.
+- [x] Receber aprovação explícita do usuário — confirmação registrada: “Funcionou”.
 
 
 ## Etapa 22 — Reinos
