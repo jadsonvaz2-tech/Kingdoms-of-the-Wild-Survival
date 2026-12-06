@@ -105,7 +105,7 @@
 <button id="interact" class="action">INTERAGIR</button>
 </div>
 <div id="lookHint">ARRASTE A TELA PARA OLHAR 360°</div>
-<div id="exploreHud"><span id="compass">N ↑</span><span id="coordinates">X 000 · Z 000</span><span id="regionName">MATA CENTRAL</span></div>
+<div id="exploreHud"><span id="compass">N ↑</span><span id="coordinates">X 000 · Z 000</span><span id="regionName">MATA CENTRAL</span><span id="wildlifeCount">FAUNA 0/4</span></div>
 <div id="landmarkHint"></div>
 <div id="resourcePrompt"></div><div id="buildHint"><span id="buildHintText">Mova a prévia e toque para construir</span><button id="cancelBuildBtn" type="button">CANCELAR</button></div>
 <div id="message"></div>
@@ -449,6 +449,103 @@ function makeDomesticAnimal(type,x,z){
 makeDomesticAnimal('chicken',5.5,-2.2);
 makeDomesticAnimal('chicken',7.2,-4.1);
 makeDomesticAnimal('goat',-6.2,-3.2);
+
+// Etapa 19: fauna selvagem e ecossistema com espécies e comportamentos distintos.
+const wildAnimals=[];
+const wildlifeSeen=new Set();
+const wildMaterials={
+ deer:new THREE.MeshStandardMaterial({color:0x9b7048,roughness:1}),
+ deerLight:new THREE.MeshStandardMaterial({color:0xd4b58a,roughness:1}),
+ boar:new THREE.MeshStandardMaterial({color:0x554234,roughness:1}),
+ wolf:new THREE.MeshStandardMaterial({color:0x777b78,roughness:1}),
+ fox:new THREE.MeshStandardMaterial({color:0xb96d35,roughness:1}),
+ dark:new THREE.MeshStandardMaterial({color:0x302a25,roughness:1}),
+ horn:new THREE.MeshStandardMaterial({color:0xd4c8a5,roughness:1}),
+ eye:new THREE.MeshStandardMaterial({color:0x171512,roughness:.5})
+};
+const wildlifeInfo={
+ deer:{name:'Veado',icon:'🦌',behavior:'herbívoro arisco',speed:2.35,radius:17},
+ boar:{name:'Javali',icon:'🐗',behavior:'forrageia no solo e foge quando ameaçado',speed:1.65,radius:13},
+ wolf:{name:'Lobo',icon:'🐺',behavior:'predador territorial; observa à distância',speed:1.9,radius:22},
+ fox:{name:'Raposa',icon:'🦊',behavior:'pequeno predador cauteloso',speed:2.1,radius:15}
+};
+function makeWildAnimal(type,x,z){
+ const group=new THREE.Group();group.position.set(x,0,z);
+ const mat=wildMaterials[type]||wildMaterials.deer;
+ const scale=type==='deer'?1.08:type==='boar'?1.12:type==='fox'?.78:.92;
+ const body=new THREE.Mesh(new THREE.SphereGeometry(.48,12,10),mat);
+ body.position.set(0,.86,0);body.scale.set(1.02,.82,1.62);body.castShadow=true;group.add(body);
+ const neck=new THREE.Mesh(new THREE.SphereGeometry(.28,10,8),mat);
+ neck.position.set(0,1.04,-.48);neck.scale.set(.82,1.18,.86);neck.castShadow=true;group.add(neck);
+ const head=new THREE.Group();head.position.set(0,1.18,-.78);group.add(head);
+ const headMesh=new THREE.Mesh(new THREE.SphereGeometry(type==='boar'?.29:.235,10,9),mat);
+ headMesh.position.set(0,.02,-.08);headMesh.scale.set(1,.9,1.15);headMesh.castShadow=true;head.add(headMesh);
+ const snout=new THREE.Mesh(new THREE.SphereGeometry(type==='boar'?.19:.13,9,7),type==='deer'?wildMaterials.deerLight:mat);
+ snout.position.set(0,-.07,-.3);snout.scale.set(1,.72,1.35);head.add(snout);
+ for(const side of [-1,1]){
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,7,6),wildMaterials.eye);eye.position.set(side*.19,.08,-.22);head.add(eye);
+  const ear=new THREE.Mesh(new THREE.ConeGeometry(.09,.28,5),mat);ear.position.set(side*.2,.25,.02);ear.rotation.z=side*.48;head.add(ear);
+ }
+ if(type==='deer'){
+  for(const side of [-1,1]){
+   const antler=new THREE.Group();antler.position.set(side*.13,.23,.02);head.add(antler);
+   const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,.48,5),wildMaterials.horn);stem.position.y=.22;stem.rotation.z=-side*.18;antler.add(stem);
+   for(let j=0;j<2;j++){const tine=new THREE.Mesh(new THREE.CylinderGeometry(.018,.026,.22,5),wildMaterials.horn);tine.position.set(side*(j===0?-.08:.07),.32+j*.09,0);tine.rotation.z=side*(j===0?-.55:.55);antler.add(tine)}
+  }
+ }
+ if(type==='boar'){
+  for(const side of [-1,1]){const tusk=new THREE.Mesh(new THREE.ConeGeometry(.055,.2,6),wildMaterials.horn);tusk.position.set(side*.2,-.12,-.24);tusk.rotation.x=Math.PI;head.add(tusk)}
+ }
+ const legs=[];
+ for(const side of [-1,1])for(const front of [-1,1]){
+  const pivot=new THREE.Group();pivot.position.set(side*.29,.67,front*.47);group.add(pivot);
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(.065,.052,.58,7),mat);leg.position.y=-.27;leg.castShadow=true;pivot.add(leg);
+  const hoof=new THREE.Mesh(new THREE.BoxGeometry(.12,.1,.15),wildMaterials.dark);hoof.position.set(0,-.55,-.015);pivot.add(hoof);
+  legs.push(pivot);
+ }
+ const tail=new THREE.Mesh(new THREE.ConeGeometry(type==='fox'?.13:.075,type==='fox'?.48:.3,7),type==='fox'?wildMaterials.deerLight:mat);
+ tail.position.set(0,.98,.77);tail.rotation.x=-1.05;group.add(tail);
+ group.scale.setScalar(scale);
+ group.userData={type,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),phase:Math.random()*6,decision:1+Math.random()*3,step:Math.random()*6,legs,behavior:'wandering',flee:0};
+ scene.add(group);wildAnimals.push(group);return group;
+}
+makeWildAnimal('deer',28,-21);
+makeWildAnimal('deer',36,-28);
+makeWildAnimal('boar',-34,-18);
+makeWildAnimal('wolf',57,24);
+makeWildAnimal('wolf',64,31);
+makeWildAnimal('fox',-52,34);
+function nearestWildAnimal(){
+ let nearest=null,dist=4.8;
+ for(const animal of wildAnimals){const d=Math.hypot(playerPos.x-animal.position.x,playerPos.z-animal.position.z);if(d<dist){dist=d;nearest=animal}}
+ return nearest?{animal:nearest,distance:dist}:null;
+}
+function observeWildAnimal(animal){
+ const data=animal.userData,info=wildlifeInfo[data.type];
+ wildlifeSeen.add(data.type);
+ document.querySelector('#wildlifeCount').textContent='FAUNA '+wildlifeSeen.size+'/4';
+ showMessage(info.name+' avistado: '+info.behavior+'.');
+}
+function updateWildlife(dt){
+ for(const animal of wildAnimals){
+  const d=animal.userData,info=wildlifeInfo[d.type];d.phase+=dt;d.decision-=dt;
+  const dx=playerPos.x-animal.position.x,dz=playerPos.z-animal.position.z,dist=Math.hypot(dx,dz);
+  const isPrey=d.type==='deer'||d.type==='boar'||d.type==='fox';
+  if(isPrey&&dist<info.radius){d.flee=2.8;const len=Math.max(.01,dist);d.target.set(animal.position.x-dx/len*10,0,animal.position.z-dz/len*10);d.behavior='fleeing';}
+  else if(d.type==='wolf'&&dist<info.radius&&dist>7){const len=Math.max(.01,dist);d.target.set(playerPos.x-dx/len*8,0,playerPos.z-dz/len*8);d.behavior='watching';}
+  else if(d.flee>0){d.flee=Math.max(0,d.flee-dt);d.behavior='fleeing'}
+  else if(d.decision<=0||Math.hypot(d.target.x-animal.position.x,d.target.z-animal.position.z)<1){
+   const a=Math.random()*Math.PI*2,r=Math.random()*info.radius*.58;
+   d.target.set(d.home.x+Math.cos(a)*r,0,d.home.z+Math.sin(a)*r);
+   d.decision=3+Math.random()*5;d.behavior=Math.random()<.35?'resting':'wandering';
+  }
+  const mx=d.target.x-animal.position.x,mz=d.target.z-animal.position.z,md=Math.hypot(mx,mz);
+  const moving=md>.22&&(d.behavior!=='resting'||d.flee>0);
+  if(moving){const speed=info.speed*(d.flee>0?1.65:1);animal.position.x+=mx/md*Math.min(md,speed*dt);animal.position.z+=mz/md*Math.min(md,speed*dt);animal.rotation.y=Math.atan2(-mx,-mz);d.step+=dt*speed*3.2}
+  animal.position.y=moving?Math.abs(Math.sin(d.step*2))*.035:Math.sin(d.phase*1.5)*.012;
+  d.legs.forEach((leg,i)=>{leg.rotation.x=moving?Math.sin(d.step+(i===0||i===3?0:Math.PI))*.48:0});
+ }
+}
 const villagerMaterials={skin:new THREE.MeshStandardMaterial({color:0xc9966e,roughness:1}),cloth:[0x6c8050,0x8a6044,0x526d83].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1})),pants:new THREE.MeshStandardMaterial({color:0x514537,roughness:1}),hair:new THREE.MeshStandardMaterial({color:0x38291f,roughness:1}),leather:new THREE.MeshStandardMaterial({color:0x765333,roughness:1})};
 function makeVillager(name,index,x,z,isMerchant=false){
  const group=new THREE.Group();group.position.set(x,0,z);
@@ -966,6 +1063,8 @@ function updateResourcePrompt(){
  if(villagerNear){resourcePrompt.innerHTML='<strong>🧑‍🌾 '+villagerNear.villager.userData.name+'</strong> · INTERAGIR para conversar';resourcePrompt.style.opacity=1;return}
  const animalNear=nearestDomesticAnimal();
  if(animalNear){const d=animalNear.animal.userData;resourcePrompt.innerHTML=!d.tamed?'<strong>🐾 Animal selvagem</strong> · INTERAGIR para alimentar com 1 fruta silvestre':(d.productReady?'<strong>'+(d.type==='chicken'?'🥚 Ovo pronto':'🥛 Leite pronto')+'</strong> · INTERAGIR para recolher':'<strong>'+(d.type==='chicken'?'🐔 Galinha domesticada':'🐐 Cabra domesticada')+'</strong> · produção em andamento · INTERAGIR');resourcePrompt.style.opacity=1;return}
+ const wildNear=nearestWildAnimal();
+ if(wildNear){const info=wildlifeInfo[wildNear.animal.userData.type];resourcePrompt.innerHTML='<strong>'+info.icon+' '+info.name+'</strong> · INTERAGIR para registrar avistamento';resourcePrompt.style.opacity=1;return}
  const farm=findNearestFarmPlot();
  if(farm){
   const crop=farm.plot.userData.crop;
@@ -1026,6 +1125,8 @@ function collectNearest(){
  if(villagerNear){interactVillager(villagerNear.villager);return}
  const animalNear=nearestDomesticAnimal();
  if(animalNear){interactDomesticAnimal(animalNear.animal);return}
+ const wildNear=nearestWildAnimal();
+ if(wildNear){observeWildAnimal(wildNear.animal);return}
  const farm=findNearestFarmPlot();
  if(farm){
   const crop=farm.plot.userData.crop;
@@ -1146,6 +1247,8 @@ function buildSaveData(){
   structures:villageStructures.map(v=>({type:v.type,x:v.position.x,y:v.position.y,z:v.position.z,rotation:Number(v.rotation)||0})),
   crops:farmPlots.map(p=>p.userData.crop?{plantedAt:p.userData.crop.userData.plantedAt,ripe:!!p.userData.crop.userData.ripe}:null),
   animals:domesticAnimals.map(a=>({type:a.userData.type,tamed:!!a.userData.tamed,x:a.position.x,z:a.position.z,productTimer:a.userData.productTimer,productReady:!!a.userData.productReady,phase:a.userData.phase})),
+  wildlife:wildAnimals.map(a=>({type:a.userData.type,x:a.position.x,z:a.position.z,phase:a.userData.phase,behavior:a.userData.behavior})),
+  wildlifeSeen:[...wildlifeSeen],
   villageFounded:!!villageCenterPosition,
   villageStock:{...villageStock},
   villageCoins,
@@ -1188,6 +1291,8 @@ function loadGame(){
  }
  if(Array.isArray(data.crops))farmPlots.forEach((plot,i)=>{const cropData=data.crops[i];if(!cropData)return;const crop=makeCropVisual();crop.position.y=.24;crop.userData.plantedAt=Math.max(0,Number(cropData.plantedAt)||0);crop.userData.ripe=!!cropData.ripe;const progress=Math.min(1,(farmElapsedTime-crop.userData.plantedAt)/CROP_GROWTH_SECONDS);crop.scale.setScalar(.18+progress*.82);if(crop.userData.ripe||progress>=1){crop.userData.ripe=true;crop.traverse(o=>{if(o.userData.fruit)o.visible=true})}plot.add(crop);plot.userData.crop=crop});
  if(Array.isArray(data.animals))domesticAnimals.forEach((animal,i)=>{const saved=data.animals[i];if(!saved)return;animal.position.set(Number(saved.x)||0,0,Number(saved.z)||0);animal.userData.tamed=!!saved.tamed;animal.userData.productTimer=Math.max(0,Number(saved.productTimer)||0);animal.userData.productReady=!!saved.productReady;animal.userData.phase=Number(saved.phase)||0});
+ if(Array.isArray(data.wildlife))wildAnimals.forEach((animal,i)=>{const saved=data.wildlife[i];if(!saved)return;animal.position.set(Number(saved.x)||animal.position.x,0,Number(saved.z)||animal.position.z);animal.userData.phase=Number(saved.phase)||0;animal.userData.target.copy(animal.position)});
+ if(Array.isArray(data.wildlifeSeen)){data.wildlifeSeen.filter(t=>wildlifeInfo[t]).forEach(t=>wildlifeSeen.add(t));document.querySelector('#wildlifeCount').textContent='FAUNA '+wildlifeSeen.size+'/4'}
  if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
  if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
  villageCoins=Math.max(0,Math.floor(Number(data.villageCoins)||0));
@@ -1222,6 +1327,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  updateResourcePrompt();
  updateFarms();
  updateDomesticAnimals(dt);
+ updateWildlife(dt);
  updateVillagers(dt);
  updateHarvestables(dt);
  // Mistura suave entre repouso, caminhada, corrida e salto.
