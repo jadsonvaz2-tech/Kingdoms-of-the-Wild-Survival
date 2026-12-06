@@ -1,3 +1,9 @@
+## Etapa 14 — relações sociais concluída e aprovada
+- Usuário testou no Android a tela de relacionamento, as ações sociais e a correção da movimentação dos habitantes; confirmou: “Tudo certo”.
+- A rotina dos habitantes alternando entre trabalho, descanso e caminhada, inclusive após interações sociais, fica aprovada.
+- Etapa 14 marcada como concluída no roadmap.
+- Próxima etapa: Etapa 15 — Administração da aldeia; iniciar somente quando o usuário disser “Continua”.
+
 - Correção de rotina: ciclos de trabalho, descanso e caminhada agora alternam com destinos explícitos; ao terminar uma interação social, o habitante retoma o estado anterior sem perder o destino. Aguardando novo teste Android.
 ## Etapa 14 — Relações sociais (implementação para teste)
 - Adicionada tela individual de relacionamento para Lia, Bento e Rosa.
