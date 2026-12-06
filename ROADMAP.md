@@ -258,7 +258,10 @@ Critérios desta revisão:
 - [ ] Validar sintaxe, publicação e fluxo de compra/venda no Android.
 - [ ] Receber aprovação explícita do usuário.
 
-**Status: implementação enviada para validação automatizada e teste no Android. Etapa 17 permanece em andamento.**
+- [x] Validar sintaxe, publicação e fluxo de compra/venda no Android — usuário confirmou: “Funcionou”.
+- [x] Receber aprovação explícita do usuário.
+
+**Status: Etapa 17 concluída e aprovada pelo usuário no Android.**
 ## Etapa 18 — Exploração avançada
 ## Etapa 19 — Fauna e ecossistemas
 ## Etapa 20 — Missões
