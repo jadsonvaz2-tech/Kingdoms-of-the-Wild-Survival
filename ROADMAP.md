@@ -238,6 +238,15 @@ Critérios desta revisão:
 
 ## Etapa 15 — Administração da aldeia
 ## Etapa 16 — Economia
+- [x] Criar tesouraria comunitária com saldo de moedas separado do estoque de materiais.
+- [x] Permitir converter recursos já depositados no armazém em moedas: 1 madeira = 2 moedas; 1 fibra = 1 moeda; 1 fruta silvestre = 1 moeda.
+- [x] Oferecer conversões de 1 ou 5 unidades, descontando os recursos do estoque e creditando o saldo corretamente.
+- [x] Exibir o saldo da tesouraria e os valores de conversão no painel de administração da aldeia.
+- [x] Persistir o saldo de moedas no salvamento local e restaurá-lo ao carregar a partida.
+- [ ] Testar no Android as conversões, atualização do saldo e persistência após recarregar o jogo.
+- [ ] Receber aprovação explícita do usuário.
+
+**Status: implementação enviada para teste; Etapa 16 permanece em validação.**
 ## Etapa 17 — Mercadores e comércio
 ## Etapa 18 — Exploração avançada
 ## Etapa 19 — Fauna e ecossistemas
