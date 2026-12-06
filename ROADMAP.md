@@ -284,12 +284,13 @@ Critérios desta revisão:
 - [x] Receber aprovação explícita do usuário.
 ## Etapa 20 — Missões
 
-**Status: implementação enviada; aguardando conclusão do GitHub Actions e teste no Android.**
+**Status: implementação publicada; aguardando teste e aprovação no Android.**
 - [x] Criar três missões iniciais dadas por Lia, Bento e Rosa, com objetivos de coleta/entrega de recursos.
 - [x] Implementar aceitação, acompanhamento de progresso, entrega de itens e recompensas em moedas.
 - [x] Integrar missões ao painel de relacionamento dos habitantes e ao Diário de Missões no menu.
 - [x] Persistir estados disponíveis, ativos e concluídos no salvamento local, sem alterar a versão dos saves existentes.
-- [ ] Validar sintaxe, publicação, aceitação/entrega, recompensas e persistência no Android.
+- [x] Validar sintaxe do módulo JavaScript e publicação no GitHub Pages — GitHub Actions concluiu com sucesso no commit `974fe5e4332087fdb5e1cb63dfebf8097a8796d4` (workflow 47686065631).
+- [ ] Testar no Android aceitação/entrega, recompensas e persistência.
 - [ ] Receber aprovação explícita do usuário.
 ## Etapa 21 — Territórios
 ## Etapa 22 — Reinos
