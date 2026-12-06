@@ -409,3 +409,7 @@
 - Implementada venda unitária de madeira, pedra, fibra vegetal, frutas silvestres, ovos e leite.
 - As transações verificam moedas, itens disponíveis e espaço na mochila; o painel atualiza o saldo e as opções após cada operação.
 - Pendente: validação automatizada, confirmação do deploy e teste real de compra, venda e persistência no Android. Etapa 17 permanece em andamento.
+
+## Etapa 17 — mercadores e comércio aprovada
+- O usuário testou no Android a implementação do mercador e confirmou: “Funcionou”.
+- Etapa 17 oficialmente concluída e aprovada pelo usuário.
