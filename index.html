@@ -402,7 +402,8 @@ function updateExploration(){
  ];
  const nearbySite=explorationSites.map(site=>({...site,distance:Math.hypot(playerPos.x-site.x,playerPos.z-site.z)})).filter(site=>site.distance<19).sort((a,b)=>a.distance-b.distance)[0];
  const nearbyBase=baseRegions.map(site=>({...site,distance:Math.hypot(playerPos.x-site.x,playerPos.z-site.z)})).filter(site=>site.distance<site.r).sort((a,b)=>a.distance-b.distance)[0];
- regionEl.textContent=nearbySite&&(!nearbyBase||nearbySite.distance<nearbyBase.distance)?nearbySite.name:(nearbyBase?nearbyBase.name:'MATA CENTRAL');
+ const nearbySettlement=independentSettlements.map(item=>({...item,distance:Math.hypot(playerPos.x-item.x,playerPos.z-item.z)})).filter(item=>item.distance<20).sort((a,b)=>a.distance-b.distance)[0];
+  regionEl.textContent=nearbySettlement?'VILA · '+nearbySettlement.name:(nearbySite&&(!nearbyBase||nearbySite.distance<nearbyBase.distance)?nearbySite.name:(nearbyBase?nearbyBase.name:'MATA CENTRAL'));
  if(nearbySite&&nearbySite.distance<12){
   const site=explorationSites.find(item=>item.id===nearbySite.id);
   if(site&&!site.shown){site.shown=true;landmarkHint.textContent='NOVO LOCAL DESCOBERTO · '+site.name;landmarkHint.style.opacity=1;setTimeout(()=>landmarkHint.style.opacity=0,3000)}
@@ -754,7 +755,7 @@ function updateIndependentSettlements(dt){
 }
 function renderSettlements(){
  panelTitle.textContent='VILAS INDEPENDENTES';
- const cards=independentSettlements.map(s=>'<section class="buildRecipe"><b>🏘️ '+s.name+'</b><p><b>Liderança:</b> '+s.leader+'<br><b>População:</b> '+s.population+'/'+s.capacity+' habitantes<br><b>Especialidade:</b> '+s.specialty+'<br><b>Condição:</b> '+s.status+'</p><p><b>Armazéns locais</b><br>🌾 Alimentos: '+s.food+' · 🪵 Madeira: '+s.wood+'<br>🪨 Pedra: '+s.stone+' · 🪙 Moedas: '+s.coins+'</p><p><b>Produção por ciclo:</b> '+s.production.food+' alimentos, '+s.production.wood+' madeiras, '+s.production.stone+' pedras e '+s.production.coins+' moedas. Ciclo de 60 segundos de jogo ativo.</p></section>').join('');
+ const cards=independentSettlements.map(s=>'<section class="buildRecipe"><b>🏘️ '+s.name+'</b><p><b>Localização:</b> X '+s.x+' · Z '+s.z+'<br><b>Liderança:</b> '+s.leader+'<br><b>População:</b> '+s.population+'/'+s.capacity+' habitantes<br><b>Especialidade:</b> '+s.specialty+'<br><b>Condição:</b> '+s.status+'</p><p><b>Armazéns locais</b><br>🌾 Alimentos: '+s.food+' · 🪵 Madeira: '+s.wood+'<br>🪨 Pedra: '+s.stone+' · 🪙 Moedas: '+s.coins+'</p><p><b>Produção por ciclo:</b> '+s.production.food+' alimentos, '+s.production.wood+' madeiras, '+s.production.stone+' pedras e '+s.production.coins+' moedas. Ciclo de 60 segundos de jogo ativo.</p></section>').join('');
  panelBody.innerHTML='<p class="panelNote"><b>7 comunidades independentes</b><br>Cada vila tem liderança, população, moradias, especialidade, armazém e economia próprios. Dois moradores visíveis representam a comunidade; a população total é simulada separadamente. Produção e consumo avançam enquanto o jogo está ativo.</p>'+cards+'<button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
 }
 
