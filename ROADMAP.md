@@ -291,8 +291,23 @@ Critérios desta revisão:
 - [x] Persistir estados disponíveis, ativos e concluídos no salvamento local, sem alterar a versão dos saves existentes.
 - [x] Validar sintaxe do módulo JavaScript e publicação no GitHub Pages — GitHub Actions concluiu com sucesso no commit `974fe5e4332087fdb5e1cb63dfebf8097a8796d4` (workflow 47686065631).
 - [x] Testar no Android aceitação/entrega, recompensas e persistência — usuário confirmou: “Td certo”.
-- [ ] Receber aprovação explícita do usuário.
+- [x] Receber aprovação explícita do usuário — confirmação registrada: “Td certo”.
+
 ## Etapa 21 — Territórios
+
+**Status: implementação publicada, aguardando teste no Android e aprovação do usuário.**
+- [x] Preservar os sistemas existentes e a versão 1 do salvamento local.
+- [x] Criar três áreas reivindicáveis ligadas aos pontos de exploração: Vale do Eco, Campos das Ruínas e Bosque da Sentinela.
+- [x] Adicionar marcos com bandeiras e limites territoriais visíveis no mundo 3D.
+- [x] Exigir Centro da aldeia e 5 madeiras + 3 pedras para reivindicar cada território.
+- [x] Integrar interação pelo botão INTERAGIR/tecla E, contador no HUD e painel TERRITÓRIOS.
+- [x] Salvar e restaurar as áreas reivindicadas sem invalidar partidas antigas.
+- [x] Validar sintaxe JavaScript no GitHub Actions.
+- [ ] Confirmar deploy do GitHub Pages.
+- [ ] Testar no Android: explorar os três marcos, reivindicar uma área, conferir custo/contador e restaurar o progresso após recarregar.
+- [ ] Receber aprovação explícita do usuário.
+
+
 ## Etapa 22 — Reinos
 ## Etapa 23 — Exércitos
 ## Etapa 24 — Guerras
