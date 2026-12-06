@@ -38,6 +38,7 @@ Critérios desta revisão:
 **Status: Etapa 1 concluída e aprovada pelo usuário (teste no celular Android).**
 
 ## Etapa 2 — Sobrevivente e movimentação 3D
+- [ ] Revisão visual solicitada: reduzir o aspecto geométrico do sobrevivente com volumes arredondados de maior resolução, anatomia mais orgânica, rosto com olhos/barba/cabelo mais definidos, mochila e roupas com formas curvas; aguardando teste do usuário no Android.
 - [ ] Ajuste solicitado na revisão: baixar a câmera isométrica e aproximá-la um pouco por trás do personagem (altura vertical 7,5; recuo horizontal 9,5); aguardando teste do usuário no Android.
 - [x] Criar personagem provisório em malha 3D para validar escala e movimento.
 - [x] Criar joystick virtual analógico circular de 360 graus, sem setas.
