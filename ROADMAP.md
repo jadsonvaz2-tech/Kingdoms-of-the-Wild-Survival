@@ -225,6 +225,18 @@ Critérios desta revisão:
 
 
 ## Etapa 14 — Relações sociais
+## Etapa 15 — Administração da aldeia (implementação para teste)
+- [x] Criar painel central de administração do armazém comunitário, acessível pelo painel de desenvolvimento da aldeia.
+- [x] Exibir habitantes, trabalhadores e estoque de madeira, fibra vegetal e frutas silvestres.
+- [x] Permitir depositar 1 ou 5 unidades de cada recurso da mochila no armazém.
+- [x] Permitir retirar 1 ou 5 unidades do armazém para a mochila.
+- [x] Respeitar o limite de 99 unidades por recurso, a quantidade disponível e a capacidade da mochila.
+- [x] Salvar imediatamente as transferências no progresso local.
+- [ ] Validar no Android depósitos, retiradas, limites, mochila cheia e restauração após recarregar.
+- [ ] Receber aprovação explícita do usuário.
+
+**Status: Etapa 15 implementada para teste; não aprovada.**
+
 ## Etapa 15 — Administração da aldeia
 ## Etapa 16 — Economia
 ## Etapa 17 — Mercadores e comércio
