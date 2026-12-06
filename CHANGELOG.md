@@ -1,3 +1,4 @@
+- Correção de rotina: ciclos de trabalho, descanso e caminhada agora alternam com destinos explícitos; ao terminar uma interação social, o habitante retoma o estado anterior sem perder o destino. Aguardando novo teste Android.
 ## Etapa 14 — Relações sociais (implementação para teste)
 - Adicionada tela individual de relacionamento para Lia, Bento e Rosa.
 - Ações sociais: conversar (+3), perguntar sobre a aldeia (+2), elogiar (+3) e presentear com fruta silvestre (+8; consome 1 unidade).
