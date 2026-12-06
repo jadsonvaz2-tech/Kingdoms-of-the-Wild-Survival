@@ -670,7 +670,7 @@ function placeBuilding(e){
  consumeIngredients(selectedBuilding.needs);
  const structure=makeStructure(selectedBuilding.id);structure.position.copy(p);structure.rotation.y=buildingGhost.rotation.y;scene.add(structure);if(selectedBuilding.id==='floor')placedFoundations.push(structure.position.clone());
  if(selectedBuilding.id==='farm_plot')farmPlots.push(structure);
- villageStructures.push({type:selectedBuilding.id,position:p.clone()});
+ villageStructures.push({type:selectedBuilding.id,position:p.clone(),rotation:buildingGhost.rotation.y});
  if(selectedBuilding.id==='village_center'){foundVillage(p);showMessage('A aldeia foi fundada! Consulte DESENVOLVIMENTO no menu.');}
  else showMessage(selectedBuilding.name+' construído!');
  cancelBuilding();
@@ -857,6 +857,8 @@ panelBody.addEventListener('click',e=>{
  if(e.target.closest('#openCrafting')){openPanel('crafting');return}
  if(e.target.closest('#openFarming')){openPanel('farming');return}
  if(e.target.closest('#openVillage')){openPanel('village');return}
+ if(e.target.closest('#saveNowBtn')){saveGame(true);return}
+ if(e.target.closest('#newGameBtn')){startNewGame();return}
  if(e.target.closest('#openBuildingFromVillage')){openPanel('building');return}
  if(e.target.closest('#backMenu')){openPanel('menu');return}
  if(e.target.closest('#makeSeeds')){makeSeeds();return}
@@ -895,7 +897,7 @@ function buildSaveData(){
   resources:resourceNodes.map(n=>!!n.userData.active),
   trees:harvestableTrees.map(t=>({active:!!t.userData.active,health:t.userData.health})),
   rocks:harvestableRocks.map(r=>({active:!!r.userData.active,health:r.userData.health})),
-  structures:villageStructures.map(v=>({type:v.type,x:v.position.x,y:v.position.y,z:v.position.z,rotation:(villageStructures.find(s=>s===v),0)})),
+  structures:villageStructures.map(v=>({type:v.type,x:v.position.x,y:v.position.y,z:v.position.z,rotation:Number(v.rotation)||0})),
   crops:farmPlots.map(p=>p.userData.crop?{plantedAt:p.userData.crop.userData.plantedAt,ripe:!!p.userData.crop.userData.ripe}:null),
   animals:domesticAnimals.map(a=>({type:a.userData.type,tamed:!!a.userData.tamed,x:a.position.x,z:a.position.z,productTimer:a.userData.productTimer,productReady:!!a.userData.productReady,phase:a.userData.phase})),
   villageFounded:!!villageCenterPosition
