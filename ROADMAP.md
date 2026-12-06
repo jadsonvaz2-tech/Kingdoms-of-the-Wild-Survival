@@ -243,10 +243,10 @@ Critérios desta revisão:
 - [x] Oferecer conversões de 1 ou 5 unidades, descontando os recursos do estoque e creditando o saldo corretamente.
 - [x] Exibir o saldo da tesouraria e os valores de conversão no painel de administração da aldeia.
 - [x] Persistir o saldo de moedas no salvamento local e restaurá-lo ao carregar a partida.
-- [ ] Testar no Android as conversões, atualização do saldo e persistência após recarregar o jogo.
-- [ ] Receber aprovação explícita do usuário.
+- [x] Testar no Android as conversões, atualização do saldo e persistência após recarregar o jogo — usuário confirmou: “Funcionou”.
+- [x] Receber aprovação explícita do usuário.
 
-**Status: implementação enviada para teste; Etapa 16 permanece em validação.**
+**Status: Etapa 16 concluída e aprovada pelo usuário no Android.**
 ## Etapa 17 — Mercadores e comércio
 ## Etapa 18 — Exploração avançada
 ## Etapa 19 — Fauna e ecossistemas
