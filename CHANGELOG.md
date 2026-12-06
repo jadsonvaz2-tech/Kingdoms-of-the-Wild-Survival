@@ -1,3 +1,10 @@
+## Etapa 15 — administração da aldeia (implementação para teste)
+- Adicionado painel de administração do armazém comunitário dentro do desenvolvimento da aldeia.
+- O painel mostra habitantes, trabalhadores e estoque de madeira, fibra vegetal e frutas silvestres.
+- Adicionadas transferências de 1 ou 5 unidades entre mochila e armazém, nos dois sentidos.
+- As transferências respeitam estoque máximo de 99 por recurso, disponibilidade e capacidade da mochila; o progresso é salvo imediatamente.
+- Pendente: validação no Android e aprovação do usuário. Etapa 15 permanece em teste.
+
 ## Etapa 14 — relações sociais concluída e aprovada
 - Usuário testou no Android a tela de relacionamento, as ações sociais e a correção da movimentação dos habitantes; confirmou: “Tudo certo”.
 - A rotina dos habitantes alternando entre trabalho, descanso e caminhada, inclusive após interações sociais, fica aprovada.
