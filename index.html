@@ -105,7 +105,7 @@
 <button id="interact" class="action">INTERAGIR</button>
 </div>
 <div id="lookHint">ARRASTE A TELA PARA OLHAR 360°</div>
-<div id="exploreHud"><span id="compass">N ↑</span><span id="coordinates">X 000 · Z 000</span><span id="regionName">MATA CENTRAL</span><span id="wildlifeCount">FAUNA 0/4</span></div>
+<div id="exploreHud"><span id="compass">N ↑</span><span id="coordinates">X 000 · Z 000</span><span id="regionName">MATA CENTRAL</span><span id="wildlifeCount">FAUNA 0/4</span><span id="territoryCount">TERRITÓRIOS 0/3</span></div>
 <div id="landmarkHint"></div>
 <div id="resourcePrompt"></div><div id="buildHint"><span id="buildHintText">Mova a prévia e toque para construir</span><button id="cancelBuildBtn" type="button">CANCELAR</button></div>
 <div id="message"></div>
@@ -284,6 +284,64 @@ function addExplorationSite(id,name,x,z,kind){
 addExplorationSite('cave','GRUTA DO ECO',67,-17,'cave');
 addExplorationSite('ruins','RUÍNAS ESQUECIDAS',13,-72,'ruins');
 addExplorationSite('watchtower','TORRE DA SENTINELA',-68,18,'tower');
+
+// Etapa 21: territórios de expansão, com marcos e fronteiras visíveis.
+const territoryDefinitions=[
+ {id:'echo_valley',name:'Vale do Eco',site:'GRUTA DO ECO',x:67,z:-17,radius:22,flagX:4.4,flagZ:3.6},
+ {id:'forgotten_ruins',name:'Campos das Ruínas',site:'RUÍNAS ESQUECIDAS',x:13,z:-72,radius:22,flagX:4.4,flagZ:3.6},
+ {id:'sentinel_forest',name:'Bosque da Sentinela',site:'TORRE DA SENTINELA',x:-68,z:18,radius:22,flagX:4.4,flagZ:3.6}
+];
+const territories=[];
+function setTerritoryVisual(territory,claimed){
+ territory.claimed=claimed;
+ territory.bannerMaterial.color.setHex(claimed?0x77994b:0x77796e);
+ territory.bannerMaterial.emissive.setHex(claimed?0x263b13:0x10110e);
+ territory.ringMaterial.color.setHex(claimed?0x8cae55:0x77796e);
+ territory.ringMaterial.emissive.setHex(claimed?0x344b19:0x171813);
+}
+function createTerritoryMarker(def){
+ const group=new THREE.Group();group.position.set(def.x+def.flagX,0,def.z+def.flagZ);
+ const stone=new THREE.MeshStandardMaterial({color:0x77796e,roughness:1});
+ const wood=new THREE.MeshStandardMaterial({color:0x60452c,roughness:1});
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.62,.78,.24,10),stone);base.position.y=.12;base.castShadow=true;group.add(base);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,3.5,7),wood);pole.position.y=1.86;pole.castShadow=true;group.add(pole);
+ const bannerMaterial=new THREE.MeshStandardMaterial({color:0x77796e,roughness:.9,side:THREE.DoubleSide});
+ const banner=new THREE.Mesh(new THREE.BoxGeometry(.95,.62,.055),bannerMaterial);banner.position.set(.48,3.05,0);banner.castShadow=true;group.add(banner);
+ const ringMaterial=new THREE.MeshStandardMaterial({color:0x77796e,emissive:0x171813,roughness:.85});
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(def.radius,.105,6,96),ringMaterial);ring.rotation.x=Math.PI/2;ring.position.set(-def.flagX,.12,-def.flagZ);ring.receiveShadow=true;group.add(ring);
+ scene.add(group);
+ const territory={...def,group,bannerMaterial,ringMaterial,claimed:false};
+ territories.push(territory);setTerritoryVisual(territory,false);
+}
+territoryDefinitions.forEach(createTerritoryMarker);
+const territoryCountEl=document.querySelector('#territoryCount');
+function updateTerritoryHud(){
+ const claimed=territories.filter(t=>t.claimed).length;
+ territoryCountEl.textContent='TERRITÓRIOS '+claimed+'/'+territories.length;
+}
+function nearestTerritory(){
+ let nearest=null,distance=4.8;
+ for(const territory of territories){
+  const d=Math.hypot(playerPos.x-(territory.x+territory.flagX),playerPos.z-(territory.z+territory.flagZ));
+  if(d<distance){distance=d;nearest=territory}
+ }
+ return nearest?{territory:nearest,distance}:null;
+}
+function claimTerritory(territory,restoring=false){
+ if(!territory)return;
+ if(territory.claimed){if(!restoring)showMessage('Este território já pertence à sua aldeia.');return}
+ if(!villageCenterPosition){if(!restoring)showMessage('Construa o Centro da aldeia antes de reivindicar territórios.');return}
+ if(!restoring&&!hasIngredients({wood:5,stone:3})){showMessage('Para reivindicar: 5 madeiras e 3 pedras.');return}
+ if(!restoring)consumeIngredients({wood:5,stone:3});
+ setTerritoryVisual(territory,true);updateTerritoryHud();
+ if(!restoring){showMessage('Território reivindicado: '+territory.name+'!');saveGame(false)}
+}
+function renderTerritories(){
+ panelTitle.textContent='TERRITÓRIOS';
+ const claimed=territories.filter(t=>t.claimed).length;
+ panelBody.innerHTML='<p class="panelNote"><b>Controle territorial · '+claimed+'/'+territories.length+'</b></p><p class="panelNote">Explore os marcos da região e reivindique cada área para sua aldeia. É necessário construir o Centro da aldeia. Cada reivindicação custa 5 madeiras e 3 pedras.</p>'+territories.map(t=>'<p class="panelNote"><b>'+(t.claimed?'🟢 ':'⚪ ')+t.name+'</b><br>Marco: '+t.site+'<br>Coordenadas: X '+t.x+' · Z '+t.z+'<br>Status: '+(t.claimed?'Controlado pela sua aldeia':'Não reivindicado')+'</p>').join('')+'<button class="panelButton" id="backMenu">VOLTAR AO MENU</button>';
+}
+updateTerritoryHud();
 
 const compassEl=document.querySelector('#compass'),coordsEl=document.querySelector('#coordinates'),regionEl=document.querySelector('#regionName'),landmarkHint=document.querySelector('#landmarkHint');
 let landmarkShown=false;
@@ -1100,7 +1158,9 @@ function updateResourcePrompt(){
  if(animalNear){const d=animalNear.animal.userData;resourcePrompt.innerHTML=!d.tamed?'<strong>🐾 Animal selvagem</strong> · INTERAGIR para alimentar com 1 fruta silvestre':(d.productReady?'<strong>'+(d.type==='chicken'?'🥚 Ovo pronto':'🥛 Leite pronto')+'</strong> · INTERAGIR para recolher':'<strong>'+(d.type==='chicken'?'🐔 Galinha domesticada':'🐐 Cabra domesticada')+'</strong> · produção em andamento · INTERAGIR');resourcePrompt.style.opacity=1;return}
  const wildNear=nearestWildAnimal();
  if(wildNear){const info=wildlifeInfo[wildNear.animal.userData.type];resourcePrompt.innerHTML='<strong>'+info.icon+' '+info.name+'</strong> · INTERAGIR para registrar avistamento';resourcePrompt.style.opacity=1;return}
- const farm=findNearestFarmPlot();
+ const territoryNear=nearestTerritory();
+  if(territoryNear){const t=territoryNear.territory;resourcePrompt.innerHTML=t.claimed?'<strong>🏴 '+t.name+'</strong> · território da sua aldeia':'<strong>🏴 '+t.name+'</strong> · INTERAGIR para reivindicar (5 madeiras + 3 pedras)';resourcePrompt.style.opacity=1;return}
+  const farm=findNearestFarmPlot();
  if(farm){
   const crop=farm.plot.userData.crop;
   resourcePrompt.innerHTML=crop?(crop.userData.ripe?'<strong>🌾 Canteiro pronto</strong> · toque em INTERAGIR para colher':'<strong>🌱 Cultivo crescendo</strong> · aguarde amadurecer'):'<strong>🪴 Canteiro vazio</strong> · toque em INTERAGIR para plantar';
@@ -1162,6 +1222,8 @@ function collectNearest(){
  if(animalNear){interactDomesticAnimal(animalNear.animal);return}
  const wildNear=nearestWildAnimal();
  if(wildNear){observeWildAnimal(wildNear.animal);return}
+ const territoryNear=nearestTerritory();
+ if(territoryNear){claimTerritory(territoryNear.territory);return}
  const farm=findNearestFarmPlot();
  if(farm){
   const crop=farm.plot.userData.crop;
@@ -1220,7 +1282,8 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='relationships'){renderRelationships();}
  else if(mode==='merchant'){renderMerchant();}
   else if(mode==='missions'){renderMissionJournal();}
- else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="openMissions" class="panelButton">DIÁRIO DE MISSÕES</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
+  else if(mode==='territories'){renderTerritories();}
+ else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="openMissions" class="panelButton">DIÁRIO DE MISSÕES</button><button id="openTerritories" class="panelButton">TERRITÓRIOS</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
 document.querySelector('#saveNowBtn')?.addEventListener('click',()=>saveGame(true));
@@ -1237,6 +1300,7 @@ panelBody.addEventListener('click',e=>{
  if(e.target.closest('#openFarming')){openPanel('farming');return}
  if(e.target.closest('#openVillage')){openPanel('village');return}
   if(e.target.closest('#openMissions')){openPanel('missions');return}
+  if(e.target.closest('#openTerritories')){openPanel('territories');return}
   const missionAction=e.target.closest('[data-mission-action]');if(missionAction&&!missionAction.disabled){const [action,id]=missionAction.dataset.missionAction.split(':');if(action==='accept')acceptMission(id);else if(action==='deliver')deliverMission(id);return}
  if(e.target.closest('#openVillageAdmin')){openPanel('villageAdmin');return}
  if(e.target.closest('#backVillageAdmin')){openPanel('village');return}
@@ -1292,6 +1356,7 @@ function buildSaveData(){
   villageCoins,
   playerCoins,
    missions:{...missionState},
+   territories:territories.filter(t=>t.claimed).map(t=>t.id),
   villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer,relationship:Number(v.userData.relationship)||0}))
  };
 }
@@ -1334,6 +1399,8 @@ function loadGame(){
  if(Array.isArray(data.wildlifeSeen)){data.wildlifeSeen.filter(t=>wildlifeInfo[t]).forEach(t=>wildlifeSeen.add(t));document.querySelector('#wildlifeCount').textContent='FAUNA '+wildlifeSeen.size+'/4'}
  if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
  if(data.missions&&typeof data.missions==='object')for(const mission of missionDefinitions){const status=data.missions[mission.id];if(['available','active','completed'].includes(status))missionState[mission.id]=status}
+ if(Array.isArray(data.territories))for(const id of data.territories){const territory=territories.find(t=>t.id===id);if(territory&&villageCenterPosition)setTerritoryVisual(territory,true)}
+ updateTerritoryHud();
   if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
  villageCoins=Math.max(0,Math.floor(Number(data.villageCoins)||0));
  playerCoins=Math.max(0,Math.floor(Number(data.playerCoins)||0));
