@@ -1584,7 +1584,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  const eye=new THREE.Vector3(playerPos.x,playerPos.y+(firstPerson?1.62:1.1),playerPos.z);
  let desired;
  if(firstPerson){desired=eye.clone();player.visible=false;camera=perspectiveCamera;}
- else{player.visible=true;camera=isometricCamera;const horizontal=11.5,vertical=11.5;desired=new THREE.Vector3(playerPos.x+Math.sin(yaw)*horizontal,playerPos.y+vertical,playerPos.z+Math.cos(yaw)*horizontal)}
+ else{player.visible=true;camera=isometricCamera;const horizontal=9.5,vertical=7.5;desired=new THREE.Vector3(playerPos.x+Math.sin(yaw)*horizontal,playerPos.y+vertical,playerPos.z+Math.cos(yaw)*horizontal)}
  camera.position.lerp(desired,1-Math.exp(-8*dt));
  if(firstPerson){const lookDistance=12;lookTarget.set(eye.x-Math.sin(yaw)*lookDistance*Math.cos(pitch),eye.y+.12+Math.sin(pitch)*lookDistance,eye.z-Math.cos(yaw)*lookDistance*Math.cos(pitch));}
  else{lookTarget.set(playerPos.x,playerPos.y+1.05,playerPos.z);}
