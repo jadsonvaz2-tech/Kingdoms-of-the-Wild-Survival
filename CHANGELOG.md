@@ -446,3 +446,9 @@
 ## Etapa 17 — mercadores e comércio aprovada
 - O usuário testou no Android a implementação do mercador e confirmou: “Funcionou”.
 - Etapa 17 oficialmente concluída e aprovada pelo usuário.
+
+
+## Etapa 20 — missões aprovada
+- O usuário testou no Android o sistema de missões e confirmou: “Td certo”.
+- Aceitação, objetivos de coleta e entrega, recompensas e salvamento foram aprovados.
+- Etapa 20 oficialmente concluída e aprovada; as etapas anteriores permanecem preservadas.
