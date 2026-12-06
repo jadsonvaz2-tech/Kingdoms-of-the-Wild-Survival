@@ -415,7 +415,7 @@ function makeVillager(name,index,x,z){
   const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.075,.42,3,7),shirt);arm.position.set(side*.34,1.18,0);arm.rotation.z=side*-.12;arm.castShadow=true;group.add(arm);
   const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.48,3,7),villagerMaterials.pants);leg.position.set(side*.13,.39,0);leg.castShadow=true;group.add(leg);
  }
- group.userData={name,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),timer:1+index*.7,phase:index*1.8,step:0,dialogue:index,profession:null,workTimer:0};
+ group.userData={name,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),timer:1+index*.7,phase:index*1.8,step:0,dialogue:index,profession:null,workTimer:0,state:'wandering',routineTimer:2+index,socialTimer:0,socialCooldown:0,workSpot:new THREE.Vector3(x,0,z)};
  scene.add(group);villagers.push(group);return group;
 }
 function foundVillage(position){
@@ -440,19 +440,45 @@ function renderProfessions(){
  const d=selectedVillagerForProfession?.userData;
  if(!d){panelBody.innerHTML='<p class="panelNote">Nenhum habitante selecionado.</p><button class="panelButton" id="backMenu">VOLTAR</button>';return}
  const current=d.profession?professionDefinitions[d.profession].label:'Sem profissão';
- panelBody.innerHTML='<p class="panelNote"><b>'+d.name+'</b><br>Profissão atual: '+current+'</p><p class="panelNote">Escolha uma função. Enquanto a aldeia estiver ativa, cada trabalhador produz 1 recurso a cada 30 segundos, armazenado no estoque da aldeia.</p>'+Object.entries(professionDefinitions).map(([id,p])=>'<button class="panelButton" data-profession="'+id+'">'+p.icon+' '+p.label+' · Produz '+(p.resource==='wood'?'madeira':p.resource==='fiber'?'fibra':'fruta silvestre')+'</button>').join('')+'<button class="panelButton" data-profession="none">REMOVER PROFISSÃO</button><button class="panelButton" id="backMenu">VOLTAR</button>';
-}
-
-function updateVillagers(dt){
+ panelBody.innerHTML='<p class="panelNote"><b>'+d.name+'</b><br>Profissão atual: '+current+'</p><p class="panelNote">Escolha uma função. Enquanto a aldeia estiver ativa, cada trabalhador produz 1 recurso a cada 30 segundos, armazenado no estoque da aldeia.</p>'+Object.entries(professionDefinitions).map(([id,p])=>'<button class="panelButton" data-profession="'+id+'">'+p.icon+' '+p.label+' · Produz '+(p.resource==='wood'?'madeira':p.resource==='fiber'?'fibra':'fruta silvestre')+'</button>').join('')+'<button class="panelButton" data-profunction updateVillagers(dt){
  for(const villager of villagers){
   const d=villager.userData;d.phase+=dt;
+  d.socialCooldown=Math.max(0,(d.socialCooldown||0)-dt);
   if(d.profession){d.workTimer+=dt;if(d.workTimer>=30){d.workTimer-=30;const job=professionDefinitions[d.profession];if(job)villageStock[job.resource]=Math.min(99,villageStock[job.resource]+job.amount)}}
-  d.timer-=dt;
-  if(d.timer<=0){const angle=Math.random()*Math.PI*2,radius=1.2+Math.random()*4.2;d.target.set(d.home.x+Math.cos(angle)*radius,0,d.home.z+Math.sin(angle)*radius);d.timer=3.5+Math.random()*4.5}
+  const px=playerPos.x-villager.position.x,pz=playerPos.z-villager.position.z,playerDist=Math.hypot(px,pz);
+  if(playerDist<3.2&&d.socialCooldown<=0&&d.state!=='social'){d.state='social';d.socialTimer=2.8;d.socialCooldown=7}
+  if(d.state==='social'){
+   d.socialTimer-=dt;
+   if(playerDist>.1)villager.rotation.y=Math.atan2(-px,-pz);
+   if(d.socialTimer<=0){d.state=d.profession?'working':'wandering';d.routineTimer=2+Math.random()*3}
+  }else{
+   d.routineTimer-=dt;
+   if(d.routineTimer<=0){
+    if(d.profession&&d.state!=='working'){
+     d.state='working';const angle=(d.dialogue||0)*Math.PI*2/3;
+     d.workSpot.set(d.home.x+Math.cos(angle)*1.8,0,d.home.z+Math.sin(angle)*1.8);
+     d.target.copy(d.workSpot);d.routineTimer=8+Math.random()*5;
+    }else if(d.state==='working'){
+     d.state='resting';d.target.set(villager.position.x,0,villager.position.z);d.routineTimer=2.5+Math.random()*2.5;
+    }else if(d.state==='resting'){
+     d.state='wandering';const angle=Math.random()*Math.PI*2,radius=1.4+Math.random()*3.2;
+     d.target.set(d.home.x+Math.cos(angle)*radius,0,d.home.z+Math.sin(angle)*radius);d.routineTimer=5+Math.random()*5;
+    }else{
+     d.state=d.profession?'working':'resting';
+     if(d.state==='working'){const angle=(d.dialogue||0)*Math.PI*2/3;d.target.set(d.home.x+Math.cos(angle)*1.8,0,d.home.z+Math.sin(angle)*1.8)}
+     d.routineTimer=d.state==='working'?8+Math.random()*5:2+Math.random()*3;
+    }
+   }
+  }
   const dx=d.target.x-villager.position.x,dz=d.target.z-villager.position.z,dist=Math.hypot(dx,dz);
-  if(dist>.12){const step=Math.min(dist,1.05*dt);villager.position.x+=dx/dist*step;villager.position.z+=dz/dist*step;villager.rotation.y=Math.atan2(-dx,-dz);d.step+=dt*3}
+  if(dist>.12&&d.state!=='social'){
+   const step=Math.min(dist,(d.state==='working'?.9:1.05)*dt);
+   villager.position.x+=dx/dist*step;villager.position.z+=dz/dist*step;villager.rotation.y=Math.atan2(-dx,-dz);d.step+=dt*3;
+  }
   villager.position.y=Math.abs(Math.sin(d.phase*2.2))*(dist>.12?.025:.008);
-  for(let i=0;i<villager.children.length;i++){const part=villager.children[i];if(i>=4)part.rotation.x=dist>.12?Math.sin(d.step+(i%2)*Math.PI)*.22:Math.sin(d.phase*1.4+i)*.025}
+  for(let i=0;i<villager.children.length;i++){const part=villager.children[i];if(i>=4)part.rotation.x=dist>.12&&d.state!=='social'?Math.sin(d.step+(i%2)*Math.PI)*.22:Math.sin(d.phase*1.4+i)*.025}
+ }
+}];if(i>=4)part.rotation.x=dist>.12?Math.sin(d.step+(i%2)*Math.PI)*.22:Math.sin(d.phase*1.4+i)*.025}
  }
 }
 function nearestDomesticAnimal(){
@@ -919,7 +945,7 @@ function buildSaveData(){
   animals:domesticAnimals.map(a=>({type:a.userData.type,tamed:!!a.userData.tamed,x:a.position.x,z:a.position.z,productTimer:a.userData.productTimer,productReady:!!a.userData.productReady,phase:a.userData.phase})),
   villageFounded:!!villageCenterPosition,
   villageStock:{...villageStock},
-  villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer}))
+  villagers:villagers.map(v=>({profession:v.userData.profession,workTimer:v.userData.workTimer,state:v.userData.state,routineTimer:v.userData.routineTimer}))
  };
 }
 function saveGame(showFeedback=false){
@@ -959,7 +985,7 @@ function loadGame(){
  if(Array.isArray(data.animals))domesticAnimals.forEach((animal,i)=>{const saved=data.animals[i];if(!saved)return;animal.position.set(Number(saved.x)||0,0,Number(saved.z)||0);animal.userData.tamed=!!saved.tamed;animal.userData.productTimer=Math.max(0,Number(saved.productTimer)||0);animal.userData.productReady=!!saved.productReady;animal.userData.phase=Number(saved.phase)||0});
  if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
  if(data.villageStock)for(const key of Object.keys(villageStock))villageStock[key]=Math.max(0,Math.min(99,Number(data.villageStock[key])||0));
- if(Array.isArray(data.villagers))villagers.forEach((v,i)=>{const saved=data.villagers[i];if(saved){v.userData.profession=professionDefinitions[saved.profession]?saved.profession:null;v.userData.workTimer=Math.max(0,Math.min(30,Number(saved.workTimer)||0))}});
+ if(Array.isArray(data.villagers))villagers.forEach((v,i)=>{const saved=data.villagers[i];if(saved){v.userData.profession=professionDefinitions[saved.profession]?saved.profession:null;v.userData.workTimer=Math.max(0,Math.min(30,Number(saved.workTimer)||0));v.userData.state=['working','wandering','resting'].includes(saved.state)?saved.state:(v.userData.profession?'working':'wandering');v.userData.routineTimer=Math.max(0,Math.min(30,Number(saved.routineTimer)||2));if(v.userData.state==='working'){const a=(v.userData.dialogue||0)*Math.PI*2/3;v.userData.target.set(v.userData.home.x+Math.cos(a)*1.8,0,v.userData.home.z+Math.sin(a)*1.8)}}});
  player.position.copy(playerPos);
  return true;
 }
