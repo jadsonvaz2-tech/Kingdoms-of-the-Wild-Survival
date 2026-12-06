@@ -39,4 +39,7 @@ Consulte [ROADMAP.md](ROADMAP.md) para o escopo e o andamento das 30 etapas e [C
 
 
 ## Estado da Etapa 19 — Fauna e ecossistemas
-A implementação inicial adiciona veados, javalis, lobos e raposas com comportamento autônomo, avistamento pelo jogador e persistência local. A validação de sintaxe passou no GitHub Actions; publicação e teste no Android ainda aguardam confirmação.
+A implementação adiciona veados, javalis, lobos e raposas com comportamento autônomo, avistamento pelo jogador e persistência local. Etapa aprovada pelo usuário após teste no Android.
+
+## Estado da Etapa 20 — Missões
+Implementadas três missões de aldeia com aceitação pelos habitantes, objetivos de entrega de recursos, recompensas em moedas, Diário de Missões e salvamento do progresso. Aguardando conclusão do deploy e validação no Android.
