@@ -426,26 +426,26 @@ function addPart(parent,geometry,material,pos,rot){
  const m=new THREE.Mesh(geometry,material);m.position.set(...pos);if(rot)m.rotation.set(...rot);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
 }
 const torsoGroup=new THREE.Group();torsoGroup.position.y=1.08;player.add(torsoGroup);
-addPart(torsoGroup,new THREE.CapsuleGeometry(.29,.59,6,12),shirt,[0,.12,0]);
-addPart(torsoGroup,new THREE.SphereGeometry(.305,12,10),shirt,[0,.43,0]).scale.set(1,.55,.88);
-addPart(torsoGroup,new THREE.BoxGeometry(.56,.12,.34),shirtDark,[0,-.18,0]);
-addPart(torsoGroup,new THREE.BoxGeometry(.16,.24,.025),shirtDark,[.19,.1,-.285]);
-addPart(torsoGroup,new THREE.BoxGeometry(.17,.025,.035),leatherLight,[.19,.22,-.29]);
-addPart(torsoGroup,new THREE.BoxGeometry(.68,.12,.42),leather,[0,-.31,0]);
-addPart(torsoGroup,new THREE.BoxGeometry(.13,.15,.045),metal,[0,-.31,-.225]);
-addPart(torsoGroup,new THREE.BoxGeometry(.105,.105,.035),leatherLight,[0,-.31,-.252]);
-addPart(torsoGroup,new THREE.BoxGeometry(.22,.2,.035),shirtDark,[-.16,.02,-.19]);
-addPart(torsoGroup,new THREE.BoxGeometry(.18,.025,.045),leatherLight,[-.16,.12,-.215]);
-addPart(torsoGroup,new THREE.BoxGeometry(.045,.48,.04),leatherLight,[-.22,.12,-.22],[0,0,-.34]);
+addPart(torsoGroup,new THREE.CapsuleGeometry(.29,.59,10,18),shirt,[0,.12,0]);
+addPart(torsoGroup,new THREE.SphereGeometry(.305,20,16),shirt,[0,.43,0]).scale.set(1,.55,.88);
+addPart(torsoGroup,new THREE.CapsuleGeometry(.18,.42,5,10),shirtDark,[0,-.18,0]);
+addPart(torsoGroup,new THREE.CapsuleGeometry(.025,.15,5,8),shirtDark,[.19,.1,-.285]);
+addPart(torsoGroup,new THREE.SphereGeometry(.04,12,8),leatherLight,[.19,.22,-.29]);
+addPart(torsoGroup,new THREE.CapsuleGeometry(.21,.42,5,10),leather,[0,-.31,0]);
+addPart(torsoGroup,new THREE.SphereGeometry(.075,14,10),metal,[0,-.31,-.225]);
+addPart(torsoGroup,new THREE.SphereGeometry(.05,12,8),leatherLight,[0,-.31,-.252]);
+addPart(torsoGroup,new THREE.CapsuleGeometry(.04,.12,5,8),shirtDark,[-.16,.02,-.19]);
+addPart(torsoGroup,new THREE.SphereGeometry(.04,12,8),leatherLight,[-.16,.12,-.215]);
+addPart(torsoGroup,new THREE.CapsuleGeometry(.025,.4,5,8),leatherLight,[-.22,.12,-.22],[0,0,-.34]);
 // Costuras, gola e faixa diagonal do equipamento.
 addPart(torsoGroup,new THREE.CylinderGeometry(.13,.13,.08,10),shirtDark,[0,.48,0]);
-const strap=addPart(torsoGroup,new THREE.BoxGeometry(.09,.92,.045),leather,[.19,.12,-.255],[0,0,-.34]);
+const strap=addPart(torsoGroup,new THREE.CapsuleGeometry(.035,.78,6,10),leather,[.19,.12,-.255],[0,0,-.34]);
 addPart(torsoGroup,new THREE.BoxGeometry(.11,.16,.055),leatherLight,[.32,-.16,-.27],[0,0,-.34]);
 // Cabeça, cabelo, orelhas, nariz e olhos.
 const headGroup=new THREE.Group();headGroup.position.set(0,1.78,0);player.add(headGroup);
-addPart(headGroup,new THREE.SphereGeometry(.215,20,16),skin,[0,0,0]);
+addPart(headGroup,new THREE.SphereGeometry(.215,28,22),skin,[0,0,0]);
 addPart(headGroup,new THREE.SphereGeometry(.13,14,10),skinLight,[0,-.105,-.045]).scale.set(1,.5,.9);
-addPart(headGroup,new THREE.SphereGeometry(.232,14,10),hairMat,[0,.105,.018]).scale.set(1,.68,1.02);
+addPart(headGroup,new THREE.SphereGeometry(.232,24,18),hairMat,[0,.105,.018]).scale.set(1,.68,1.02);
 addPart(headGroup,new THREE.SphereGeometry(.13,12,8),hairMat,[0,-.11,.105]).scale.set(1,.65,.7);
 addPart(headGroup,new THREE.SphereGeometry(.18,14,10),hairMat,[0,.16,.015]).scale.set(1,.35,1);
 for(const side of [-1,1]){
@@ -453,21 +453,30 @@ for(const side of [-1,1]){
  addPart(headGroup,new THREE.SphereGeometry(.025,8,6),new THREE.MeshStandardMaterial({color:0x33261e}),[side*.082,.018,-.205]);
 }
 addPart(headGroup,new THREE.ConeGeometry(.045,.12,7),skinLight,[0,-.015,-.22],[Math.PI/2,0,0]);
+// Detalhes adicionais do rosto: olhos com brilho, sobrancelhas, nariz e barba suave.
+for(const side of [-1,1]){
+ addPart(headGroup,new THREE.SphereGeometry(.032,14,10),new THREE.MeshStandardMaterial({color:0xe2d2b8,roughness:.7}),[side*.078,.018,-.183]);
+ addPart(headGroup,new THREE.SphereGeometry(.015,12,8),new THREE.MeshStandardMaterial({color:0x241d18,roughness:.5}),[side*.078,.018,-.198]);
+ addPart(headGroup,new THREE.CapsuleGeometry(.012,.055,4,8),hairMat,[side*.08,.067,-.19],[0,0,side*-.12]);
+ addPart(headGroup,new THREE.SphereGeometry(.055,14,10),hairMat,[side*.11,-.14,-.105]).scale.set(.9,1.1,.7);
+}
+addPart(headGroup,new THREE.SphereGeometry(.12,18,12),hairMat,[0,-.19,-.08]).scale.set(1,.48,.75);
+
 for(const side of [-1,1])addPart(headGroup,new THREE.BoxGeometry(.065,.018,.018),hairMat,[side*.082,.065,-.207],[0,0,side*-.12]);
 // Mochila de couro e pequenas bolsas.
 const pack=new THREE.Group();pack.position.set(0,1.22,.28);player.add(pack);
-addPart(pack,new THREE.BoxGeometry(.42,.57,.2),leather,[0,0,0]);
-addPart(pack,new THREE.BoxGeometry(.34,.16,.22),leatherLight,[0,.28,0]);
-addPart(pack,new THREE.BoxGeometry(.08,.52,.035),leatherLight,[-.15,0,-.115],[0,0,-.12]);
-addPart(pack,new THREE.BoxGeometry(.08,.52,.035),leatherLight,[.15,0,-.115],[0,0,.12]);
-for(const side of [-1,1])addPart(pack,new THREE.BoxGeometry(.1,.22,.12),leatherLight,[side*.25,-.08,-.015]);
+addPart(pack,new THREE.CapsuleGeometry(.19,.34,8,14),leather,[0,0,0]);
+addPart(pack,new THREE.SphereGeometry(.19,18,14),leatherLight,[0,.28,0]);
+addPart(pack,new THREE.CapsuleGeometry(.025,.43,5,8),leatherLight,[-.15,0,-.115],[0,0,-.12]);
+addPart(pack,new THREE.CapsuleGeometry(.025,.43,5,8),leatherLight,[.15,0,-.115],[0,0,.12]);
+for(const side of [-1,1])addPart(pack,new THREE.SphereGeometry(.08,14,10),leatherLight,[side*.25,-.08,-.015]);
 // Braços articulados nos ombros.
 function makeArm(side){
  const pivot=new THREE.Group();pivot.position.set(side*.36,1.43,0);player.add(pivot);
- addPart(pivot,new THREE.CapsuleGeometry(.105,.39,5,10),shirt,[0,-.27,0]);
+ addPart(pivot,new THREE.CapsuleGeometry(.105,.39,9,16),shirt,[0,-.27,0]);
  const elbow=new THREE.Group();elbow.position.set(0,-.49,0);pivot.add(elbow);
- addPart(elbow,new THREE.CapsuleGeometry(.078,.25,5,9),skinLight,[0,-.16,-.005]);
- addPart(elbow,new THREE.SphereGeometry(.095,12,9),skin,[0,-.34,-.015]);
+ addPart(elbow,new THREE.CapsuleGeometry(.078,.25,9,14),skinLight,[0,-.16,-.005]);
+ addPart(elbow,new THREE.SphereGeometry(.095,18,14),skin,[0,-.34,-.015]);
  addPart(pivot,new THREE.BoxGeometry(.18,.12,.19),shirtDark,[0,-.035,0]);
  pivot.userData.elbow=elbow;return pivot;
 }
@@ -475,12 +484,12 @@ const armL=makeArm(-1),armR=makeArm(1);
 // Pernas articuladas nos quadris; botas acompanham a passada.
 function makeLeg(side){
  const pivot=new THREE.Group();pivot.position.set(side*.15,.93,0);player.add(pivot);
- addPart(pivot,new THREE.CapsuleGeometry(.115,.37,5,10),pants,[0,-.25,0]);
+ addPart(pivot,new THREE.CapsuleGeometry(.115,.37,9,16),pants,[0,-.25,0]);
  const knee=new THREE.Group();knee.position.set(0,-.47,0);pivot.add(knee);
- addPart(knee,new THREE.CapsuleGeometry(.092,.22,5,9),pants,[0,-.15,0]);
- addPart(knee,new THREE.CylinderGeometry(.12,.12,.075,10),leather,[0,-.29,0]);
- addPart(knee,new THREE.BoxGeometry(.215,.14,.34),leather,[0,-.39,-.07]);
- addPart(knee,new THREE.BoxGeometry(.215,.032,.2),leatherLight,[0,-.315,-.13]);
+ addPart(knee,new THREE.CapsuleGeometry(.092,.22,9,14),pants,[0,-.15,0]);
+ addPart(knee,new THREE.CylinderGeometry(.12,.12,.075,18),leather,[0,-.29,0]);
+ addPart(knee,new THREE.CapsuleGeometry(.11,.2,6,10),leather,[0,-.39,-.07]);
+ addPart(knee,new THREE.CapsuleGeometry(.035,.13,5,8),leatherLight,[0,-.315,-.13]);
  pivot.userData.knee=knee;return pivot;
 }
 const legL=makeLeg(-1),legR=makeLeg(1);
