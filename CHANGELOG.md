@@ -1,3 +1,8 @@
+## Correção da Etapa 18 — afastamento das ruínas da aldeia
+- Identificada sobreposição entre as ruínas em coordenadas fixas e o local escolhido pelo jogador para fundar a aldeia.
+- Implementado reposicionamento automático das ruínas após a fundação, selecionando uma área distante do Centro da aldeia e dos demais marcos; as construções do jogador não são movidas.
+- Pendente: publicação e confirmação visual no Android.
+
 ## Etapa 18 — Exploração avançada (implementação para teste)
 - Adicionados três pontos de interesse 3D: Gruta do Eco, Ruínas Esquecidas e Torre da Sentinela.
 - O HUD identifica a região ao se aproximar e exibe aviso de novo local descoberto durante a sessão.
