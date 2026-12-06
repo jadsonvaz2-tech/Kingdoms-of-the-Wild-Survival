@@ -1,3 +1,13 @@
+# Changelog
+
+## Etapa 16 — economia básica (implementação para teste)
+- Criada tesouraria comunitária com saldo próprio de moedas da aldeia.
+- Adicionada conversão de recursos do armazém em moeda, com valores fixos iniciais: madeira vale 2 moedas; fibra vegetal e fruta silvestre valem 1 moeda cada.
+- Incluídas opções para converter 1 ou 5 unidades por operação; os materiais são descontados do estoque comunitário e as moedas são creditadas na tesouraria.
+- O painel de administração agora exibe o saldo de moedas e os valores de conversão.
+- O saldo é incluído no salvamento local e restaurado ao carregar a partida.
+- Pendente: teste real no Android e aprovação do usuário. A Etapa 16 permanece em validação.
+
 ## Etapa 15 — administração da aldeia (aprovada)
 - Usuário testou no Android e confirmou: “Funcionou”.
 - Etapa 15 aprovada: painel de administração do armazém, depósitos e retiradas de recursos entre mochila e estoque comunitário.
