@@ -1,3 +1,10 @@
+## Etapa 13 — IA e rotinas concluída e aprovada
+- Usuário testou no Android e confirmou: “Funcionou”.
+- Rotinas de trabalho, caminhadas, descanso e reação à aproximação do jogador aprovadas.
+- Persistência das rotinas e compatibilidade com profissões/produção da aldeia aprovadas.
+- Etapa 13 marcada como concluída no roadmap.
+- Próxima etapa: Etapa 14 — Relações sociais; iniciar somente quando o usuário disser “Continua”.
+
 ## Etapa 13 — IA e rotinas (implementação para teste)
 - Os habitantes agora alternam entre trabalho, caminhadas curtas e descanso, em ciclos autônomos.
 - Aldeões com profissão deslocam-se para pontos de trabalho próximos à aldeia; a produção continua no ritmo aprovado na Etapa 12.
