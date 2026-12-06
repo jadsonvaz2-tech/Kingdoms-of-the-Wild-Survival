@@ -1,3 +1,8 @@
+## Etapa 19 — Fauna e ecossistemas aprovada
+- O usuário testou a versão publicada no Android e confirmou: “Td certo”.
+- Registrada a aprovação da fauna selvagem: veados, javalis, lobos e raposas, seus comportamentos, avistamentos e contador de espécies.
+- Etapa 19 oficialmente concluída e aprovada. Próxima etapa do roadmap: Etapa 20 — Missões.
+
 ## Etapa 19 — Fauna e ecossistemas (implementação para teste)
 - Adicionadas quatro espécies selvagens em modelos 3D procedurais: veados, javalis, lobos e raposas.
 - Animais circulam em áreas próprias, descansam, veados/javalis/raposas fogem da aproximação do jogador e lobos observam à distância sem iniciar combate (reservado para etapa futura).
