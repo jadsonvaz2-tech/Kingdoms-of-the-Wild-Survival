@@ -1,3 +1,11 @@
+## Etapa 22 — Reinos (implementação publicada para teste)
+- Criados três reinos com identidade, governantes, capitais, princípios e descrições.
+- Os três territórios da Etapa 21 agora estão associados a reinos e exibem bandeiras/fronteiras com cores distintas; territórios reivindicados continuam usando a cor da aldeia.
+- Adicionado o painel REINOS E DIPLOMACIA com relação de 0 a 100, tributo de 8 moedas (+15 de relação) e proposta de aliança por 25 moedas após atingir 30 pontos.
+- Relações e alianças são salvas e restauradas sem alterar a versão 1 do save; partidas antigas recebem relações neutras.
+- GitHub Actions validou a sintaxe JavaScript e publicou o commit `80d91fe6e16fce58ecc2493edc4bd61690ee6277` com sucesso (workflow 47687903990).
+- Aguardando teste no Android e aprovação do usuário; Etapa 22 permanece em andamento.
+
 ## Etapa 20 — primeira implementação de missões
 - Criadas três tarefas de aldeia: Lia solicita 3 frutas silvestres para a horta (6 moedas); Bento solicita 5 madeiras para reforçar construções (8 moedas); Rosa solicita 4 fibras vegetais para materiais de trabalho (7 moedas).
 - Cada missão pode ser aceita uma única vez, acompanhada no Diário de Missões e concluída pela entrega dos recursos exigidos.
