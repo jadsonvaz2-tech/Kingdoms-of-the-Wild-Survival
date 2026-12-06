@@ -1,3 +1,12 @@
+## Correção transversal — salvamento local do progresso
+- Adicionado sistema de save versionado em `localStorage`, sem conta ou servidor.
+- O save registra inventário, posição e orientação do jogador, nós de recursos coletados, resistência/estado de árvores e rochas, construções e rotações, plantações e progresso de crescimento, estado/posição/produção dos animais e fundação da aldeia com habitantes.
+- O jogo tenta restaurar automaticamente o save ao iniciar.
+- Salvamento automático a cada 10 segundos e no evento `pagehide`.
+- Menu recebeu SALVAR AGORA e NOVO JOGO com confirmação antes de apagar o save.
+- Commits: `4280e9cf427582049a0ba06326bdc4826f1beafc` (primeira implementação) e `5a6dad05588055a43c6ad3b1c61b0dd1bfc895ce` (ajustes de ações do menu e rotação das construções).
+- Pendente: confirmar workflow/deploy e validar persistência real no Android. Etapa 11 continua aguardando teste e aprovação.
+
 ## Etapa 11 — primeira implementação de habitantes
 - Ao construir o Centro da aldeia, chegam três habitantes com modelos 3D e nomes próprios: Lia, Bento e Rosa.
 - Os habitantes circulam autonomamente em uma pequena área ao redor do Centro, alternando caminhadas e pausas.
