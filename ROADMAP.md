@@ -308,26 +308,34 @@ Critérios desta revisão:
 - [x] Receber aprovação explícita do usuário — confirmação registrada: “Funcionou”.
 
 
-## Etapa 22 — Reinos
+## Etapa 22 — Gestão da aldeia e sete vilas independentes
 
-**Status: implementação publicada; aguardando teste e aprovação no Android.**
-- [x] Preservar as etapas aprovadas, os territórios da Etapa 21 e a versão 1 do salvamento local.
-- [x] Criar três reinos: Valedouro, Reino das Cinzas e Reino da Sentinela, cada um com governante, capital, princípio e descrição.
-- [x] Associar cada reino a um dos três territórios existentes e identificar suas bandeiras/fronteiras por cores próprias.
-- [x] Adicionar o painel REINOS E DIPLOMACIA ao menu, com relação de 0 a 100 e estado de aliança.
-- [x] Permitir enviar tributo por 8 moedas para aumentar 15 pontos de relação; permitir propor aliança por 25 moedas após atingir 30 pontos.
-- [x] Persistir relações e alianças no save local e manter compatibilidade com partidas antigas sem dados de reinos.
-- [x] Validar sintaxe JavaScript no GitHub Actions e publicar no GitHub Pages — workflow 47687903990 concluído com sucesso.
-- [ ] Testar no Android o painel, os três reinos, tributos, aliança e persistência após recarregar.
+**Direção reformulada com o usuário:** o núcleo do jogo será sobrevivência, construção e administração de uma cidade medieval, inspirado na experiência de gerenciamento de Medieval Dynasty. Diplomacia, reinos e guerras deixam de ser prioridade imediata.
+
+**Implementação publicada para teste; ainda não aprovada pelo usuário.**
+- [x] Preservar a aldeia do jogador, construções, inventário, missões, territórios e saves antigos.
+- [x] Criar sete comunidades independentes no mundo: Pedra Alta, Porto do Carvalho, Vale Verde, Bosque Longo, Campo Dourado, Serra Fria e Lagoa Clara.
+- [x] Dar a cada vila liderança própria, população, capacidade habitacional, especialidade, armazéns e tesouraria separados.
+- [x] Construir núcleos visuais com salão comunitário, casas, armazém, horta, cercas e estandarte próprio.
+- [x] Adicionar moradores visíveis com circulação autônoma em cada comunidade.
+- [x] Simular produção e consumo independentes em ciclos de 60 segundos de jogo ativo, com crescimento populacional condicionado a alimentos e moradias.
+- [x] Exibir as sete comunidades, seus estoques, população, especialidade, liderança e localização no painel VILAS INDEPENDENTES.
+- [x] Identificar o nome da vila no HUD de região quando o jogador se aproxima.
+- [x] Persistir população, estoques, ciclos e condição de cada vila em campo opcional do save versão 1, mantendo compatibilidade com partidas antigas.
+- [ ] Validar sintaxe, publicação, desempenho e funcionamento no Chrome Android.
+- [ ] Testar a exploração das sete vilas, o painel e a evolução das economias após alguns ciclos.
+- [ ] Confirmar persistência após salvar e recarregar.
 - [ ] Receber aprovação explícita do usuário.
 
-## Etapa 23 — Exércitos
-## Etapa 24 — Guerras
-## Etapa 25 — Política e diplomacia
-## Etapa 26 — Combate avançado
-## Etapa 27 — Gráficos e áudio
-## Etapa 28 — Otimização
-## Etapa 29 — Integração e testes
-## Etapa 30 — Preparação para lançamento
+**Próxima direção após aprovação:** ampliar construção de casas e edifícios funcionais na aldeia do jogador; depois aprofundar famílias, profissões, cadeias de produção, necessidades, estoques e comércio entre comunidades.
+
+## Etapa 23 — Construção avançada da cidade
+## Etapa 24 — Famílias, moradias e crescimento populacional
+## Etapa 25 — Profissões e cadeias de produção
+## Etapa 26 — Necessidades, alimentação, água e bem-estar
+## Etapa 27 — Economia e comércio entre vilas
+## Etapa 28 — Infraestrutura, expansão e serviços urbanos
+## Etapa 29 — Polimento visual, áudio e otimização
+## Etapa 30 — Integração, testes e preparação para lançamento
 
 Cada etapa deverá preservar os sistemas já validados, evitar arquivos duplicados e atualizar este roadmap e o changelog.
