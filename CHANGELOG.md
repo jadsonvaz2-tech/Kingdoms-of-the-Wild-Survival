@@ -452,3 +452,13 @@
 - O usuário testou no Android o sistema de missões e confirmou: “Td certo”.
 - Aceitação, objetivos de coleta e entrega, recompensas e salvamento foram aprovados.
 - Etapa 20 oficialmente concluída e aprovada; as etapas anteriores permanecem preservadas.
+
+
+## Etapa 21 — territórios (implementação inicial)
+- Adicionados três territórios ligados aos marcos de exploração existentes: Vale do Eco, Campos das Ruínas e Bosque da Sentinela.
+- Criados estandartes e limites circulares visíveis no cenário; a bandeira muda de aparência quando a área é reivindicada.
+- Reivindicação disponível após fundar a aldeia, com custo de 5 madeiras e 3 pedras por território.
+- Adicionado contador TERRITÓRIOS no HUD, painel de consulta no menu e interação por proximidade com o botão INTERAGIR/tecla E.
+- As conquistas territoriais são salvas em campo opcional do save atual; partidas antigas continuam compatíveis.
+- Commit de implementação: `8d0076b2ea3b11f5a233f946fc13f34c22404ca5`.
+- Validação de sintaxe pelo GitHub Actions concluída; publicação e teste Android ainda pendentes.
