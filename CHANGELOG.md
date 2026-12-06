@@ -1,3 +1,8 @@
+## Etapa 18 — Exploração avançada (implementação para teste)
+- Adicionados três pontos de interesse 3D: Gruta do Eco, Ruínas Esquecidas e Torre da Sentinela.
+- O HUD identifica a região ao se aproximar e exibe aviso de novo local descoberto durante a sessão.
+- Pendente: validação automatizada, deploy e teste Android; etapa ainda não aprovada.
+
 # Changelog
 
 ## Etapa 16 — economia básica (aprovada)
