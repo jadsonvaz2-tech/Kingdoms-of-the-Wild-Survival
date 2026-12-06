@@ -248,6 +248,17 @@ Critérios desta revisão:
 
 **Status: Etapa 16 concluída e aprovada pelo usuário no Android.**
 ## Etapa 17 — Mercadores e comércio
+- [x] Criar um mercador viajante na área do centro da aldeia, disponível após fundar a aldeia.
+- [x] Integrar aproximação e botão INTERAGIR ao painel de comércio, sem confundir o mercador com os três habitantes e suas profissões.
+- [x] Criar carteira individual do jogador, separada da tesouraria comunitária da Etapa 16.
+- [x] Permitir comprar frutas silvestres, sementes, machado, picareta e lança com preços definidos.
+- [x] Permitir vender madeira, pedra, fibra vegetal, frutas silvestres, ovos e leite por unidade.
+- [x] Validar saldo, quantidade disponível e espaço na mochila antes de concluir transações.
+- [x] Persistir o saldo individual de moedas no salvamento local; recriar o mercador ao restaurar uma aldeia fundada.
+- [ ] Validar sintaxe, publicação e fluxo de compra/venda no Android.
+- [ ] Receber aprovação explícita do usuário.
+
+**Status: implementação enviada para validação automatizada e teste no Android. Etapa 17 permanece em andamento.**
 ## Etapa 18 — Exploração avançada
 ## Etapa 19 — Fauna e ecossistemas
 ## Etapa 20 — Missões
