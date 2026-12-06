@@ -4,7 +4,7 @@
 - A conclusão consome os itens, credita a recompensa na carteira individual e aumenta o relacionamento com o habitante que solicitou a tarefa.
 - Adicionado acesso ao Diário de Missões pelo menu e exibição da missão individual no painel de relacionamento de cada habitante.
 - Estados das missões são incluídos no salvamento local; partidas antigas recebem os três estados como disponíveis.
-- Aguardando conclusão do GitHub Actions e teste real no Android. Etapa 20 permanece em andamento.
+- GitHub Actions validou a sintaxe e publicou a versão no GitHub Pages com sucesso (workflow 47686065631). Aguardando teste real no Android. Etapa 20 permanece em andamento.
 
 ## Etapa 19 — Fauna e ecossistemas aprovada
 - O usuário testou a versão publicada no Android e confirmou: “Td certo”.
