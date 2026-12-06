@@ -544,11 +544,16 @@ async function loadRangerSurvivor(){
   proceduralVisual.visible=false;
 
   const ownClips=Array.isArray(gltf.animations)?gltf.animations:[];
-  let clips=ownClips;
-  if(!clips.length){
-   try{const animationGltf=await loader.loadAsync(animationUrl);clips=Array.isArray(animationGltf.animations)?animationGltf.animations:[]}
-   catch(animationError){console.warn('Animações KayKit não carregadas; Ranger ficará com pose neutra.',animationError)}
-  }
+  let clips=[...ownClips];
+  const generalAnimationUrl=new URL('./assets/kaykit-adventurers/Animations/gltf/Rig_Medium/Rig_Medium_General.glb',document.baseURI).href;
+  try{
+   const generalGltf=await loader.loadAsync(generalAnimationUrl);
+   clips.push(...(Array.isArray(generalGltf.animations)?generalGltf.animations:[]));
+  }catch(animationError){console.warn('Animações gerais KayKit não carregadas.',animationError)}
+  try{
+   const movementGltf=await loader.loadAsync(animationUrl);
+   clips.push(...(Array.isArray(movementGltf.animations)?movementGltf.animations:[]));
+  }catch(animationError){console.warn('Animações de movimento KayKit não carregadas.',animationError)}
   if(clips.length){
    rangerMixer=new THREE.AnimationMixer(rangerModel);
    for(const clip of clips){
