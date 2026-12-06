@@ -847,9 +847,11 @@ function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPoi
  else if(mode==='building'){renderBuildingMenu();}
  else if(mode==='farming'){renderFarming();}
  else if(mode==='village'){renderVillage();}
- else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
+ else{panelTitle.textContent='MENU DO JOGO';panelBody.innerHTML='<p class="panelNote">Kingdoms of the Wild – Survival</p><p class="panelNote">CONTROLES<br>PC: <span class="menuKey">W A S D</span> mover · <span class="menuKey">Shift</span> correr · <span class="menuKey">Espaço</span> pular · arrastar mouse olhar · <span class="menuKey">V</span> câmera · <span class="menuKey">E</span> coletar/interagir · <span class="menuKey">C</span> fabricar<br>Android: joystick para mover, arraste a área livre para olhar e use INTERAGIR perto dos recursos e animais. Ofereça frutas silvestres para domesticar galinhas e cabras; depois recolha ovos e leite. Fabrique um machado para derrubar árvores e uma picareta para minerar rochas.</p><p class="panelNote">Os indicadores de vida, fome, sede e energia mostram os valores iniciais. A simulação de sobrevivência será conectada nas etapas próprias.</p><button id="openVillage" class="panelButton">DESENVOLVIMENTO DA ALDEIA</button><button id="saveNowBtn" class="panelButton">SALVAR AGORA</button><button id="newGameBtn" class="panelButton" style="background:#8d5144;color:#fff">NOVO JOGO</button><p class="panelNote" id="saveStatus">O progresso é salvo neste navegador.</p><button id="resumeBtn" class="panelButton">CONTINUAR JOGANDO</button>'}
  const resume=document.querySelector('#resumeBtn');if(resume)resume.addEventListener('click',closePanel);
 }
+document.querySelector('#saveNowBtn')?.addEventListener('click',()=>saveGame(true));
+document.querySelector('#newGameBtn')?.addEventListener('click',startNewGame);
 panelBody.addEventListener('click',e=>{
  const craft=e.target.closest('[data-craft]');if(craft&&!craft.disabled){craftItem(craft.dataset.craft);return}
  if(e.target.closest('#openCrafting')){openPanel('crafting');return}
@@ -880,9 +882,75 @@ function clearMovementInput(){
 }
 addEventListener('blur',clearMovementInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearMovementInput()});
-addEventListener('pagehide',clearMovementInput);
-const clock=new THREE.Clock();let walkPhase=0;let animBlend=0;
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);if(gamePaused){renderer.render(scene,camera);return}farmElapsedTime+=dt;
+addEventListener('pagehide',()=>{saveGame(false);clearMovementInput()});
+
+const SAVE_KEY='kingdomsWildSurvivalSave_v1';
+let lastSaveAt=0;
+function buildSaveData(){
+ return {
+  version:1,savedAt:Date.now(),
+  player:{x:playerPos.x,y:playerPos.y,z:playerPos.z,yaw,pitch,firstPerson},
+  inventory:inventory.map(slot=>slot?{type:slot.type,count:slot.count}:null),
+  farmElapsedTime,
+  resources:resourceNodes.map(n=>!!n.userData.active),
+  trees:harvestableTrees.map(t=>({active:!!t.userData.active,health:t.userData.health})),
+  rocks:harvestableRocks.map(r=>({active:!!r.userData.active,health:r.userData.health})),
+  structures:villageStructures.map(v=>({type:v.type,x:v.position.x,y:v.position.y,z:v.position.z,rotation:(villageStructures.find(s=>s===v),0)})),
+  crops:farmPlots.map(p=>p.userData.crop?{plantedAt:p.userData.crop.userData.plantedAt,ripe:!!p.userData.crop.userData.ripe}:null),
+  animals:domesticAnimals.map(a=>({type:a.userData.type,tamed:!!a.userData.tamed,x:a.position.x,z:a.position.z,productTimer:a.userData.productTimer,productReady:!!a.userData.productReady,phase:a.userData.phase})),
+  villageFounded:!!villageCenterPosition
+ };
+}
+function saveGame(showFeedback=false){
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(buildSaveData()));
+  lastSaveAt=Date.now();
+  const status=document.querySelector('#saveStatus');
+  if(status)status.textContent='Progresso salvo neste aparelho · '+new Date(lastSaveAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  if(showFeedback)showMessage('Jogo salvo neste aparelho!');
+  return true;
+ }catch(error){
+  if(showFeedback)showMessage('Não foi possível salvar. Verifique o espaço disponível no navegador.');
+  return false;
+ }
+}
+function loadGame(){
+ let data;
+ try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;data=JSON.parse(raw);if(!data||data.version!==1)return false;}catch(error){return false}
+ if(data.player){
+  playerPos.set(Number(data.player.x)||0,Number(data.player.y)||0,Number(data.player.z)||0);
+  yaw=Number(data.player.yaw)||0;pitch=Number(data.player.pitch)||-.12;firstPerson=!!data.player.firstPerson;
+  camera=firstPerson?perspectiveCamera:isometricCamera;
+ }
+ if(Array.isArray(data.inventory))for(let i=0;i<inventory.length;i++){const slot=data.inventory[i];inventory[i]=slot&&resourceDefinitions[slot.type]?{type:slot.type,count:Math.max(1,Math.min(20,Number(slot.count)||1))}:null}
+ if(Array.isArray(data.resources))resourceNodes.forEach((n,i)=>{if(data.resources[i]===false){n.userData.active=false;n.visible=false}});
+ if(Array.isArray(data.trees))harvestableTrees.forEach((t,i)=>{const v=data.trees[i];if(v){t.userData.health=Math.max(0,Math.min(t.userData.maxHealth,Number(v.health)||0));if(!v.active){t.userData.active=false;t.visible=false}}});
+ if(Array.isArray(data.rocks))harvestableRocks.forEach((r,i)=>{const v=data.rocks[i];if(v){r.userData.health=Math.max(0,Math.min(r.userData.maxHealth,Number(v.health)||0));if(!v.active){r.userData.active=false;r.visible=false}}});
+ farmElapsedTime=Math.max(0,Number(data.farmElapsedTime)||0);
+ if(Array.isArray(data.structures))for(const saved of data.structures){
+  if(!saved||!buildingRecipes.some(r=>r.id===saved.type))continue;
+  const structure=makeStructure(saved.type);structure.position.set(Number(saved.x)||0,Number(saved.y)||0,Number(saved.z)||0);structure.rotation.y=Number(saved.rotation)||0;scene.add(structure);
+  if(saved.type==='floor')placedFoundations.push(structure.position.clone());
+  if(saved.type==='farm_plot')farmPlots.push(structure);
+  villageStructures.push({type:saved.type,position:structure.position.clone()});
+ }
+ if(Array.isArray(data.crops))farmPlots.forEach((plot,i)=>{const cropData=data.crops[i];if(!cropData)return;const crop=makeCropVisual();crop.position.y=.24;crop.userData.plantedAt=Math.max(0,Number(cropData.plantedAt)||0);crop.userData.ripe=!!cropData.ripe;const progress=Math.min(1,(farmElapsedTime-crop.userData.plantedAt)/CROP_GROWTH_SECONDS);crop.scale.setScalar(.18+progress*.82);if(crop.userData.ripe||progress>=1){crop.userData.ripe=true;crop.traverse(o=>{if(o.userData.fruit)o.visible=true})}plot.add(crop);plot.userData.crop=crop});
+ if(Array.isArray(data.animals))domesticAnimals.forEach((animal,i)=>{const saved=data.animals[i];if(!saved)return;animal.position.set(Number(saved.x)||0,0,Number(saved.z)||0);animal.userData.tamed=!!saved.tamed;animal.userData.productTimer=Math.max(0,Number(saved.productTimer)||0);animal.userData.productReady=!!saved.productReady;animal.userData.phase=Number(saved.phase)||0});
+ if(data.villageFounded){const center=villageStructures.find(v=>v.type==='village_center');if(center)foundVillage(center.position)}
+ player.position.copy(playerPos);
+ return true;
+}
+function startNewGame(){
+ if(!confirm('Começar um novo jogo? Todo o progresso salvo neste aparelho será apagado.'))return;
+ try{localStorage.removeItem(SAVE_KEY)}catch(error){}
+ location.reload();
+}
+
+
+const restoredSave=loadGame();
+if(restoredSave)showMessage('Progresso anterior restaurado!');
+const clock=new THREE.Clock();let walkPhase=0;let animBlend=0;let autosaveElapsed=0;
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);autosaveElapsed+=dt;if(autosaveElapsed>=10){autosaveElapsed=0;saveGame(false)}if(gamePaused){renderer.render(scene,camera);return}farmElapsedTime+=dt;
  
  let ix=move.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
  let iy=move.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
