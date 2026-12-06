@@ -1,3 +1,9 @@
+## 06/12/2026 — Refinamento visual do sobrevivente
+- Suavizadas as formas do tronco, ombros, cabeça, braços e pernas com geometrias arredondadas de maior resolução.
+- Substituídos vários acessórios retangulares por volumes curvos; mochila, bolsos, cinto e botas receberam silhuetas mais orgânicas.
+- Reforçados os detalhes do rosto com olhos, sobrancelhas e barba curta.
+- Alteração publicada para teste no Chrome Android; aguardando avaliação do usuário.
+
 ## 06/12/2026 — Revisão da Etapa 2
 - Ajustada a câmera isométrica: reduzido o recuo horizontal de 11,5 para 9,5 e a altura de 11,5 para 7,5, deixando o enquadramento mais baixo e próximo por trás do personagem.
 - Alteração aguardando validação do usuário no Chrome Android.
