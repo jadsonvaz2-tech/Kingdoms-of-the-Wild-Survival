@@ -1,0 +1,39 @@
+name: Extract KayKit Adventurers assets
+
+on:
+  push:
+    paths:
+      - 'KayKit_Adventurers_2.0_FREE.zip'
+      - '.github/workflows/extract-kaykit.yml'
+      - '.github/extract-kaykit-trigger'
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Extract and organize asset pack
+        run: |
+          mkdir -p assets
+          unzip -q KayKit_Adventurers_2.0_FREE.zip -d /tmp/kaykit
+          test -d /tmp/kaykit/KayKit_Adventurers_2.0_FREE
+          rm -rf assets/kaykit-adventurers
+          mv /tmp/kaykit/KayKit_Adventurers_2.0_FREE assets/kaykit-adventurers
+          echo "Extracted files:"
+          find assets/kaykit-adventurers -type f | wc -l
+          echo "GLB character models:"
+          find assets/kaykit-adventurers/Characters/gltf -maxdepth 1 -name '*.glb' -printf '%f\n'
+      - name: Commit extracted assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/kaykit-adventurers
+          if git diff --cached --quiet; then
+            echo "No extracted asset changes."
+          else
+            git commit -m "Extract and organize KayKit Adventurers assets"
+            git push
+          fi
