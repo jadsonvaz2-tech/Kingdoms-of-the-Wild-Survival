@@ -22,7 +22,8 @@ Jogo de sobrevivência medieval em **3D para navegador**, desenvolvido com HTML,
 - Mochila de 12 espaços e coleta de nós de recursos próximos.
 - Fabricação inicial de ferramentas e lança.
 - Construção inicial de piso, parede, fogueira e canteiro.
-- Primeira implementação de agricultura, ainda pendente de validação prática.
+- Agricultura e criação de animais domésticos.
+- Missões, territórios reivindicáveis, três reinos e diplomacia com tributos e alianças.
 
 ## Estado real do projeto
 O roadmap contém 30 etapas. As etapas 1 a 7 foram anteriormente marcadas como aprovadas, mas o projeto entrou agora em uma **revisão técnica completa desde a Etapa 1**. As marcações antigas de aprovação não dispensam nova verificação do funcionamento real. A Etapa 5, por exemplo, ainda não possui corte direto de árvores nem mineração direta das rochas; esses recursos estão pendentes de implementação e teste.
@@ -47,3 +48,7 @@ Implementadas três missões de aldeia com aceitação pelos habitantes, objetiv
 
 ## Etapa 21 — Territórios (aprovada)
 O mundo passa a ter três áreas reivindicáveis ligadas à Gruta do Eco, às Ruínas Esquecidas e à Torre da Sentinela. Após fundar a aldeia, aproxime-se do estandarte de cada região e use INTERAGIR para reivindicá-la, pagando 5 madeiras e 3 pedras. O painel TERRITÓRIOS e o HUD mostram o controle; as reivindicações são persistidas no salvamento local. Implementação publicada no GitHub Pages, testada no Android e aprovada pelo usuário com a confirmação: “Funcionou”.
+
+
+## Estado da Etapa 22 — Reinos
+A versão publicada inclui Valedouro, Reino das Cinzas e Reino da Sentinela, com territórios associados, painel de diplomacia, relações, tributos e alianças persistentes. A implementação aguarda teste no Chrome Android e aprovação do usuário.
