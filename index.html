@@ -496,6 +496,70 @@ function makeLeg(side){
 const legL=makeLeg(-1),legR=makeLeg(1);
 const survivorParts={torsoGroup,headGroup,armL,armR,legL,legR};
 
+// Personagem final: Ranger KayKit (GLB), mantendo o sobrevivente procedural como fallback.
+const proceduralVisual=new THREE.Group();
+proceduralVisual.name='ProceduralSurvivorFallback';
+while(player.children.length)proceduralVisual.attach(player.children[0]);
+player.add(proceduralVisual);
+let rangerModel=null,rangerMixer=null,rangerActions={},activeRangerAction=null;
+let rangerAnimationNames={idle:null,walk:null,run:null};
+async function loadRangerSurvivor(){
+ try{
+  let GLTFLoader;
+  try{({GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'))}
+  catch(primaryError){({GLTFLoader}=await import('https://unpkg.com/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'))}
+  const loader=new GLTFLoader();
+  const modelUrl=new URL('./assets/kaykit-adventurers/Characters/gltf/Ranger.glb',document.baseURI).href;
+  const animationUrl=new URL('./assets/kaykit-adventurers/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb',document.baseURI).href;
+  const gltf=await loader.loadAsync(modelUrl);
+  rangerModel=gltf.scene;
+  rangerModel.name='KayKitRanger';
+  rangerModel.traverse(object=>{if(object.isMesh){object.castShadow=true;object.receiveShadow=true;if(object.material){object.material.side=THREE.FrontSide}}});
+  const bounds=new THREE.Box3().setFromObject(rangerModel);
+  const size=bounds.getSize(new THREE.Vector3());
+  if(!Number.isFinite(size.y)||size.y<.1)throw new Error('Altura do modelo Ranger inválida');
+  const scale=1.82/size.y;
+  rangerModel.scale.setScalar(scale);
+  const center=bounds.getCenter(new THREE.Vector3());
+  rangerModel.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+  rangerModel.rotation.y=Math.PI;
+  player.add(rangerModel);
+  proceduralVisual.visible=false;
+
+  const ownClips=Array.isArray(gltf.animations)?gltf.animations:[];
+  let clips=ownClips;
+  if(!clips.length){
+   try{const animationGltf=await loader.loadAsync(animationUrl);clips=Array.isArray(animationGltf.animations)?animationGltf.animations:[]}
+   catch(animationError){console.warn('Animações KayKit não carregadas; Ranger ficará com pose neutra.',animationError)}
+  }
+  if(clips.length){
+   rangerMixer=new THREE.AnimationMixer(rangerModel);
+   for(const clip of clips){
+    const name=clip.name.toLowerCase();
+    if(/idle|stand|breath/.test(name)&&!rangerAnimationNames.idle)rangerAnimationNames.idle=clip.name;
+    else if(/walk|walking/.test(name)&&!rangerAnimationNames.walk)rangerAnimationNames.walk=clip.name;
+    else if(/run|running|sprint/.test(name)&&!rangerAnimationNames.run)rangerAnimationNames.run=clip.name;
+   }
+   for(const [state,name] of Object.entries(rangerAnimationNames)){
+    if(name){const clip=clips.find(item=>item.name===name);if(clip)rangerActions[state]=rangerMixer.clipAction(clip)}
+   }
+   if(rangerActions.idle){rangerActions.idle.play();activeRangerAction='idle'}
+  }
+  console.info('KayKit Ranger carregado.',{height:size.y,animations:clips.map(clip=>clip.name)});
+ }catch(error){
+  console.warn('Não foi possível carregar o Ranger KayKit; mantendo o sobrevivente procedural.',error);
+  proceduralVisual.visible=true;
+ }
+}
+function updateRangerAnimation(moving,isRunning,dt){
+ if(!rangerMixer)return;
+ const next=moving?(isRunning?'run':'walk'):'idle';
+ const action=rangerActions[next]||rangerActions.idle;
+ if(action&&activeRangerAction!==next){const previous=rangerActions[activeRangerAction];action.reset().fadeIn(.2).play();if(previous)previous.fadeOut(.2);activeRangerAction=next}
+ rangerMixer.update(dt);
+}
+loadRangerSurvivor();
+
 const playerPos=new THREE.Vector3(0,0,0);let yaw=0,pitch=-.12,firstPerson=false,runHeld=false,verticalVelocity=0,onGround=true;camera=isometricCamera;
 // Etapa 5: recursos coletáveis e inventário funcional de 12 espaços.
 const inventory=Array.from({length:12},()=>null);
@@ -1574,6 +1638,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  const strideOpp=onGround&&moving?Math.sin(walkPhase+Math.PI):0;
  const runFactor=isRunning?1.35:1;
  const airborne=!onGround;
+ updateRangerAnimation(moving,isRunning,dt);
  const bounce=onGround&&moving?Math.abs(Math.sin(walkPhase*2))*(isRunning?.075:.045):0;
  torsoGroup.position.y=1.08+bounce+(airborne?-.025:0);
  torsoGroup.rotation.x=THREE.MathUtils.damp(torsoGroup.rotation.x,isRunning?-.15*animBlend:0,8,dt);
