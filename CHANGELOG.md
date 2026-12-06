@@ -1,3 +1,10 @@
+## Etapa 19 — Fauna e ecossistemas (implementação para teste)
+- Adicionadas quatro espécies selvagens em modelos 3D procedurais: veados, javalis, lobos e raposas.
+- Animais circulam em áreas próprias, descansam, veados/javalis/raposas fogem da aproximação do jogador e lobos observam à distância sem iniciar combate (reservado para etapa futura).
+- A aproximação permite registrar avistamentos; o HUD mostra o progresso de descoberta das quatro espécies.
+- Posições dos animais e espécies avistadas são preservadas no salvamento local.
+- Pendente: validação automatizada, publicação e teste no Android; etapa ainda não aprovada.
+
 ## Correção da Etapa 18 — afastamento das ruínas da aldeia
 - Identificada sobreposição entre as ruínas em coordenadas fixas e o local escolhido pelo jogador para fundar a aldeia.
 - Implementado reposicionamento automático das ruínas após a fundação, selecionando uma área distante do Centro da aldeia e dos demais marcos; as construções do jogador não são movidas.
