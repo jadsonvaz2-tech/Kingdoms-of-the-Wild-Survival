@@ -16,7 +16,7 @@ Jogo de sobrevivência medieval em **3D para navegador**, desenvolvido com HTML,
 - PC: WASD/setas para mover, Shift para correr, Espaço para pular, V para alternar perspectiva, E para interagir, I para mochila, C para fabricação e Escape para menu.
 
 ## Sistemas presentes no protótipo
-- Sobrevivente procedural articulado com animações básicas.
+- Sobrevivente procedural articulado, com volumes arredondados refinados, detalhes faciais e animações básicas (revisão visual em teste).
 - Selva 3D com árvores, arbustos, samambaias, capim e rochas.
 - Trilha, clareira, lago, monólito, bússola e coordenadas aproximadas.
 - Mochila de 12 espaços e coleta de nós de recursos próximos.
