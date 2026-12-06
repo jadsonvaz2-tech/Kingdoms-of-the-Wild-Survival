@@ -274,6 +274,14 @@ Critérios desta revisão:
 - [x] Receber aprovação explícita do usuário.
 
 ## Etapa 19 — Fauna e ecossistemas
+
+**Status: implementação publicada para validação; aguardando GitHub Actions e teste no Android.**
+- [x] Adicionar quatro espécies selvagens 3D: veados, javalis, lobos e raposas, distribuídas em áreas afastadas da aldeia inicial.
+- [x] Implementar comportamento autônomo: deslocamento por territórios, descanso, fuga de animais ariscos e observação territorial dos lobos.
+- [x] Adicionar avistamento por proximidade e contador de espécies descobertas no HUD (0/4 a 4/4).
+- [x] Persistir posição dos animais selvagens e espécies já avistadas no salvamento local.
+- [ ] Validar sintaxe, publicação, desempenho e comportamento da fauna no Android.
+- [ ] Receber aprovação explícita do usuário.
 ## Etapa 20 — Missões
 ## Etapa 21 — Territórios
 ## Etapa 22 — Reinos
