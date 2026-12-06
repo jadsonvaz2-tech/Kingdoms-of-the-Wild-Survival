@@ -464,9 +464,23 @@ function makeVillager(name,index,x,z,isMerchant=false){
  group.userData={name,isMerchant,home:new THREE.Vector3(x,0,z),target:new THREE.Vector3(x,0,z),timer:1+index*.7,phase:index*1.8,step:0,dialogue:index,profession:null,workTimer:0,state:'wandering',routineTimer:2+index,socialTimer:0,socialCooldown:0,workSpot:new THREE.Vector3(x,0,z),relationship:0,lastSocialAction:0};
  scene.add(group);if(!isMerchant)villagers.push(group);return group;
 }
+function relocateExplorationSitesFromVillage(){
+ if(!villageCenterPosition)return;
+ const ruins=explorationSites.find(site=>site.id==='ruins');
+ if(!ruins)return;
+ const candidates=[[-72,-72],[72,68],[-74,68],[5,88],[78,-72]];
+ const safe=candidates.filter(([x,z])=>
+  Math.hypot(x+25,z+48)>24&&Math.hypot(x-39,z+57)>24&&
+  explorationSites.filter(site=>site!==ruins).every(site=>Math.hypot(x-site.x,z-site.z)>28)
+ );
+ if(!safe.length)return;
+ safe.sort((a,b)=>Math.hypot(b[0]-villageCenterPosition.x,b[1]-villageCenterPosition.z)-Math.hypot(a[0]-villageCenterPosition.x,a[1]-villageCenterPosition.z));
+ const [x,z]=safe[0];ruins.x=x;ruins.z=z;ruins.group.position.set(x,0,z);ruins.shown=false;
+}
 function foundVillage(position){
  if(villageCenterPosition)return;
  villageCenterPosition=position.clone();
+ relocateExplorationSitesFromVillage();
  makeVillager('Aldeã Lia',0,position.x-3.4,position.z+2.4);
  makeVillager('Aldeão Bento',1,position.x+3.1,position.z+2.8);
  makeVillager('Aldeã Rosa',2,position.x+.2,position.z-4.0);
