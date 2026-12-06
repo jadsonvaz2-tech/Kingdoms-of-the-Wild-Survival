@@ -211,17 +211,17 @@ Critérios desta revisão:
 - [x] Aprovação do usuário.
 
 
-## Etapa 14 — Relações sociais (implementação para teste)
+## Etapa 14 — Relações sociais (concluída e aprovada)
 - [x] Abrir uma tela de relacionamento individual ao interagir com Lia, Bento ou Rosa.
 - [x] Mostrar pontuação de relacionamento de 0 a 100 e faixa de vínculo (Desconhecido, Conhecido, Amizade e Grande amizade).
 - [x] Adicionar ações distintas: conversar, perguntar sobre a aldeia, elogiar o trabalho e presentear com 1 fruta silvestre.
 - [x] Aplicar ganhos de relacionamento por ação e intervalo de 12 segundos para evitar repetição contínua.
 - [x] Persistir a pontuação de relacionamento no salvamento local.
-- [ ] Testar no Android as conversas, pontuação, presente, consumo da fruta e restauração após recarregar.
-- [ ] Receber aprovação explícita do usuário.
+- [x] Corrigir a rotina dos habitantes para alternar entre trabalho, descanso e caminhada, retomando o destino após interações sociais.
+- [x] Testar no Android as relações sociais e a correção de movimentação — usuário confirmou: “Tudo certo”.
+- [x] Receber aprovação explícita do usuário.
 
-**Status: Etapa 14 implementada para teste; não aprovada.**
-- Correção de rotina: ciclos de trabalho, descanso e caminhada agora alternam com destinos explícitos; ao terminar uma interação social, o habitante retoma o estado anterior sem perder o destino. Aguardando novo teste Android.
+**Status: Etapa 14 concluída e aprovada pelo usuário após teste no Android. Próxima etapa: Etapa 15 — Administração da aldeia; iniciar somente quando o usuário disser “Continua”.**
 
 
 ## Etapa 14 — Relações sociais
