@@ -1,3 +1,11 @@
+## Etapa 4 — refinamento visual naturalista (primeira entrega para teste)
+- Inspecionados novamente `index.html`, `ROADMAP.md`, `CHANGELOG.md`, Game Design e arquitetura antes das alterações.
+- Adicionadas texturas procedurais leves ao chão da floresta e à trilha, com ruído de cor e pequenos detalhes orgânicos gerados localmente; não dependem de downloads externos.
+- Mantidos o traçado, a largura de 2,15 m e as coordenadas da trilha, clareira, lago e monólito.
+- Adicionada textura de água com ondulação visual lenta por deslocamento de UV, sem simulação física ou reflexos em tempo real.
+- Não foram alteradas árvores, arbustos, samambaias, pedras, pontos de interesse, controles, posição da vila ou salvamento.
+- Pendente: validar aparência e desempenho no Chrome Android; a Etapa 4 não está aprovada até o teste do usuário.
+
 ## Revisão da interface — barra superior e inventário de equipamento
 - Removido o título visual do jogo da tela e substituídos os botões textuais por uma barra superior de ícones: inventário, fabricação, construção, gerenciamento, missões, mapa e menu.
 - O inventário mantém os 12 espaços e apresenta uma prévia 3D do Ranger com cinco espaços visuais de equipamento: cabeça, tronco, braços, pernas e pés.
