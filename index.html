@@ -229,9 +229,32 @@ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-per
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xd8e6cf,0x28321d,1.8));
 const sun=new THREE.DirectionalLight(0xffe6bd,2.15);sun.position.set(-18,28,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
-const groundMat=new THREE.MeshStandardMaterial({color:0x465238,roughness:1});
+const groundMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500,1,1),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;scene.add(ground);
 let seed=93217;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+// Texturas procedurais pequenas: dão variação orgânica sem baixar arquivos ou usar shaders pesados.
+function makeSurfaceTexture(base,variation,details=180){
+ const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;
+ const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(256,256);
+ for(let i=0;i<pixels.data.length;i+=4){
+  const n=(rnd()-.5)*variation,cloud=(rnd()-.5)*variation*.45;
+  pixels.data[i]=Math.max(0,Math.min(255,base[0]+n+cloud));
+  pixels.data[i+1]=Math.max(0,Math.min(255,base[1]+n+cloud));
+  pixels.data[i+2]=Math.max(0,Math.min(255,base[2]+n*.7));
+  pixels.data[i+3]=255;
+ }
+ ctx.putImageData(pixels,0,0);
+ for(let i=0;i<details;i++){
+  const x=rnd()*256,y=rnd()*256,len=1+rnd()*7;
+  ctx.fillStyle=rnd()>.5?'rgba(34,43,25,.22)':'rgba(174,151,100,.18)';
+  ctx.beginPath();ctx.ellipse(x,y,len,len*.35,rnd()*Math.PI,0,Math.PI*2);ctx.fill();
+ }
+ const texture=new THREE.CanvasTexture(canvas);texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;
+ texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ return texture;
+}
+const groundTexture=makeSurfaceTexture([72,82,52],42,520);
+groundTexture.repeat.set(48,48);groundMat.map=groundTexture;groundMat.needsUpdate=true;
 const trunkMat=new THREE.MeshStandardMaterial({color:0x493522,roughness:1}), bark2=new THREE.MeshStandardMaterial({color:0x60452b,roughness:1});
 const leafMats=[0x29452b,0x365b32,0x456b3c,0x263f29,0x527444].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
 const bushMat=[0x31532c,0x456638,0x29472c].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
@@ -304,19 +327,21 @@ for(let i=0;i<75;i++){
 }
 
 // Etapa 4: trilha explorável, clareira, lago e marco visual para orientação.
-const trailMat=new THREE.MeshStandardMaterial({color:0x756447,roughness:1,side:THREE.DoubleSide});
+const trailTexture=makeSurfaceTexture([112,83,48],48,900);
+const trailMat=new THREE.MeshStandardMaterial({color:0xffffff,map:trailTexture,roughness:1,side:THREE.DoubleSide});
 const trailCurve=new THREE.CatmullRomCurve3([
  new THREE.Vector3(0,.012,0),new THREE.Vector3(-5,.012,-9),new THREE.Vector3(-13,.012,-17),
  new THREE.Vector3(-18,.012,-28),new THREE.Vector3(-26,.012,-36),new THREE.Vector3(-31,.012,-48)
 ]);
 function makeTrail(curve,width){
- const pts=curve.getPoints(100),verts=[],indices=[];
+ const pts=curve.getPoints(100),verts=[],uvs=[],indices=[],totalLength=curve.getLength();
  for(let i=0;i<pts.length;i++){
   const tangent=curve.getTangent(i/(pts.length-1));const side=new THREE.Vector3(-tangent.z,0,tangent.x).normalize().multiplyScalar(width/2);
-  const p=pts[i];verts.push(p.x+side.x,p.y,p.z+side.z,p.x-side.x,p.y,p.z-side.z);
+  const p=pts[i],u=(i/(pts.length-1))*totalLength/4.5;verts.push(p.x+side.x,p.y,p.z+side.z,p.x-side.x,p.y,p.z-side.z);
+  uvs.push(u,1,u,0);
   if(i<pts.length-1){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2)}
  }
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(indices);geo.computeVertexNormals();
  const mesh=new THREE.Mesh(geo,trailMat);mesh.position.y=.012;scene.add(mesh);
 }
 makeTrail(trailCurve,2.15);
@@ -324,7 +349,10 @@ makeTrail(trailCurve,2.15);
 const clearing=new THREE.Mesh(new THREE.CircleGeometry(10,40),new THREE.MeshStandardMaterial({color:0x596344,roughness:1}));
 clearing.rotation.x=-Math.PI/2;clearing.position.set(-31,.002,-48);scene.add(clearing);
 // Lago raso como marco geográfico distante.
-const lake=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshStandardMaterial({color:0x426f70,roughness:.28,metalness:.08,transparent:true,opacity:.88}));
+const waterTexture=makeSurfaceTexture([48,105,111],24,220);
+waterTexture.repeat.set(2,2);
+const waterMat=new THREE.MeshStandardMaterial({color:0xffffff,map:waterTexture,bumpMap:waterTexture,bumpScale:.035,roughness:.32,metalness:.04,transparent:true,opacity:.94});
+const lake=new THREE.Mesh(new THREE.CircleGeometry(9,48),waterMat);
 lake.rotation.x=-Math.PI/2;lake.position.set(39,.025,-57);scene.add(lake);
 const shoreMat=new THREE.MeshStandardMaterial({color:0x77745a,roughness:1});
 const shore=new THREE.Mesh(new THREE.RingGeometry(9.1,10.2,48),shoreMat);shore.rotation.x=-Math.PI/2;shore.position.set(39,.018,-57);scene.add(shore);
@@ -1822,6 +1850,9 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  if(firstPerson){const lookDistance=12;lookTarget.set(eye.x-Math.sin(yaw)*lookDistance*Math.cos(pitch),eye.y+.12+Math.sin(pitch)*lookDistance,eye.z-Math.cos(yaw)*lookDistance*Math.cos(pitch));}
  else{lookTarget.set(playerPos.x,playerPos.y+1.05,playerPos.z);}
  camera.lookAt(lookTarget);
+ // Movimento discreto da textura da água: ondulação visual leve, sem simulação física pesada.
+ waterTexture.offset.x=(waterTexture.offset.x+dt*.0025)%1;
+ waterTexture.offset.y=(waterTexture.offset.y+dt*.0012)%1;
  renderer.render(scene,camera);
 }
 animate();
