@@ -1,3 +1,8 @@
+## Revisão da Etapa 3 — HUD compacto
+- Substituídos os rótulos escritos de vida, fome, sede e energia por símbolos visuais (coração, comida, gota d'água e raio).
+- Reduzida a largura, o espaçamento e a altura das barras para ocupar menos espaço na tela, preservando os valores numéricos e as barras.
+- Alteração publicada para teste visual no Chrome Android; aguardando confirmação do usuário.
+
 ## 06/12/2026 — Refinamento visual do sobrevivente
 - Suavizadas as formas do tronco, ombros, cabeça, braços e pernas com geometrias arredondadas de maior resolução.
 - Substituídos vários acessórios retangulares por volumes curvos; mochila, bolsos, cinto e botas receberam silhuetas mais orgânicas.
