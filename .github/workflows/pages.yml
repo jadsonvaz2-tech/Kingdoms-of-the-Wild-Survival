@@ -1,4 +1,5 @@
 name: Deploy 3D browser game to GitHub Pages
+# Novo deploy limpo após duplicidade de artefatos em uma tentativa repetida.
 
 on:
   push:
