@@ -75,7 +75,7 @@ Critérios desta revisão:
 - [x] Reorganizar o inventário com 12 espaços, prévia 3D do Ranger e cinco posições visuais de equipamento (cabeça, tronco, braços, pernas e pés).
 - [x] Separar fabricação manual de itens e catálogo de estruturas/construções; reunir administração da aldeia e vilas no painel de gerenciamento.
 - [x] Criar mapa esquemático com posição do jogador, pontos de exploração, territórios e vilas independentes.
-- [ ] Validar a nova barra, prévia 3D, painéis e mapa no Chrome Android; slots de equipamento ainda são visuais, sem equipar/retirar itens.
+- [x] Validar a nova barra, prévia 3D, painéis e mapa no Chrome Android — usuário confirmou: “Td certo”. Os slots de equipamento continuam visuais, sem equipar/retirar itens; a lógica será tratada em etapa própria.
 - [x] Revisar HUD, mochila de 12 espaços, menu, pausa e acesso às telas de fabricação/construção/agricultura no código.
 - [x] Corrigir a rolagem por toque nos painéis em telas Android, preservando o bloqueio de gestos na área do jogo e nos controles.
 - [x] Testar no Android a abertura/fechamento da mochila e do menu, a rolagem dos painéis e a pausa/retomada sem movimento residual — usuário confirmou: “Td certo”.
@@ -84,8 +84,8 @@ Critérios desta revisão:
 - [x] Implementar desgaste gradual de fome e sede, consumo de energia ao correr e recuperação ao descansar.
 - [x] Fazer a vida diminuir quando fome ou sede chegam a zero.
 - [x] Fazer os ícones piscarem em 5% ou menos e salvar/restaurar os valores.
-- [ ] Testar no Android o preenchimento, desgaste, recuperação, alerta crítico e persistência do salvamento.
-- [ ] Revisar o HUD: usar símbolos no lugar dos rótulos e reduzir seu tamanho; implementação publicada aguardando teste visual no Android.
+- [x] Testar no Android o preenchimento, desgaste, recuperação, alerta crítico e persistência do salvamento — usuário confirmou: “Td certo”.
+- [x] Revisar o HUD: usar símbolos no lugar dos rótulos, organizar os indicadores na vertical e reduzir o tamanho; usuário confirmou o resultado no Android.
 - [x] Criar mochila/inventário inicial com 12 espaços visuais vazios.
 - [x] Criar menu adaptável com instruções de controle e botão para retomar.
 - [x] Adicionar atalhos de teclado para mochila (I) e menu (Escape).
@@ -95,7 +95,7 @@ Critérios desta revisão:
 - [x] Validar legibilidade, abertura/fechamento e interação do HUD, inventário e menus no Chrome Android e desktop — teste real informado como aprovado pelo usuário.
 - [ ] Integrar os indicadores a sistemas reais de sobrevivência e itens quando as etapas de mecânicas correspondentes forem desenvolvidas.
 
-**Status: Etapa 3 em revisão. O HUD dinâmico e as necessidades básicas foram implementados; aguardam teste do usuário no Android.**
+**Status: Etapa 3 concluída e aprovada pelo usuário após teste no Chrome Android (“Td certo”). Os espaços de equipamento permanecem apenas visuais; equipar/retirar itens fica reservado para implementação futura.**
 
 ## Etapa 4 — Selva, mundo aberto e exploração
 - [x] Auditar a distribuição de árvores, arbustos, capim e samambaias e a posição da trilha, clareira, lago e monólito.
