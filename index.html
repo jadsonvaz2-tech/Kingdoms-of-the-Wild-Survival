@@ -13,8 +13,12 @@
 <title>Kingdoms of the Wild – Survival</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17251a;font-family:system-ui,-apple-system,Segoe UI,sans-serif;user-select:none}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
-#brand{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:8px 13px;border:1px solid #e7e2c555;border-radius:12px;background:#101b16df;color:#f1ecd9;font-size:clamp(10px,2.6vw,12px);letter-spacing:.12em;font-weight:800;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 4px 18px #0004}
-#status{position:fixed;top:max(48px,calc(env(safe-area-inset-top) + 38px));left:50%;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:5px 10px;border-radius:9px;background:#101b16b8;color:#e9e5d4;font-size:10px;letter-spacing:.06em;text-align:center;white-space:nowrap;pointer-events:none}
+#gameToolbar{position:fixed;z-index:12;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 20px));display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #e8e2c777;border-radius:14px;background:#101b16e8;box-shadow:0 4px 16px #0006}
+.toolbarButton{height:39px;min-width:0;border:1px solid #e8e2c744;border-radius:9px;background:#ffffff0b;color:#f1ecd9;font-size:21px;line-height:1;display:grid;place-items:center;touch-action:manipulation}
+.toolbarButton:active,.toolbarButton.active{background:#87945c;color:#142015}
+.toolbarButton span{font-size:8px;position:absolute;opacity:0}
+.toolbarButton:focus-visible{outline:2px solid #d9c58a;outline-offset:2px}
+#status{position:fixed;top:max(58px,calc(env(safe-area-inset-top) + 50px));left:50%;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:5px 10px;border-radius:9px;background:#101b16b8;color:#e9e5d4;font-size:10px;letter-spacing:.06em;text-align:center;white-space:nowrap;pointer-events:none}
 #joystick{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;border:2px solid #e9e5c76b;background:#101b166e;box-shadow:inset 0 0 24px #0005;touch-action:none}
 #stick{position:absolute;width:56px;height:56px;left:35px;top:35px;border-radius:50%;background:linear-gradient(145deg,#e4dfc9e8,#8f9b78e8);border:2px solid #fff9;box-shadow:0 4px 14px #0008;pointer-events:none}
 #lookHint{position:fixed;right:20px;bottom:35px;color:#f1ecd9a8;font-size:10px;letter-spacing:.06em;pointer-events:none;text-shadow:0 1px 4px #000}
@@ -23,38 +27,49 @@
 .action:active,.action.active{background:#87945c;color:#142015}
 #mode{position:fixed;right:14px;top:max(82px,calc(env(safe-area-inset-top) + 72px))}
 #message{position:fixed;left:50%;top:18%;transform:translateX(-50%);padding:9px 14px;background:#101b16c9;border:1px solid #e8e2c744;border-radius:10px;color:#f1ecd9;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
-#survivalHud{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(82px,calc(env(safe-area-inset-top) + 74px));width:min(190px,46vw);padding:10px 11px;border:1px solid #e8e2c755;border-radius:12px;background:#101b16c9;color:#f1ecd9;box-shadow:0 4px 16px #0005;pointer-events:none}
+#survivalHud{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(92px,calc(env(safe-area-inset-top) + 84px));width:min(190px,46vw);padding:10px 11px;border:1px solid #e8e2c755;border-radius:12px;background:#101b16c9;color:#f1ecd9;box-shadow:0 4px 16px #0005;pointer-events:none}
 .statLine{display:grid;grid-template-columns:54px 1fr 27px;align-items:center;gap:6px;margin:5px 0;font-size:9px;letter-spacing:.04em}
 .statTrack{height:7px;border-radius:8px;background:#ffffff25;overflow:hidden}.statFill{height:100%;width:100%;border-radius:8px;background:#91a86b}
 .statLine:nth-child(3) .statFill{background:#c59a55}.statLine:nth-child(4) .statFill{background:#6fa9c0}.statLine:nth-child(5) .statFill{background:#d4b45e}
-#topActions{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;gap:7px}
-.topAction{height:38px;padding:0 12px;border:1px solid #e8e2c777;border-radius:11px;background:#101b16dc;color:#f1ecd9;font-size:10px;font-weight:800;letter-spacing:.05em;box-shadow:0 3px 12px #0005}
-#mode{top:max(58px,calc(env(safe-area-inset-top) + 48px))}
+#mode{top:max(60px,calc(env(safe-area-inset-top) + 52px))}
 #panelShade{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:#07100bd9;z-index:20;touch-action:pan-y;overscroll-behavior:contain}
 #panelShade.open{display:flex}
 #gamePanel{width:min(520px,100%);max-height:min(82vh,680px);overflow:auto;touch-action:pan-y;overscroll-behavior:contain;padding:18px;border:1px solid #d9d0a866;border-radius:18px;background:linear-gradient(160deg,#293b2b,#111b15);color:#f1ecd9;box-shadow:0 18px 60px #0009}
 #panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 #panelTitle{font-size:17px;font-weight:850;letter-spacing:.08em}
 #closePanel{width:36px;height:36px;border:1px solid #e8e2c766;border-radius:10px;background:#ffffff12;color:#fff;font-size:20px}
-#inventoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#inventoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#inventoryLayout{display:grid;grid-template-columns:1fr 118px 1fr;gap:7px;align-items:center;margin:8px 0 12px}
+#inventoryGear{display:grid;grid-template-columns:1fr;gap:6px}
+.gearSlot{min-height:48px;border:1px solid #d9d0a866;border-radius:9px;background:#0b130e99;color:#d7ddc9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;text-align:center}
+.gearSlot .gearIcon{font-size:19px}
+#rangerPreview{height:220px;min-width:0;border:1px solid #d9d0a855;border-radius:12px;background:radial-gradient(ellipse at 50% 42%,#536548,#17251a 76%);overflow:hidden}
+#rangerPreview canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+#inventoryGrid .inventorySlot{min-height:62px;aspect-ratio:auto}
+#mapCanvas{position:relative;width:100%;aspect-ratio:1/1;max-height:55vh;border:1px solid #d9d0a866;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at center,#506746 0%,#30452e 55%,#1b2a1e 100%)}
+.mapGrid{position:absolute;inset:0;background-image:linear-gradient(#d8dfbd18 1px,transparent 1px),linear-gradient(90deg,#d8dfbd18 1px,transparent 1px);background-size:10% 10%}
+.mapMarker{position:absolute;transform:translate(-50%,-50%);font-size:17px;filter:drop-shadow(0 2px 3px #000);white-space:nowrap}
+.mapMarker small{display:block;font-size:8px;color:#fff;background:#101b16d9;border-radius:4px;padding:2px 3px}
+.mapLegend{display:flex;flex-wrap:wrap;gap:8px;font-size:10px;color:#d7ddc9;margin-top:9px}
+@media(max-width:390px){#inventoryLayout{grid-template-columns:1fr 96px 1fr;gap:5px}#rangerPreview{height:190px}.gearSlot{min-height:43px;font-size:8px}#inventoryGrid{gap:5px}#inventoryGrid .inventorySlot{min-height:54px;font-size:9px}}
 .inventorySlot{aspect-ratio:1;border:1px solid #d9d0a84a;border-radius:10px;background:#0b130e99;display:flex;align-items:center;justify-content:center;color:#d7d0b080;font-size:10px;text-align:center;padding:5px}
 .panelNote{font-size:12px;line-height:1.55;color:#d7ddc9;margin:10px 0}
 .panelButton{width:100%;min-height:42px;margin-top:10px;border:1px solid #d9d0a866;border-radius:11px;background:#788b56;color:#10190f;font-weight:800}
 .menuKey{display:inline-block;padding:2px 6px;border:1px solid #d9d0a866;border-radius:5px;background:#ffffff12;color:#fff}
 @media(max-width:390px){#survivalHud{top:max(88px,calc(env(safe-area-inset-top) + 80px));width:154px;padding:8px}.statLine{grid-template-columns:46px 1fr 24px;font-size:8px;gap:4px}#topActions{gap:5px}.topAction{padding:0 9px;font-size:9px}#mode{top:max(58px,calc(env(safe-area-inset-top) + 48px))}}
 @media(max-width:520px){
- #brand{left:12px;transform:none;top:max(12px,env(safe-area-inset-top));max-width:calc(100vw - 210px);overflow:hidden;text-overflow:ellipsis}
- #topActions{right:10px;gap:5px}
- #status{top:max(52px,calc(env(safe-area-inset-top) + 44px));max-width:calc(100vw - 24px);white-space:normal;line-height:1.25}
+ #gameToolbar{width:calc(100vw - 16px);gap:3px;padding:4px}
+ .toolbarButton{height:37px;font-size:19px}
+ #status{top:max(55px,calc(env(safe-area-inset-top) + 47px));max-width:calc(100vw - 24px);white-space:normal;line-height:1.25}
  #survivalHud{top:max(94px,calc(env(safe-area-inset-top) + 86px))}
 }
 @media(max-width:360px){
- #brand{font-size:9px;letter-spacing:.07em;padding:7px 9px;max-width:calc(100vw - 198px)}
- .topAction{height:36px;padding:0 8px;font-size:8px}
+ #gameToolbar{gap:2px}
+ .toolbarButton{height:35px;font-size:18px}
  #survivalHud{width:145px}
 }
 
-@media(min-width:800px){#survivalHud{top:76px;width:205px}#topActions{top:14px}}
+@media(min-width:800px){#survivalHud{top:100px;width:205px}}
 
 @media(max-width:390px){.action{height:45px;padding:0 11px;font-size:10px}#joystick{width:118px;height:118px}#stick{width:52px;height:52px;left:31px;top:31px}#lookHint{right:12px;bottom:22px;font-size:9px}#mode{top:max(78px,calc(env(safe-area-inset-top) + 68px))}}
 @media(min-width:800px){#joystick{opacity:.75}#lookHint{right:24px;bottom:18px}}
@@ -79,7 +94,7 @@
 
 #buildRecipes{display:grid;gap:9px}.buildRecipe{padding:11px;border:1px solid #d9d0a866;border-radius:12px;background:#0b130e99}.buildRecipe b{display:block;color:#f1ecd9;font-size:13px}.buildRecipe p{margin:5px 0;color:#d2d9c6;font-size:11px}.buildRecipe button{width:100%;min-height:38px;border:1px solid #d9d0a866;border-radius:9px;background:#788b56;color:#10190f;font-weight:850}.buildRecipe button:disabled{opacity:.4}#buildHint{position:fixed;left:50%;top:calc(max(35%,env(safe-area-inset-top) + 140px));transform:translateX(-50%);padding:9px 13px;background:#101b16ed;border:1px solid #e8e2c777;border-radius:10px;color:#f1ecd9;font-size:11px;display:none;z-index:5;text-align:center;pointer-events:none}
 
-#buildHint{pointer-events:auto;display:none;align-items:center;gap:10px;max-width:calc(100vw - 28px);white-space:nowrap}#buildHintText{font-size:11px;color:#f1ecd9}#cancelBuildBtn{min-height:38px;padding:0 14px;border:1px solid #e8e2c777;border-radius:9px;background:#9b5545;color:#fff;font-weight:850;font-size:11px;touch-action:manipulation}body.building-mode #brand,body.building-mode #status,body.building-mode #survivalHud,body.building-mode #topActions,body.building-mode #mode,body.building-mode #actions,body.building-mode #lookHint,body.building-mode #exploreHud,body.building-mode #landmarkHint,body.building-mode #resourcePrompt{display:none!important}body.building-mode #buildHint{display:flex!important;top:auto;bottom:max(18px,env(safe-area-inset-bottom));z-index:30}\n #startupError{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:#101b16;color:#f1ecd9;text-align:center;font-family:system-ui,sans-serif}
+#buildHint{pointer-events:auto;display:none;align-items:center;gap:10px;max-width:calc(100vw - 28px);white-space:nowrap}#buildHintText{font-size:11px;color:#f1ecd9}#cancelBuildBtn{min-height:38px;padding:0 14px;border:1px solid #e8e2c777;border-radius:9px;background:#9b5545;color:#fff;font-weight:850;font-size:11px;touch-action:manipulation}body.building-mode #gameToolbar,body.building-mode #status,body.building-mode #survivalHud,body.building-mode #mode,body.building-mode #actions,body.building-mode #lookHint,body.building-mode #exploreHud,body.building-mode #landmarkHint,body.building-mode #resourcePrompt{display:none!important}body.building-mode #buildHint{display:flex!important;top:auto;bottom:max(18px,env(safe-area-inset-bottom));z-index:30}\n #startupError{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:#101b16;color:#f1ecd9;text-align:center;font-family:system-ui,sans-serif}
 #startupError.visible{display:flex}
  #characterLoading{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:radial-gradient(ellipse at center,#293b2b 0%,#101b16 72%);color:#f1ecd9;text-align:center;font-family:system-ui,sans-serif;transition:opacity .25s ease,visibility .25s ease}
  #characterLoading.hidden{opacity:0;visibility:hidden;pointer-events:none}
@@ -110,7 +125,15 @@
 <div id="startupError" role="alert" aria-live="assertive"><div id="startupErrorCard"><h1>Não foi possível iniciar o jogo</h1><p id="startupErrorText">O jogo encontrou um problema ao carregar os recursos gráficos. Verifique sua conexão com a internet e tente novamente.</p><button id="startupRetry" type="button">TENTAR NOVAMENTE</button></div></div>
 <div id="characterLoading" role="status" aria-live="polite"><div class="loadingSpinner" aria-hidden="true"></div><strong>CARREGANDO PERSONAGEM…</strong><span>Preparando o Ranger e suas animações</span></div>
 
-<div id="brand">KINGDOMS OF THE WILD · 3D</div>
+<nav id="gameToolbar" aria-label="Painéis do jogo">
+ <button class="toolbarButton" data-open-panel="inventory" title="Inventário" aria-label="Inventário">🎒</button>
+ <button class="toolbarButton" data-open-panel="crafting" title="Fabricação" aria-label="Fabricação">⚒️</button>
+ <button class="toolbarButton" data-open-panel="building" title="Construção" aria-label="Construção">🏗️</button>
+ <button class="toolbarButton" data-open-panel="management" title="Gerenciamento" aria-label="Gerenciamento">🏰</button>
+ <button class="toolbarButton" data-open-panel="missions" title="Missões" aria-label="Missões">📜</button>
+ <button class="toolbarButton" data-open-panel="map" title="Mapa" aria-label="Mapa">🗺️</button>
+ <button class="toolbarButton" data-open-panel="menu" title="Menu" aria-label="Menu">☰</button>
+</nav>
 <div id="status">SELVA PROFUNDA · SOBREVIVÊNCIA</div>
 <div id="survivalHud" aria-label="Indicadores de sobrevivência">
  <div class="statLine" data-stat="health" role="img" aria-label="Vida"><span class="statIcon"><span class="iconBase">❤️</span><span class="iconFill">❤️</span></span></div>
@@ -118,7 +141,6 @@
  <div class="statLine" data-stat="thirst" role="img" aria-label="Sede"><span class="statIcon"><span class="iconBase">💧</span><span class="iconFill">💧</span></span></div>
  <div class="statLine" data-stat="energy" role="img" aria-label="Energia"><span class="statIcon"><span class="iconBase">⚡</span><span class="iconFill">⚡</span></span></div>
 </div>
-<div id="topActions"><button id="inventoryBtn" class="topAction">MOCHILA · I</button><button id="buildBtn" class="topAction">CONSTRUIR</button><button id="menuBtn" class="topAction">MENU · Esc</button></div>
 <div id="panelShade" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
  <section id="gamePanel"><div id="panelHead"><div id="panelTitle">MOCHILA</div><button id="closePanel" aria-label="Fechar">×</button></div><div id="panelBody"></div></section>
 </div>
@@ -584,6 +606,7 @@ async function loadRangerSurvivor(){
    if(rangerActions.idle){rangerActions.idle.play();activeRangerAction='idle'}
   }
   console.info('KayKit Ranger carregado.',{height:size.y,animations:clips.map(clip=>clip.name)});
+  if(panelMode==='inventory'&&panelShade.classList.contains('open'))requestAnimationFrame(drawRangerPreview);
  }catch(error){
   console.warn('Não foi possível carregar o Ranger KayKit; mantendo o sobrevivente procedural.',error);
   proceduralVisual.visible=true;
@@ -866,6 +889,20 @@ function updateIndependentSettlements(dt){
    resident.position.y=Math.abs(Math.sin(d.phase*3.4))*(dist>.2?.025:.008);
   }
  }
+}
+function renderManagement(){
+ panelTitle.textContent='GERENCIAMENTO';
+ panelBody.innerHTML='<p class="panelNote">Administre sua aldeia, os habitantes, os estoques comunitários e as comunidades independentes.</p><button class="panelButton" id="openVillage">DESENVOLVIMENTO DA ALDEIA</button><button class="panelButton" id="openVillageAdmin">ESTOQUE E TESOURARIA</button><button class="panelButton" id="openSettlements">7 VILAS INDEPENDENTES</button><button class="panelButton" id="openTerritories">TERRITÓRIOS</button><button class="panelButton" id="openKingdoms">REINOS E DIPLOMACIA</button>';
+}
+function renderWorldMap(){
+ panelTitle.textContent='MAPA DO MUNDO';
+ const min=-140,max=140,xy=(v)=>Math.max(3,Math.min(97,(v-min)/(max-min)*100));
+ const markers=[];
+ markers.push('<div class="mapMarker" style="left:'+xy(playerPos.x)+'%;top:'+xy(playerPos.z)+'%">🧍<small>Você</small></div>');
+ explorationSites.forEach(site=>markers.push('<div class="mapMarker" style="left:'+xy(site.x)+'%;top:'+xy(site.z)+'%">📍<small>'+site.name+'</small></div>'));
+ settlementDefinitions.forEach(v=>markers.push('<div class="mapMarker" style="left:'+xy(v.x)+'%;top:'+xy(v.z)+'%">🏘️<small>'+v.name+'</small></div>'));
+ territoryDefinitions.forEach(t=>markers.push('<div class="mapMarker" style="left:'+xy(t.x+t.flagX)+'%;top:'+xy(t.z+t.flagZ)+'%">🚩<small>'+t.name+'</small></div>'));
+ panelBody.innerHTML='<p class="panelNote">Mapa esquemático do mundo conhecido. O marcador do personagem mostra sua posição atual; os símbolos identificam locais de exploração, territórios e vilas.</p><div id="mapCanvas"><div class="mapGrid"></div>'+markers.join('')+'</div><div class="mapLegend"><span>🧍 Jogador</span><span>📍 Exploração</span><span>🚩 Territórios</span><span>🏘️ Vilas</span></div><p class="panelNote">Sua posição aproximada: X '+Math.round(playerPos.x)+' · Z '+Math.round(playerPos.z)+'</p>';
 }
 function renderSettlements(){
  panelTitle.textContent='VILAS INDEPENDENTES';
@@ -1175,9 +1212,37 @@ function craftItem(type){
  showMessage('Fabricado: '+recipe.name);
  renderCrafting();
 }
+let inventoryPreviewRenderer=null,inventoryPreviewScene=null,inventoryPreviewCamera=null,inventoryPreviewModel=null;
+function drawRangerPreview(){
+ const host=document.querySelector('#rangerPreview');if(!host||!rangerModel)return;
+ const width=Math.max(1,Math.floor(host.clientWidth)),height=Math.max(1,Math.floor(host.clientHeight));
+ if(!inventoryPreviewRenderer){
+  inventoryPreviewRenderer=new THREE.WebGLRenderer({alpha:true,antialias:false,powerPreference:'low-power'});
+  inventoryPreviewRenderer.setPixelRatio(Math.min(devicePixelRatio,1.15));
+  inventoryPreviewRenderer.outputColorSpace=THREE.SRGBColorSpace;
+  inventoryPreviewRenderer.toneMapping=THREE.ACESFilmicToneMapping;
+  inventoryPreviewRenderer.toneMappingExposure=1.08;
+  inventoryPreviewScene=new THREE.Scene();
+  inventoryPreviewScene.add(new THREE.HemisphereLight(0xe7efd9,0x28321d,2.0));
+  const keyLight=new THREE.DirectionalLight(0xffe6bd,2.1);keyLight.position.set(-2,4,4);inventoryPreviewScene.add(keyLight);
+  inventoryPreviewModel=rangerModel.clone(true);
+  inventoryPreviewModel.position.set(0,0,0);
+  inventoryPreviewScene.add(inventoryPreviewModel);
+  inventoryPreviewCamera=new THREE.PerspectiveCamera(34,width/height,.1,30);
+  inventoryPreviewCamera.position.set(0,1.05,4.4);inventoryPreviewCamera.lookAt(0,.9,0);
+  host.appendChild(inventoryPreviewRenderer.domElement);
+ }else{
+  inventoryPreviewCamera.aspect=width/height;inventoryPreviewCamera.updateProjectionMatrix();
+  if(!inventoryPreviewRenderer.domElement.isConnected)host.appendChild(inventoryPreviewRenderer.domElement);
+ }
+ inventoryPreviewRenderer.setSize(width,height,false);
+ inventoryPreviewRenderer.render(inventoryPreviewScene,inventoryPreviewCamera);
+}
 function renderInventory(){
  const used=inventory.filter(Boolean).reduce((n,s)=>n+s.count,0);
- panelBody.innerHTML='<p class="panelNote">Mochila · 12 espaços · '+used+' itens e recursos</p><div id="inventoryGrid">'+inventory.map((slot,i)=>{if(!slot)return '<div class="inventorySlot">Vazio<br>'+(i+1)+'</div>';const def=resourceDefinitions[slot.type];return '<div class="inventorySlot" style="color:#f1ecd9;flex-direction:column;gap:5px"><span style="font-size:22px">'+def.icon+'</span><b>'+def.label+'</b><span>× '+slot.count+'</span></div>'}).join('')+'</div><p class="panelNote">Cada espaço comporta até 20 unidades do mesmo item.</p><button id="openCrafting" class="panelButton">ABRIR FABRICAÇÃO</button><button id="openFarming" class="panelButton">ABRIR AGRICULTURA</button>';
+ const slots=inventory.map((slot,i)=>{if(!slot)return '<div class="inventorySlot">Vazio<br>'+(i+1)+'</div>';const def=resourceDefinitions[slot.type];return '<div class="inventorySlot" style="color:#f1ecd9;flex-direction:column;gap:3px"><span style="font-size:20px">'+def.icon+'</span><b>'+def.label+'</b><span>× '+slot.count+'</span></div>'}).join('');
+ panelBody.innerHTML='<p class="panelNote">12 espaços · '+used+' itens e recursos · até 20 unidades por espaço</p><div id="inventoryLayout"><div id="inventoryGear"><div class="gearSlot"><span class="gearIcon">🪖</span>Cabeça</div><div class="gearSlot"><span class="gearIcon">👕</span>Tronco</div><div class="gearSlot"><span class="gearIcon">🧤</span>Braços</div></div><div id="rangerPreview" aria-label="Prévia 3D do Ranger"></div><div id="inventoryGear"><div class="gearSlot"><span class="gearIcon">👖</span>Pernas</div><div class="gearSlot"><span class="gearIcon">🥾</span>Pés</div></div></div><div id="inventoryGrid">'+slots+'</div>';
+ requestAnimationFrame(drawRangerPreview);
 }
 function renderCrafting(){
  panelTitle.textContent='FABRICAÇÃO';
@@ -1494,9 +1559,11 @@ document.querySelector('#interact').addEventListener('click',collectNearest);
 
 let gamePaused=false,panelMode='inventory';
 const panelShade=document.querySelector('#panelShade'),panelTitle=document.querySelector('#panelTitle'),panelBody=document.querySelector('#panelBody');
-function closePanel(){panelShade.classList.remove('open');gamePaused=false;move.x=0;move.y=0;stopRun()}
-function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPointer=null;lookPointer=null;stick.style.transform='translate(0,0)';for(const k in keys)keys[k]=false;stopRun();panelShade.classList.add('open');
- if(mode==='inventory'){panelTitle.textContent='MOCHILA';renderInventory();}
+function closePanel(){panelShade.classList.remove('open');gamePaused=false;move.x=0;move.y=0;stopRun();document.querySelectorAll('.toolbarButton').forEach(b=>b.classList.remove('active'))}
+function openPanel(mode){panelMode=mode;gamePaused=true;move.x=0;move.y=0;joyPointer=null;lookPointer=null;stick.style.transform='translate(0,0)';for(const k in keys)keys[k]=false;stopRun();panelShade.classList.add('open');document.querySelectorAll('.toolbarButton').forEach(b=>b.classList.toggle('active',b.dataset.openPanel===mode));
+ if(mode==='inventory'){panelTitle.textContent='INVENTÁRIO';renderInventory();}
+ else if(mode==='management'){renderManagement();}
+ else if(mode==='map'){renderWorldMap();}
  else if(mode==='crafting'){renderCrafting();}
  else if(mode==='building'){renderBuildingMenu();}
  else if(mode==='farming'){renderFarming();}
@@ -1545,9 +1612,8 @@ panelBody.addEventListener('click',e=>{
  if(e.target.closest('#backInventory')){openPanel('inventory');return}
  const build=e.target.closest('[data-build]');if(build&&!build.disabled){beginBuilding(build.dataset.build);return}
 });
-document.querySelector('#buildBtn').addEventListener('click',()=>openPanel('building'));cancelBuildBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cancelBuilding();});
-document.querySelector('#inventoryBtn').addEventListener('click',()=>panelShade.classList.contains('open')?closePanel():openPanel('inventory'));
-document.querySelector('#menuBtn').addEventListener('click',()=>panelShade.classList.contains('open')?closePanel():openPanel('menu'));
+document.querySelector('#gameToolbar').addEventListener('click',e=>{const button=e.target.closest('[data-open-panel]');if(!button)return;const mode=button.dataset.openPanel;if(panelShade.classList.contains('open')&&panelMode===mode)closePanel();else openPanel(mode)});
+cancelBuildBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cancelBuilding();});
 document.querySelector('#closePanel').addEventListener('click',closePanel);
 panelShade.addEventListener('pointerdown',e=>{if(e.target===panelShade)closePanel()});
 const keys={};addEventListener('keydown',e=>{if(e.code==='KeyI'){e.preventDefault();panelShade.classList.contains('open')?closePanel():openPanel('inventory');return}if(e.code==='KeyC'){e.preventDefault();panelShade.classList.contains('open')?openPanel('crafting'):openPanel('crafting');return}if(e.code==='KeyE'&&!e.repeat){e.preventDefault();collectNearest();return}if(e.code==='Escape'){e.preventDefault();if(buildingMode){cancelBuilding();return}panelShade.classList.contains('open')?closePanel():openPanel('menu');return}if(gamePaused)return;keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='Space'&&onGround){verticalVelocity=5.2;onGround=false}if(e.code==='KeyV'){switchView()}});
