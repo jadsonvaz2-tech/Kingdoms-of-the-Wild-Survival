@@ -518,3 +518,10 @@
 - Reduzido o tamanho dos ícones do HUD, da barra superior e dos seletores de perspectiva em telas móveis, preservando as áreas de toque.
 - Mantido o preenchimento progressivo dos indicadores e o destaque da perspectiva ativa.
 - Teste no Chrome Android pendente.
+
+
+## Revisão da Etapa 3 — interface e controles aprovada
+- O usuário testou a versão atual no Chrome Android e confirmou: “Td certo”.
+- A barra superior, inventário com prévia 3D, painéis, mapa, HUD vertical e ícones reduzidos/centralizados ficam aprovados no escopo visual e funcional testado.
+- Os cinco espaços de equipamento do inventário continuam sendo apenas posições visuais; equipar e retirar itens ainda não está implementado e será tratado separadamente.
+- Etapa 3 registrada como concluída na revisão de qualidade.
