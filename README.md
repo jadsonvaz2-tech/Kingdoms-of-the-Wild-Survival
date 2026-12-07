@@ -69,3 +69,7 @@ Os indicadores de vida, fome, sede e energia aparecem em uma coluna vertical com
 
 ### Refinamento dos ícones
 Os ícones do HUD foram centralizados e reduzidos, assim como os ícones da barra superior e da seleção de perspectiva, mantendo áreas de toque confortáveis e o preenchimento dinâmico das necessidades.
+
+
+### Revisão da Etapa 3 — interface e controles aprovada
+A interface foi testada no Chrome Android e aprovada pelo usuário: barra superior, inventário com prévia 3D, painéis, mapa e HUD vertical com ícones compactos. Os cinco espaços de equipamento ainda são visuais; a função de equipar e retirar itens permanece como trabalho futuro.
