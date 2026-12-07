@@ -71,6 +71,11 @@ Critérios desta revisão:
 **Status: Etapa 2 concluída e aprovada pelo usuário nos testes Android. Testes em PC ficam para uma rodada futura.**
 
 ## Etapa 3 — Interface e controles
+- [x] Substituir os botões textuais por barra superior de ícones para inventário, fabricação, construção, gerenciamento, missões, mapa e menu; remover o título visual do jogo.
+- [x] Reorganizar o inventário com 12 espaços, prévia 3D do Ranger e cinco posições visuais de equipamento (cabeça, tronco, braços, pernas e pés).
+- [x] Separar fabricação manual de itens e catálogo de estruturas/construções; reunir administração da aldeia e vilas no painel de gerenciamento.
+- [x] Criar mapa esquemático com posição do jogador, pontos de exploração, territórios e vilas independentes.
+- [ ] Validar a nova barra, prévia 3D, painéis e mapa no Chrome Android; slots de equipamento ainda são visuais, sem equipar/retirar itens.
 - [x] Revisar HUD, mochila de 12 espaços, menu, pausa e acesso às telas de fabricação/construção/agricultura no código.
 - [x] Corrigir a rolagem por toque nos painéis em telas Android, preservando o bloqueio de gestos na área do jogo e nos controles.
 - [x] Testar no Android a abertura/fechamento da mochila e do menu, a rolagem dos painéis e a pausa/retomada sem movimento residual — usuário confirmou: “Td certo”.
