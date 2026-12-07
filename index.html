@@ -119,6 +119,21 @@
 @keyframes survivalWarning{50%{opacity:.2;transform:scale(.88)}}
 @media(max-width:390px){#survivalHud{gap:5px;padding:5px 7px}.statLine{width:23px}.statIcon{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.statLine.critical .statIcon{animation:none;opacity:.65}}
+
+/* HUD vertical e seleção de perspectiva por ícones */
+#survivalHud{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(92px,calc(env(safe-area-inset-top) + 84px));display:flex;flex-direction:column;gap:9px;width:auto;padding:9px;border:1px solid #e8e2c755;border-radius:14px;background:#101b16c9;box-shadow:0 4px 16px #0005;pointer-events:none}
+.statLine{position:relative;display:grid;place-items:center;width:38px;height:38px;margin:0;border:1px solid #e8e2c744;border-radius:10px;background:#ffffff0b}
+.statIcon{position:relative;display:grid;place-items:center;font-size:23px;line-height:1}
+.iconBase{filter:grayscale(1);opacity:.42}
+.iconFill{position:absolute;inset:0;display:grid;place-items:center;clip-path:inset(calc(100% - var(--fill,100%)) 0 0 0);filter:drop-shadow(0 0 3px #fff8)}
+.statLine.critical{animation:criticalPulse .65s infinite alternate}
+@keyframes criticalPulse{from{opacity:1}to{opacity:.38}}
+#viewControls{position:fixed;right:14px;top:max(60px,calc(env(safe-area-inset-top) + 52px));display:flex;gap:6px;z-index:5}
+#viewControls .viewButton{width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid #e8e2c777;border-radius:12px;background:#17251acc;color:#fff4d9;font-size:22px;box-shadow:0 3px 12px #0006}
+#viewControls .viewButton.active{background:#87945c;color:#142015;border-color:#f2e9c7}
+@media(max-width:520px){#survivalHud{top:max(94px,calc(env(safe-area-inset-top) + 86px));gap:7px;padding:7px}.statLine{width:35px;height:35px}#viewControls{right:10px;top:max(58px,calc(env(safe-area-inset-top) + 48px))}#viewControls .viewButton{width:38px;height:38px;font-size:20px}}
+@media(max-width:360px){#survivalHud{gap:6px;padding:6px}.statLine{width:32px;height:32px}}
+body.building-mode #viewControls{display:none!important}
 </style>
 </head>
 <body>
@@ -135,7 +150,7 @@
  <button class="toolbarButton" data-open-panel="map" title="Mapa" aria-label="Mapa">🗺️</button>
  <button class="toolbarButton" data-open-panel="menu" title="Menu" aria-label="Menu">☰</button>
 </nav>
-<div id="status">SELVA PROFUNDA · SOBREVIVÊNCIA</div>
+
 <div id="survivalHud" aria-label="Indicadores de sobrevivência">
  <div class="statLine" data-stat="health" role="img" aria-label="Vida"><span class="statIcon"><span class="iconBase">❤️</span><span class="iconFill">❤️</span></span></div>
  <div class="statLine" data-stat="hunger" role="img" aria-label="Fome"><span class="statIcon"><span class="iconBase">🍗</span><span class="iconFill">🍗</span></span></div>
@@ -145,7 +160,7 @@
 <div id="panelShade" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
  <section id="gamePanel"><div id="panelHead"><div id="panelTitle">MOCHILA</div><button id="closePanel" aria-label="Fechar">×</button></div><div id="panelBody"></div></section>
 </div>
-<button id="mode" class="action">1ª / 3ª PESSOA</button>
+<div id="viewControls" aria-label="Alternar perspectiva"><button id="firstPersonBtn" class="viewButton" type="button" title="Primeira pessoa" aria-label="Primeira pessoa">👁️</button><button id="thirdPersonBtn" class="viewButton active" type="button" title="Terceira pessoa" aria-label="Terceira pessoa">🧍</button></div>
 <div id="joystick" aria-label="Joystick analógico"><div id="stick"></div></div>
 <div id="actions">
 <button id="run" class="action">CORRER</button>
@@ -1548,8 +1563,10 @@ renderer.domElement.addEventListener('pointerdown',e=>{if(buildingMode)return;if
 renderer.domElement.addEventListener('pointermove',e=>{if(buildingMode)return;if(e.pointerId!==lookPointer)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.0042;pitch=Math.max(-1.12,Math.min(.48,pitch-dy*.0035))});
 function releaseLook(e){if(e.pointerId===lookPointer)lookPointer=null}
 renderer.domElement.addEventListener('pointerup',e=>{if(buildingMode){placeBuilding(e);return}releaseLook(e)});renderer.domElement.addEventListener('pointercancel',releaseLook);renderer.domElement.addEventListener('lostpointercapture',releaseLook);renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
-function switchView(){firstPerson=!firstPerson;camera=firstPerson?perspectiveCamera:isometricCamera;showMessage(firstPerson?'Visão em primeira pessoa':'Visão isométrica')}
-document.querySelector('#mode').addEventListener('click',switchView);
+function setView(isFirst){firstPerson=!!isFirst;camera=firstPerson?perspectiveCamera:isometricCamera;document.querySelector('#firstPersonBtn').classList.toggle('active',firstPerson);document.querySelector('#thirdPersonBtn').classList.toggle('active',!firstPerson);showMessage(firstPerson?'Visão em primeira pessoa':'Visão em terceira pessoa')}
+function switchView(){setView(!firstPerson)}
+document.querySelector('#firstPersonBtn').addEventListener('click',()=>setView(true));
+document.querySelector('#thirdPersonBtn').addEventListener('click',()=>setView(false));
 const runBtn=document.querySelector('#run');
 function stopRun(){runHeld=false;runBtn.classList.remove('active')}
 runBtn.addEventListener('pointerdown',e=>{e.preventDefault();runHeld=true;runBtn.classList.add('active');try{runBtn.setPointerCapture(e.pointerId)}catch{}});
@@ -1738,6 +1755,7 @@ function startNewGame(){
 
 updateSurvivalHud();
 const restoredSave=loadGame();
+document.querySelector('#firstPersonBtn').classList.toggle('active',firstPerson);document.querySelector('#thirdPersonBtn').classList.toggle('active',!firstPerson);
 if(restoredSave)showMessage('Progresso anterior restaurado!');
 const clock=new THREE.Clock();let walkPhase=0;let animBlend=0;let autosaveElapsed=0;
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);autosaveElapsed+=dt;if(autosaveElapsed>=10){autosaveElapsed=0;saveGame(false)}if(gamePaused){renderer.render(scene,camera);return}farmElapsedTime+=dt;
