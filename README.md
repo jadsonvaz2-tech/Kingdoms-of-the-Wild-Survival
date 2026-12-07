@@ -16,6 +16,9 @@ Jogo de sobrevivência medieval em **3D para navegador**, desenvolvido com HTML,
 - PC: WASD/setas para mover, Shift para correr, Espaço para pular, V para alternar perspectiva, E para interagir, I para mochila, C para fabricação e Escape para menu.
 
 ## Sistemas presentes no protótipo
+- Barra superior de ícones para inventário, fabricação, construção, gerenciamento, missões, mapa e menu (nova interface em validação).
+- Inventário com 12 espaços e prévia 3D do Ranger, além de cinco posições visuais de equipamento; equipar/remover itens ainda não está implementado.
+- Mapa esquemático com posição do jogador, pontos de exploração, territórios e vilas independentes.
 - Sobrevivente procedural articulado, com volumes arredondados refinados, detalhes faciais e animações básicas (revisão visual em teste).
 - Selva 3D com árvores, arbustos, samambaias, capim e rochas.
 - Trilha, clareira, lago, monólito, bússola e coordenadas aproximadas.
