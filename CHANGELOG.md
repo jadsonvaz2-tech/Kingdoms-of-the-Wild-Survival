@@ -1,3 +1,11 @@
+## Revisão da interface — barra superior e inventário de equipamento
+- Removido o título visual do jogo da tela e substituídos os botões textuais por uma barra superior de ícones: inventário, fabricação, construção, gerenciamento, missões, mapa e menu.
+- O inventário mantém os 12 espaços e apresenta uma prévia 3D do Ranger com cinco espaços visuais de equipamento: cabeça, tronco, braços, pernas e pés.
+- Fabricação e construção permanecem em painéis separados: receitas manuais em fabricação e estruturas em construção.
+- Gerenciamento reúne atalhos para administração da aldeia, armazém, vilas independentes, territórios e reinos.
+- Adicionado mapa esquemático com posição do jogador, locais de exploração, territórios e sete vilas independentes.
+- Implementação registrada para validação automatizada, publicação e teste visual no Chrome Android. Os slots de equipamento são posições visuais nesta primeira entrega; a lógica de equipar e remover itens será uma implementação própria.
+
 ## Revisão da Etapa 3 — HUD de necessidades dinâmico
 - Removidas barras e números: o preenchimento dos próprios ícones de vida, fome, sede e energia representa os níveis atuais.
 - Fome e sede diminuem gradualmente durante o jogo; energia diminui ao correr e recupera quando o personagem não está correndo.
