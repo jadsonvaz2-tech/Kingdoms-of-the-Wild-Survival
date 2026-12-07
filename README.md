@@ -65,3 +65,7 @@ O mundo agora inclui sete comunidades independentes além da aldeia do jogador: 
 
 ### HUD e perspectiva
 Os indicadores de vida, fome, sede e energia aparecem em uma coluna vertical compacta. A perspectiva da câmera pode ser escolhida por dois ícones separados (primeira pessoa e terceira pessoa), com indicação visual da opção ativa. O rótulo de cenário foi removido da interface principal.
+
+
+### Refinamento dos ícones
+Os ícones do HUD foram centralizados e reduzidos, assim como os ícones da barra superior e da seleção de perspectiva, mantendo áreas de toque confortáveis e o preenchimento dinâmico das necessidades.
