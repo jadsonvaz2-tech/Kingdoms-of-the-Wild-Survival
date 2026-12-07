@@ -535,7 +535,7 @@ async function loadRangerSurvivor(){
   const bounds=new THREE.Box3().setFromObject(rangerModel);
   const size=bounds.getSize(new THREE.Vector3());
   if(!Number.isFinite(size.y)||size.y<.1)throw new Error('Altura do modelo Ranger inválida');
-  const scale=1.88/size.y;
+  const scale=2.05/size.y;
   rangerModel.scale.setScalar(scale);
   const center=bounds.getCenter(new THREE.Vector3());
   rangerModel.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
