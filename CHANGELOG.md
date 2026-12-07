@@ -511,3 +511,10 @@
 - Removido o texto de identificação “SELVA PROFUNDA · SOBREVIVÊNCIA”.
 - Substituído o botão textual de câmera por dois botões com ícones independentes para primeira e terceira pessoa, com destaque da perspectiva ativa.
 - Teste visual no Chrome Android pendente.
+
+
+## Refinamento dos ícones da interface
+- Centralizados os quatro ícones do HUD dentro de seus quadrados, corrigindo o deslocamento visual.
+- Reduzido o tamanho dos ícones do HUD, da barra superior e dos seletores de perspectiva em telas móveis, preservando as áreas de toque.
+- Mantido o preenchimento progressivo dos indicadores e o destaque da perspectiva ativa.
+- Teste no Chrome Android pendente.
