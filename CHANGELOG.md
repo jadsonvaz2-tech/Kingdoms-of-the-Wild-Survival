@@ -1,3 +1,11 @@
+## Revisão da Etapa 3 — HUD de necessidades dinâmico
+- Removidas barras e números: o preenchimento dos próprios ícones de vida, fome, sede e energia representa os níveis atuais.
+- Fome e sede diminuem gradualmente durante o jogo; energia diminui ao correr e recupera quando o personagem não está correndo.
+- Quando fome ou sede chegam a zero, a vida começa a diminuir.
+- Qualquer ícone em 5% ou menos pisca como alerta visual.
+- Os quatro valores são incluídos no salvamento local e restaurados ao carregar a partida.
+- Implementação publicada no repositório; aguardando validação de funcionamento e equilíbrio no Chrome Android.
+
 ## Revisão da Etapa 3 — HUD compacto
 - Substituídos os rótulos escritos de vida, fome, sede e energia por símbolos visuais (coração, comida, gota d'água e raio).
 - Reduzida a largura, o espaçamento e a altura das barras para ocupar menos espaço na tela, preservando os valores numéricos e as barras.
