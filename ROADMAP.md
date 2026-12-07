@@ -352,3 +352,11 @@ Critérios desta revisão:
 ## Etapa 30 — Integração, testes e preparação para lançamento
 
 Cada etapa deverá preservar os sistemas já validados, evitar arquivos duplicados e atualizar este roadmap e o changelog.
+
+### Ajuste visual solicitado — HUD e perspectiva
+- [x] Empilhar verticalmente os ícones de vida, fome, sede e energia, preservando o preenchimento dinâmico.
+- [x] Remover o texto “SELVA PROFUNDA · SOBREVIVÊNCIA” da tela.
+- [x] Substituir o seletor textual por dois ícones separados para primeira e terceira pessoa.
+- [ ] Validar posicionamento, legibilidade e funcionamento dos dois ícones no Chrome Android.
+
+**Status: implementação publicada em revisão; aguarda teste do usuário no Android.**
