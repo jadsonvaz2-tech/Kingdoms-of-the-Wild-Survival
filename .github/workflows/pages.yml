@@ -24,6 +24,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Extract optimized Forest Ground texture maps
+        shell: bash
+        run: |
+          test -f forest_ground_01_optimized_2k.zip
+          mkdir -p assets/textures/forest-ground-01
+          unzip -oq forest_ground_01_optimized_2k.zip -d /tmp/forest-ground
+          cp /tmp/forest-ground/forest_ground_01_2k/forest_ground_01_diff_2k.jpg assets/textures/forest-ground-01/
+          cp /tmp/forest-ground/forest_ground_01_2k/forest_ground_01_nor_gl_2k.png assets/textures/forest-ground-01/
+          cp /tmp/forest-ground/forest_ground_01_2k/forest_ground_01_rough_2k.jpg assets/textures/forest-ground-01/
+          test -s assets/textures/forest-ground-01/forest_ground_01_diff_2k.jpg
+          test -s assets/textures/forest-ground-01/forest_ground_01_nor_gl_2k.png
+          test -s assets/textures/forest-ground-01/forest_ground_01_rough_2k.jpg
+          echo "Forest Ground 01 PBR textures extracted for the Pages build."
       - name: Validate game module syntax
         shell: bash
         run: |
