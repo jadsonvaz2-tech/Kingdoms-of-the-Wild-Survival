@@ -505,3 +505,9 @@
 - Commit de implementação: `8d0076b2ea3b11f5a233f946fc13f34c22404ca5`.
 - Validação de sintaxe e publicação confirmadas pelo GitHub Actions; teste no Android concluído e aprovado pelo usuário com a confirmação: “Funcionou”.
 - Etapa 21 oficialmente concluída e aprovada; salvamento dos territórios e preservação dos sistemas anteriores confirmados no teste.
+
+## Ajuste de interface — HUD vertical e perspectiva por ícones
+- Reorganizados os indicadores de vida, fome, sede e energia em uma coluna vertical compacta, mantendo o preenchimento e o alerta crítico.
+- Removido o texto de identificação “SELVA PROFUNDA · SOBREVIVÊNCIA”.
+- Substituído o botão textual de câmera por dois botões com ícones independentes para primeira e terceira pessoa, com destaque da perspectiva ativa.
+- Teste visual no Chrome Android pendente.
