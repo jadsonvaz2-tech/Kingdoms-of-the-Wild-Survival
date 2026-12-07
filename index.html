@@ -87,6 +87,14 @@
 #startupErrorCard{width:min(460px,100%);padding:24px;border:1px solid #d9d0a866;border-radius:18px;background:linear-gradient(160deg,#293b2b,#111b15);box-shadow:0 18px 60px #0009}
 #startupError h1{margin:0 0 12px;font-size:20px}#startupError p{font-size:14px;line-height:1.55;color:#d7ddc9}
 #startupRetry{min-height:44px;padding:0 18px;border:1px solid #d9d0a866;border-radius:11px;background:#788b56;color:#10190f;font-weight:800}
+
+/* HUD compacto com símbolos de sobrevivência */
+#survivalHud{width:min(142px,38vw);padding:7px 8px;border-radius:10px}
+.statLine{grid-template-columns:18px minmax(0,1fr) 23px;gap:5px;margin:4px 0;font-size:9px;letter-spacing:0}
+.statIcon{display:block;width:18px;text-align:center;font-size:12px;line-height:1}
+.statTrack{height:6px}
+.statLine b{text-align:right;font-size:9px;font-variant-numeric:tabular-nums}
+@media(max-width:390px){#survivalHud{width:min(136px,38vw);padding:6px 7px}.statLine{grid-template-columns:17px minmax(0,1fr) 22px;gap:4px}.statIcon{width:17px}}
 </style>
 </head>
 <body>
@@ -96,11 +104,11 @@
 
 <div id="brand">KINGDOMS OF THE WILD · 3D</div>
 <div id="status">SELVA PROFUNDA · SOBREVIVÊNCIA</div>
-<div id="survivalHud" aria-label="Indicadores iniciais de sobrevivência">
- <div class="statLine"><span>VIDA</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
- <div class="statLine"><span>FOME</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
- <div class="statLine"><span>SEDE</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
- <div class="statLine"><span>ENERGIA</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
+<div id="survivalHud" aria-label="Indicadores de sobrevivência: vida, fome, sede e energia">
+ <div class="statLine"><span class="statIcon" role="img" aria-label="Vida">❤️</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
+ <div class="statLine"><span class="statIcon" role="img" aria-label="Fome">🍗</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
+ <div class="statLine"><span class="statIcon" role="img" aria-label="Sede">💧</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
+ <div class="statLine"><span class="statIcon" role="img" aria-label="Energia">⚡</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
 </div>
 <div id="topActions"><button id="inventoryBtn" class="topAction">MOCHILA · I</button><button id="buildBtn" class="topAction">CONSTRUIR</button><button id="menuBtn" class="topAction">MENU · Esc</button></div>
 <div id="panelShade" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
