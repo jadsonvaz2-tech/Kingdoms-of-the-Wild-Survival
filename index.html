@@ -1761,7 +1761,6 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  updateIndependentSettlements(dt);
  updateHarvestables(dt);
  // Mistura suave entre repouso, caminhada, corrida e salto.
- const isRunning=moving&&(runHeld||keys.ShiftLeft||keys.ShiftRight);
  const targetBlend=moving?1:0;animBlend=THREE.MathUtils.damp(animBlend,targetBlend,9,dt);
  const stride=onGround&&moving?Math.sin(walkPhase):0;
  const strideOpp=onGround&&moving?Math.sin(walkPhase+Math.PI):0;
