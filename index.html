@@ -40,7 +40,7 @@
 #closePanel{width:36px;height:36px;border:1px solid #e8e2c766;border-radius:10px;background:#ffffff12;color:#fff;font-size:20px}
 #inventoryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 #inventoryLayout{display:grid;grid-template-columns:1fr 118px 1fr;gap:7px;align-items:center;margin:8px 0 12px}
-#inventoryGear{display:grid;grid-template-columns:1fr;gap:6px}
+#inventoryGear,.inventoryGear{display:grid;grid-template-columns:1fr;gap:6px}
 .gearSlot{min-height:48px;border:1px solid #d9d0a866;border-radius:9px;background:#0b130e99;color:#d7ddc9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;text-align:center}
 .gearSlot .gearIcon{font-size:19px}
 #rangerPreview{height:220px;min-width:0;border:1px solid #d9d0a855;border-radius:12px;background:radial-gradient(ellipse at 50% 42%,#536548,#17251a 76%);overflow:hidden}
@@ -1241,7 +1241,7 @@ function drawRangerPreview(){
 function renderInventory(){
  const used=inventory.filter(Boolean).reduce((n,s)=>n+s.count,0);
  const slots=inventory.map((slot,i)=>{if(!slot)return '<div class="inventorySlot">Vazio<br>'+(i+1)+'</div>';const def=resourceDefinitions[slot.type];return '<div class="inventorySlot" style="color:#f1ecd9;flex-direction:column;gap:3px"><span style="font-size:20px">'+def.icon+'</span><b>'+def.label+'</b><span>× '+slot.count+'</span></div>'}).join('');
- panelBody.innerHTML='<p class="panelNote">12 espaços · '+used+' itens e recursos · até 20 unidades por espaço</p><div id="inventoryLayout"><div id="inventoryGear"><div class="gearSlot"><span class="gearIcon">🪖</span>Cabeça</div><div class="gearSlot"><span class="gearIcon">👕</span>Tronco</div><div class="gearSlot"><span class="gearIcon">🧤</span>Braços</div></div><div id="rangerPreview" aria-label="Prévia 3D do Ranger"></div><div id="inventoryGear"><div class="gearSlot"><span class="gearIcon">👖</span>Pernas</div><div class="gearSlot"><span class="gearIcon">🥾</span>Pés</div></div></div><div id="inventoryGrid">'+slots+'</div>';
+ panelBody.innerHTML='<p class="panelNote">12 espaços · '+used+' itens e recursos · até 20 unidades por espaço</p><div id="inventoryLayout"><div class="inventoryGear"><div class="gearSlot"><span class="gearIcon">🪖</span>Cabeça</div><div class="gearSlot"><span class="gearIcon">👕</span>Tronco</div><div class="gearSlot"><span class="gearIcon">🧤</span>Braços</div></div><div id="rangerPreview" aria-label="Prévia 3D do Ranger"></div><div class="inventoryGear"><div class="gearSlot"><span class="gearIcon">👖</span>Pernas</div><div class="gearSlot"><span class="gearIcon">🥾</span>Pés</div></div></div><div id="inventoryGrid">'+slots+'</div>';
  requestAnimationFrame(drawRangerPreview);
 }
 function renderCrafting(){
