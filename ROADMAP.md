@@ -110,6 +110,17 @@ Critérios desta revisão:
 - [x] Refinar a localização e o destaque visual do monólito e elevar a câmera em terceira pessoa após o feedback do usuário.
 
 **Status: Etapa 4 concluída e aprovada novamente pelo usuário após o teste Android da distribuição de vegetação.**
+
+### Refinamento visual naturalista — em andamento
+- [x] Inspecionar novamente o código, o Game Design e a arquitetura antes de alterar a cena.
+- [x] Aplicar textura procedural leve ao solo da floresta, com variação de cor e pequenos detritos orgânicos.
+- [x] Aplicar textura procedural de terra à trilha, preservando o traçado e a largura de 2,15 m.
+- [x] Adicionar detalhe visual de água e movimento lento de textura no lago, sem simulação física pesada.
+- [ ] Testar leitura visual, estabilidade e desempenho no Chrome Android.
+- [ ] Evoluir árvores, folhagens e vegetação para silhuetas e materiais mais naturais, preservando quantidades e posições aprovadas.
+- [ ] Avaliar relevo suave sem alterar colisões, navegação, pedras ou locais da aldeia.
+
+**Status atual: refinamento visual publicado para teste; Etapa 4 permanece aberta até aprovação do usuário no Android.**
 ## Etapa 5 — Coleta e recursos
 
 **Revisão técnica: implementação e teste Android aprovados pelo usuário.** A etapa inclui coleta de nós de recursos, corte de árvores com machado, mineração de rochas com picareta e integração com a mochila.
