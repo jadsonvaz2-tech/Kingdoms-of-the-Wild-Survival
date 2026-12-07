@@ -61,3 +61,7 @@ A versão publicada inclui Valedouro, Reino das Cinzas e Reino da Sentinela, com
 
 ## Etapa 22 — Gestão da aldeia e sete vilas independentes
 O mundo agora inclui sete comunidades independentes além da aldeia do jogador: Pedra Alta, Porto do Carvalho, Vale Verde, Bosque Longo, Campo Dourado, Serra Fria e Lagoa Clara. Cada uma possui liderança, população, capacidade habitacional, especialidade produtiva, construções próprias e estoques separados. As economias simulam produção e consumo em ciclos de jogo ativo, e os dados são persistidos no save local. A implementação está publicada para teste e ainda aguarda confirmação do usuário no Chrome Android.
+
+
+### HUD e perspectiva
+Os indicadores de vida, fome, sede e energia aparecem em uma coluna vertical compacta. A perspectiva da câmera pode ser escolhida por dois ícones separados (primeira pessoa e terceira pessoa), com indicação visual da opção ativa. O rótulo de cenário foi removido da interface principal.
