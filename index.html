@@ -90,13 +90,17 @@
 #startupError h1{margin:0 0 12px;font-size:20px}#startupError p{font-size:14px;line-height:1.55;color:#d7ddc9}
 #startupRetry{min-height:44px;padding:0 18px;border:1px solid #d9d0a866;border-radius:11px;background:#788b56;color:#10190f;font-weight:800}
 
-/* HUD compacto com símbolos de sobrevivência */
-#survivalHud{width:min(142px,38vw);padding:7px 8px;border-radius:10px}
-.statLine{grid-template-columns:18px minmax(0,1fr) 23px;gap:5px;margin:4px 0;font-size:9px;letter-spacing:0}
-.statIcon{display:block;width:18px;text-align:center;font-size:12px;line-height:1}
-.statTrack{height:6px}
-.statLine b{text-align:right;font-size:9px;font-variant-numeric:tabular-nums}
-@media(max-width:390px){#survivalHud{width:min(136px,38vw);padding:6px 7px}.statLine{grid-template-columns:17px minmax(0,1fr) 22px;gap:4px}.statIcon{width:17px}}
+/* HUD minimalista: o próprio ícone mostra o nível de cada necessidade */
+#survivalHud{display:flex;align-items:center;gap:8px;width:auto;padding:6px 9px;border-radius:10px}
+.statLine{display:flex;align-items:center;justify-content:center;margin:0;padding:0;width:25px;height:27px}
+.statIcon{position:relative;display:block;width:24px;height:24px;font-size:21px;line-height:24px;text-align:center}
+.iconBase,.iconFill{position:absolute;inset:0;display:block;white-space:nowrap}
+.iconBase{filter:grayscale(1);opacity:.42}
+.iconFill{clip-path:inset(calc(100% - var(--fill,100%)) 0 0 0);transition:clip-path .18s linear}
+.statLine.critical .statIcon{animation:survivalWarning .65s steps(2,end) infinite}
+@keyframes survivalWarning{50%{opacity:.2;transform:scale(.88)}}
+@media(max-width:390px){#survivalHud{gap:5px;padding:5px 7px}.statLine{width:23px}.statIcon{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.statLine.critical .statIcon{animation:none;opacity:.65}}
 </style>
 </head>
 <body>
@@ -106,11 +110,11 @@
 
 <div id="brand">KINGDOMS OF THE WILD · 3D</div>
 <div id="status">SELVA PROFUNDA · SOBREVIVÊNCIA</div>
-<div id="survivalHud" aria-label="Indicadores de sobrevivência: vida, fome, sede e energia">
- <div class="statLine"><span class="statIcon" role="img" aria-label="Vida">❤️</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
- <div class="statLine"><span class="statIcon" role="img" aria-label="Fome">🍗</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
- <div class="statLine"><span class="statIcon" role="img" aria-label="Sede">💧</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
- <div class="statLine"><span class="statIcon" role="img" aria-label="Energia">⚡</span><div class="statTrack"><div class="statFill"></div></div><b>100</b></div>
+<div id="survivalHud" aria-label="Indicadores de sobrevivência">
+ <div class="statLine" data-stat="health" role="img" aria-label="Vida"><span class="statIcon"><span class="iconBase">❤️</span><span class="iconFill">❤️</span></span></div>
+ <div class="statLine" data-stat="hunger" role="img" aria-label="Fome"><span class="statIcon"><span class="iconBase">🍗</span><span class="iconFill">🍗</span></span></div>
+ <div class="statLine" data-stat="thirst" role="img" aria-label="Sede"><span class="statIcon"><span class="iconBase">💧</span><span class="iconFill">💧</span></span></div>
+ <div class="statLine" data-stat="energy" role="img" aria-label="Energia"><span class="statIcon"><span class="iconBase">⚡</span><span class="iconFill">⚡</span></span></div>
 </div>
 <div id="topActions"><button id="inventoryBtn" class="topAction">MOCHILA · I</button><button id="buildBtn" class="topAction">CONSTRUIR</button><button id="menuBtn" class="topAction">MENU · Esc</button></div>
 <div id="panelShade" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
@@ -1558,11 +1562,32 @@ addEventListener('blur',clearMovementInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearMovementInput()});
 addEventListener('pagehide',()=>{saveGame(false);clearMovementInput()});
 
+const survivalNeeds={health:100,hunger:100,thirst:100,energy:100};
+const survivalHudElements=Object.fromEntries([...document.querySelectorAll('#survivalHud [data-stat]')].map(el=>[el.dataset.stat,el]));
+let survivalMessageTimer=0;
+function updateSurvivalHud(){
+ for(const [key,el] of Object.entries(survivalHudElements)){
+  const value=THREE.MathUtils.clamp(survivalNeeds[key],0,100);
+  el.style.setProperty('--fill',value+'%');
+  el.classList.toggle('critical',value<=5);
+  el.setAttribute('aria-label',({health:'Vida',hunger:'Fome',thirst:'Sede',energy:'Energia'})[key]+': '+Math.round(value)+'%');
+ }
+}
+function updateSurvival(dt,isRunning){
+ survivalNeeds.hunger=Math.max(0,survivalNeeds.hunger-.035*dt);
+ survivalNeeds.thirst=Math.max(0,survivalNeeds.thirst-.06*dt);
+ if(isRunning&&survivalNeeds.energy>0)survivalNeeds.energy=Math.max(0,survivalNeeds.energy-17*dt);
+ else survivalNeeds.energy=Math.min(100,survivalNeeds.energy+11*dt);
+ if(survivalNeeds.hunger<=0||survivalNeeds.thirst<=0)survivalNeeds.health=Math.max(0,survivalNeeds.health-2.5*dt);
+ survivalMessageTimer+=dt;
+ updateSurvivalHud();
+}
 const SAVE_KEY='kingdomsWildSurvivalSave_v1';
 let lastSaveAt=0;
 function buildSaveData(){
  return {
   version:1,savedAt:Date.now(),
+   survival:{...survivalNeeds},
   player:{x:playerPos.x,y:playerPos.y,z:playerPos.z,yaw,pitch,firstPerson},
   inventory:inventory.map(slot=>slot?{type:slot.type,count:slot.count}:null),
   farmElapsedTime,
@@ -1642,6 +1667,7 @@ function startNewGame(){
 }
 
 
+updateSurvivalHud();
 const restoredSave=loadGame();
 if(restoredSave)showMessage('Progresso anterior restaurado!');
 const clock=new THREE.Clock();let walkPhase=0;let animBlend=0;let autosaveElapsed=0;
@@ -1653,7 +1679,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
  if(buildingMode&&buildingGhost&&buildingCursor){const bx=buildMove.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),by=buildMove.y+(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);const buildVelocity=forward.clone().multiplyScalar(by).add(right.clone().multiplyScalar(bx));if(buildVelocity.lengthSq()>.001){buildVelocity.normalize();buildingCursor.addScaledVector(buildVelocity,4.5*dt);const transform=resolveBuildTransform(buildingCursor,selectedBuilding.id);buildingGhost.position.copy(transform.position);buildingGhost.rotation.y=transform.rotation}}
  const velocity=buildingMode?new THREE.Vector3():forward.clone().multiplyScalar(iy).add(right.clone().multiplyScalar(ix));
- const moving=!buildingMode&&velocity.lengthSq()>.002;const speed=(runHeld||keys.ShiftLeft||keys.ShiftRight)?6.1:3.15;
+ const moving=!buildingMode&&velocity.lengthSq()>.002;const wantsRun=runHeld||keys.ShiftLeft||keys.ShiftRight;const isRunning=moving&&wantsRun&&survivalNeeds.energy>0;const speed=isRunning?6.1:3.15;
  if(moving){velocity.normalize();playerPos.addScaledVector(velocity,speed*dt);player.rotation.y=Math.atan2(-velocity.x,-velocity.z);walkPhase+=dt*speed*(speed>4?2.55:2.15)}
  verticalVelocity-=14*dt;playerPos.y+=verticalVelocity*dt;if(playerPos.y<0){playerPos.y=0;verticalVelocity=0;onGround=true}
  player.position.copy(playerPos);
