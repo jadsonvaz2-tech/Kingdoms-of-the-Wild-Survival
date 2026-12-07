@@ -360,3 +360,11 @@ Cada etapa deverá preservar os sistemas já validados, evitar arquivos duplicad
 - [ ] Validar posicionamento, legibilidade e funcionamento dos dois ícones no Chrome Android.
 
 **Status: implementação publicada em revisão; aguarda teste do usuário no Android.**
+
+
+### Refinamento visual dos ícones
+- [x] Centralizar os ícones de vida, fome, sede e energia dentro dos respectivos espaços.
+- [x] Reduzir os ícones do HUD, da barra superior e da seleção de perspectiva, preservando áreas de toque.
+- [ ] Validar visual e interação no Chrome Android.
+
+**Status: ajuste implementado e aguardando teste do usuário no Android.**
