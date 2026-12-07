@@ -75,6 +75,11 @@ Critérios desta revisão:
 - [x] Corrigir a rolagem por toque nos painéis em telas Android, preservando o bloqueio de gestos na área do jogo e nos controles.
 - [x] Testar no Android a abertura/fechamento da mochila e do menu, a rolagem dos painéis e a pausa/retomada sem movimento residual — usuário confirmou: “Td certo”.
 - [x] Criar HUD adaptável com indicadores iniciais de vida, fome, sede e energia.
+- [x] Substituir barras e números pelo preenchimento progressivo dos quatro ícones.
+- [x] Implementar desgaste gradual de fome e sede, consumo de energia ao correr e recuperação ao descansar.
+- [x] Fazer a vida diminuir quando fome ou sede chegam a zero.
+- [x] Fazer os ícones piscarem em 5% ou menos e salvar/restaurar os valores.
+- [ ] Testar no Android o preenchimento, desgaste, recuperação, alerta crítico e persistência do salvamento.
 - [ ] Revisar o HUD: usar símbolos no lugar dos rótulos e reduzir seu tamanho; implementação publicada aguardando teste visual no Android.
 - [x] Criar mochila/inventário inicial com 12 espaços visuais vazios.
 - [x] Criar menu adaptável com instruções de controle e botão para retomar.
@@ -85,7 +90,7 @@ Critérios desta revisão:
 - [x] Validar legibilidade, abertura/fechamento e interação do HUD, inventário e menus no Chrome Android e desktop — teste real informado como aprovado pelo usuário.
 - [ ] Integrar os indicadores a sistemas reais de sobrevivência e itens quando as etapas de mecânicas correspondentes forem desenvolvidas.
 
-**Status: Etapa 3 em revisão. O HUD compacto foi implementado e aguarda validação do usuário no Android; os demais pontos da etapa ainda serão revisados.**
+**Status: Etapa 3 em revisão. O HUD dinâmico e as necessidades básicas foram implementados; aguardam teste do usuário no Android.**
 
 ## Etapa 4 — Selva, mundo aberto e exploração
 - [x] Auditar a distribuição de árvores, arbustos, capim e samambaias e a posição da trilha, clareira, lago e monólito.
