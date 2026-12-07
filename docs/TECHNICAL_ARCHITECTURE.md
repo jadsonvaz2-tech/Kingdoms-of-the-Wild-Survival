@@ -22,3 +22,8 @@ Qualidade escalável para Android, instancing para vegetação repetida, níveis
 
 ## Publicação
 GitHub Actions publica a raiz do repositório no GitHub Pages. A URL só será anunciada como funcional depois de validada.
+
+## Materiais ambientais leves
+- O solo e a trilha podem usar CanvasTexture procedural de baixa resolução, gerada localmente para evitar downloads adicionais.
+- A água pode usar textura animada por deslocamento de UV; evitar simulação física e reflexos em tempo real em aparelhos móveis.
+- Manter texturas pequenas, anisotropia limitada e atualização visual simples para controlar custo de GPU.
