@@ -525,3 +525,11 @@
 - A barra superior, inventário com prévia 3D, painéis, mapa, HUD vertical e ícones reduzidos/centralizados ficam aprovados no escopo visual e funcional testado.
 - Os cinco espaços de equipamento do inventário continuam sendo apenas posições visuais; equipar e retirar itens ainda não está implementado e será tratado separadamente.
 - Etapa 3 registrada como concluída na revisão de qualidade.
+
+
+## Correção visual — carregamento resiliente do terreno (09/12/2026)
+- Mantidos os três mapas PBR reais do pacote Forest Ground 01.
+- Adicionado fallback de cor de solo natural quando o mapa difuso falhar no carregamento; mapas normal e rugosidade agora falham de forma independente, sem deixar o material do terreno inválido.
+- Desativado o recebimento de sombras pela grande malha do solo para evitar grandes áreas excessivamente escurecidas no Chrome Android; sombras dos objetos continuam habilitadas.
+- Preservadas as posições da clareira, trilha, lago, monólito e demais elementos do mundo.
+- Aguardando validação do deploy e teste visual no Android; correção ainda não aprovada pelo usuário.
